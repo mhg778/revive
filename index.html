@@ -1,0 +1,3048 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЯeVive · Portal de Gestión Circular de Mobiliario</title>
+<style>
+  :root {
+    /* Paleta editorial y arquitectónica ЯeVive (contraste verificado WCAG 2.2 AA/AAA) */
+    --bg: #F6F5F2;
+    --surface: #FFFFFF;
+    --surface-alt: #FAF9F7;
+    --surface-hover: #F1EFEA;
+    --border: #E5E2DC;
+    --border-strong: #CCC7BE;
+
+    --ink: #18181B;           /* 17.7:1 sobre blanco */
+    --ink-2: #4A4A52;         /* 8.8:1 sobre blanco */
+    --ink-muted: #63636D;     /* 5.9:1 sobre blanco */
+
+    /* Identidad ЯeVive: rojo arquitectónico (R invertida) */
+    --brand: #B91C28;         /* 6.4:1 con texto blanco */
+    --brand-hover: #991520;
+    --brand-ink: #9E1620;     /* 7.4:1 sobre tint */
+    --brand-tint: #FDF2F2;
+    --brand-border: #F2C4C8;
+
+    /* Semánticos armónicos sobre base cálida */
+    --stone-bg: #F3F0EA;
+    --stone-border: #DED8CC;
+    --stone-ink: #3F3D38;
+
+    --eco: #1F573D;           /* 7.7:1 sobre eco-tint */
+    --eco-tint: #EDF5F0;
+    --eco-border: #C7DFD0;
+
+    --amber: #7C4710;         /* 6.89:1 sobre amber-tint */
+    --amber-tint: #FBF3E6;
+    --amber-border: #EED4AC;
+
+    --steel: #1B4973;         /* 8.4:1 sobre steel-tint */
+    --steel-tint: #EDF4FA;
+    --steel-border: #C2D8EC;
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --shadow-xs: 0 1px 2px rgba(24, 24, 27, 0.05);
+    --shadow-md: 0 12px 32px rgba(24, 24, 27, 0.14);
+
+    /* Tipografía base solicitada: Arial limpia y consistente con la memoria */
+    --font-sans: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+    --font-mono: Consolas, 'Liberation Mono', Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14.5px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    z-index: 200;
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .skip-link:focus { left: 16px; }
+
+  /* ======================== CABECERA Y NAVEGACION ======================== */
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .topbar-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 24px;
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .nav-steps {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-steps::-webkit-scrollbar { display: none; }
+
+  .step-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 13.5px;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.14s, color 0.14s, border-color 0.14s;
+  }
+  .step-tab:hover {
+    background: var(--surface-hover);
+    color: var(--ink);
+  }
+  .step-tab.active {
+    background: var(--brand-tint);
+    color: var(--brand-ink);
+    border-color: var(--brand-border);
+  }
+  .step-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--surface-hover);
+    border: 1px solid var(--border-strong);
+    color: var(--ink-2);
+    font-size: 11.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .step-tab.active .step-num {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+  }
+
+  .context-pill {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 6px 14px 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface-alt);
+    flex-shrink: 0;
+  }
+  .avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .context-meta { line-height: 1.25; }
+  .context-name { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink); }
+  .context-sub  { display: block; font-size: 11.5px; color: var(--ink-muted); }
+
+  /* ======================== CONTENEDOR PRINCIPAL ======================== */
+  .container {
+    max-width: 1320px;
+    margin: 24px auto 40px;
+    padding: 0 24px;
+  }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  .page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .page-head h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+  .page-head p {
+    font-size: 14px;
+    color: var(--ink-2);
+    margin-top: 4px;
+    max-width: none;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-xs);
+  }
+  .card-hd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .card-hd h2 {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .grid-config { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 20px; align-items: start; }
+  .grid-studio { display: grid; grid-template-columns: minmax(0, 1fr) 315px; gap: 18px; align-items: start; }
+  .grid-track  { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 20px; align-items: start; }
+  .grid-2      { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .grid-3      { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .grid-4      { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+  @media (max-width: 1040px) {
+    .grid-config, .grid-studio, .grid-track { grid-template-columns: minmax(0, 1fr); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .context-meta { display: none; }
+  }
+  @media (max-width: 640px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr); }
+    .topbar-inner, .container { padding-left: 16px; padding-right: 16px; }
+  }
+
+  /* ======================== BOTONES Y CONTROLES ======================== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 8px 15px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.14s, border-color 0.14s, color 0.14s;
+    text-decoration: none;
+  }
+  .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+  .btn-primary { background: var(--brand); color: #fff; }
+  .btn-primary:hover { background: var(--brand-hover); }
+
+  .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
+  .btn-secondary:hover { background: var(--surface-hover); }
+
+  .btn-soft { background: var(--brand-tint); color: var(--brand-ink); border-color: var(--brand-border); }
+  .btn-soft:hover { background: #FBE4E6; }
+
+  .btn-sm { min-height: 34px; padding: 6px 11px; font-size: 12.5px; }
+  .btn-block { width: 100%; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .segmented {
+    display: inline-flex;
+    background: var(--bg);
+    padding: 3px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    gap: 2px;
+    flex-wrap: wrap;
+  }
+  .seg-opt {
+    border: none;
+    background: transparent;
+    min-height: 34px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s;
+  }
+  .seg-opt:hover { color: var(--ink); }
+  .seg-opt.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgba(24, 24, 27, 0.1);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .badge-brand { background: var(--brand-tint); color: var(--brand-ink); border: 1px solid var(--brand-border); }
+  .badge-eco   { background: var(--eco-tint);   color: var(--eco);       border: 1px solid var(--eco-border); }
+  .badge-amber { background: var(--amber-tint); color: var(--amber);     border: 1px solid var(--amber-border); }
+  .badge-steel { background: var(--steel-tint); color: var(--steel);     border: 1px solid var(--steel-border); }
+  .badge-stone { background: var(--stone-bg);   color: var(--stone-ink); border: 1px solid var(--stone-border); }
+
+  /* ======================== IDENTIDAD VISUAL VECTORIAL ======================== */
+  .identity-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--brand);
+    border-radius: var(--radius-md);
+    padding: 13px 20px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .identity-copy strong { display: block; font-size: 14px; color: var(--ink); }
+  .identity-copy span   { display: block; font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
+
+  /* ======================== VISTA 1: COMPARATIVA ======================== */
+  .field { margin-bottom: 16px; }
+  .field-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 7px;
+  }
+  .mode-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .mode-tile {
+    text-align: center;
+    padding: 10px 6px;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .mode-tile:hover { border-color: var(--border-strong); background: var(--surface-alt); }
+  .mode-tile.active { border-color: var(--brand); background: var(--brand-tint); }
+  .mode-tile strong { display: block; font-size: 12px; color: var(--ink); margin-bottom: 4px; white-space: nowrap; }
+  .mode-tile.active strong { color: var(--brand-ink); }
+  .mode-tile span { display: block; font-size: 11.5px; color: var(--ink-2); line-height: 1.3; }
+
+  .select-field {
+    width: 100%;
+    min-height: 36px;
+    padding: 6px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  .slider-val { font-size: 14.5px; font-weight: 700; color: var(--brand-ink); }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--brand);
+    height: 6px;
+    cursor: pointer;
+  }
+  .slider-scale {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin-top: 5px;
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .toggle-text strong { display: block; font-size: 13px; color: var(--ink); }
+  .toggle-text span   { display: block; font-size: 12px; color: var(--ink-2); }
+  .switch { position: relative; width: 40px; height: 22px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .switch-track {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: var(--border-strong);
+    transition: background 0.15s;
+  }
+  .switch-track::after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    top: 3px;
+    left: 3px;
+    transition: transform 0.15s;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+  }
+  .switch input:checked + .switch-track { background: var(--brand); }
+  .switch input:checked + .switch-track::after { transform: translateX(18px); }
+
+  .concierge-box {
+    margin-top: 14px;
+    padding: 11px 13px;
+    border-radius: var(--radius-md);
+    background: var(--stone-bg);
+    border: 1px solid var(--stone-border);
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .concierge-av {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    background: var(--brand);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .concierge-txt strong { display: block; font-size: 12.5px; color: var(--ink); }
+  .concierge-txt span   { display: block; font-size: 11.5px; color: var(--ink-2); }
+
+  .savings-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 18px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .savings-eyebrow { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--brand-ink); }
+  .savings-num { font-size: 30px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1.15; margin-top: 2px; }
+  .savings-sub { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+
+  .bar-compare { margin-bottom: 18px; }
+  .bar-row { margin-bottom: 13px; }
+  .bar-meta { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; gap: 8px; }
+  .bar-track { height: 11px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.2s ease; }
+  .bar-fill.revive { background: var(--brand); }
+  .bar-fill.new    { background: #A1A1AA; }
+
+  .clean-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .clean-table th {
+    text-align: left;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .clean-table td {
+    padding: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .clean-table tr:last-child td { border-bottom: none; }
+  .val-strong { font-weight: 700; color: var(--ink); }
+  .val-eco    { font-weight: 700; color: var(--eco); }
+  .val-muted  { color: var(--ink-2); }
+
+  /* ======================== VISTA 2: INVENTARIO QR (KPI REDISEÑADOS) ======================== */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 960px) { .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .kpi-strip { grid-template-columns: minmax(0, 1fr); } }
+
+  .kpi-pill-card {
+    border-radius: var(--radius-md);
+    padding: 11px 14px 12px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-top-width: 3px;
+    box-shadow: var(--shadow-xs);
+    transition: transform 0.12s ease;
+  }
+  .kpi-pill-card:hover { transform: translateY(-1px); }
+
+  .kpi-tone-stone {
+    background: var(--stone-bg);
+    border-color: var(--stone-border);
+    border-top-color: #52525B;
+  }
+  .kpi-tone-eco {
+    background: var(--eco-tint);
+    border-color: var(--eco-border);
+    border-top-color: var(--eco);
+  }
+  .kpi-tone-amber {
+    background: var(--amber-tint);
+    border-color: var(--amber-border);
+    border-top-color: var(--amber);
+  }
+  .kpi-tone-brand {
+    background: var(--brand-tint);
+    border-color: var(--brand-border);
+    border-top-color: var(--brand);
+  }
+
+  .kpi-head-row {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-bottom: 3px;
+  }
+  .kpi-head-row svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  .kpi-tone-stone .kpi-head-row { color: var(--stone-ink); }
+  .kpi-tone-eco   .kpi-head-row { color: var(--eco); }
+  .kpi-tone-amber .kpi-head-row { color: var(--amber); }
+  .kpi-tone-brand .kpi-head-row { color: var(--brand-ink); }
+
+  .kpi-num {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .kpi-tone-stone .kpi-num { color: var(--ink); }
+  .kpi-tone-eco   .kpi-num { color: #1B4B34; }
+  .kpi-tone-amber .kpi-num { color: #6B3A08; }
+  .kpi-tone-brand .kpi-num { color: #8A141E; }
+
+  .kpi-share {
+    font-size: 11px;
+    margin-top: 2px;
+    color: var(--ink-muted);
+  }
+
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .search-wrap { position: relative; min-width: 230px; }
+  .search-wrap svg {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 15px;
+    color: var(--ink-muted);
+    pointer-events: none;
+  }
+  .search-box {
+    width: 100%;
+    min-height: 36px;
+    padding: 6px 11px 6px 32px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    background: var(--surface);
+  }
+
+  .data-table-wrap { overflow-x: auto; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .data-table th {
+    background: var(--surface-alt);
+    color: var(--ink-muted);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-align: left;
+    padding: 10px 11px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .data-table td {
+    padding: 11px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .data-table tbody tr:hover td { background: var(--surface-alt); }
+  .qr-code { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--ink); }
+  .table-footnote {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--ink-muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* ======================== VISTA 3: PLANO 2D Y 3D ======================== */
+  .studio-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .studio-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+  .space-metrics {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--ink-2);
+  }
+  .space-metrics strong { color: var(--ink); }
+
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px;
+  }
+  .stage.mode-2d { grid-template-columns: minmax(0, 1fr); }
+  .stage.mode-3d { grid-template-columns: minmax(0, 1fr); }
+  .stage.mode-2d .pane-3d { display: none; }
+  .stage.mode-3d .pane-2d { display: none; }
+  @media (max-width: 900px) { .stage { grid-template-columns: minmax(0, 1fr); } }
+
+  .pane {
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .pane-head {
+    padding: 8px 12px;
+    background: var(--surface-alt);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .pane-hint { font-weight: 400; color: var(--ink-muted); font-size: 11.5px; }
+  .cam-presets { display: inline-flex; gap: 4px; }
+  .cam-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink-2);
+    padding: 3px 9px;
+    border-radius: 5px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .cam-btn:hover { background: var(--surface-hover); color: var(--ink); }
+
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    overflow: hidden;
+    background: var(--surface-alt);
+  }
+  .canvas-wrap canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    user-select: none;
+  }
+  #canvas2D { cursor: grab; }
+  #canvas2D.dragging { cursor: grabbing; }
+  #canvas3D { cursor: grab; }
+  #canvas3D.orbiting { cursor: grabbing; }
+
+  .alert-bar {
+    display: none;
+    margin-top: 12px;
+    padding: 9px 13px;
+    border-radius: var(--radius-sm);
+    background: var(--brand-tint);
+    border: 1px solid var(--brand-border);
+    color: var(--brand-ink);
+    font-size: 12.5px;
+    font-weight: 700;
+    align-items: center;
+    gap: 8px;
+  }
+  .alert-bar.visible { display: flex; }
+
+  .inspector-panel {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 13px;
+    margin-bottom: 14px;
+  }
+  .inspector-kicker { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); }
+  .inspector-title  { font-size: 14.5px; font-weight: 700; color: var(--ink); margin: 3px 0 4px; }
+  .inspector-meta   { font-size: 12.5px; color: var(--ink-2); margin-bottom: 10px; }
+  .inspector-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .notes-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 165px;
+    overflow-y: auto;
+    margin: 8px 0 10px;
+  }
+  .note-item {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    font-size: 12.5px;
+  }
+  .note-meta { font-size: 11px; color: var(--ink-muted); font-weight: 700; margin-bottom: 2px; }
+  .note-area {
+    width: 100%;
+    min-height: 58px;
+    padding: 8px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    resize: vertical;
+    margin-bottom: 8px;
+    background: var(--surface);
+  }
+  .approved-box {
+    display: none;
+    margin-top: 9px;
+    padding: 8px 11px;
+    border-radius: var(--radius-sm);
+    background: var(--eco-tint);
+    border: 1px solid var(--eco-border);
+    color: var(--eco);
+    font-size: 12.5px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  /* ======================== VISTA 4: SEGUIMIENTO Y CIERRE ======================== */
+  .timeline { display: flex; flex-direction: column; gap: 10px; }
+  .milestone {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 14px 15px;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .milestone:hover { background: var(--surface-alt); border-color: var(--border-strong); }
+  .milestone.selected { border-color: var(--brand); background: #FFFDFD; }
+
+  .ms-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .milestone.ms-w1 .ms-num { background: var(--amber); }
+  .milestone.ms-qa .ms-num { background: var(--steel); }
+  .milestone.selected .ms-num { background: var(--brand); }
+
+  .ms-content { flex: 1; }
+  .ms-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 3px;
+  }
+  .ms-title { font-size: 14px; font-weight: 700; color: var(--ink); }
+  .ms-desc  { font-size: 13px; color: var(--ink-2); }
+
+  .trace-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin-top: 12px;
+  }
+  .trace-table th {
+    text-align: left;
+    padding: 7px 8px;
+    background: var(--surface-alt);
+    color: var(--ink-muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .trace-table td {
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink-2);
+  }
+
+  .doc-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px 15px;
+    background: var(--surface-alt);
+    margin-bottom: 11px;
+  }
+  .doc-card:last-child { margin-bottom: 0; }
+  .doc-card h3 { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+  .doc-card p  { font-size: 12.5px; color: var(--ink-2); margin-bottom: 10px; }
+
+  /* ======================== PIE DE PAGINA Y EVALUACION UX ======================== */
+  .site-footer {
+    max-width: 1320px;
+    margin: 0 auto 32px;
+    padding: 14px 24px 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  /* ======================== DIALOGOS MODALES ======================== */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 24, 27, 0.52);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    max-width: 720px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border);
+  }
+  .modal-hd {
+    padding: 15px 22px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .modal-hd h2 { font-size: 16px; font-weight: 700; color: var(--ink); }
+  .modal-x {
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-2);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-x:hover { background: var(--surface-hover); color: var(--ink); }
+  .modal-bd { padding: 20px 22px; }
+  .modal-ft {
+    padding: 13px 22px;
+    border-top: 1px solid var(--border);
+    background: var(--surface-alt);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .cert-box {
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    background: var(--surface);
+  }
+  .ods-seal {
+    background: #B8860B;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .fg-quad {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px;
+    background: var(--surface-alt);
+  }
+  .fg-quad label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 5px;
+  }
+  .fg-quad textarea {
+    width: 100%;
+    min-height: 64px;
+    padding: 7px 9px;
+    border: 1px solid var(--border-strong);
+    border-radius: 5px;
+    background: var(--surface);
+    font-size: 12.5px;
+    resize: vertical;
+  }
+
+  @media print {
+    .topbar, .container, .site-footer, .skip-link { display: none !important; }
+    .modal-backdrop { position: static; background: none; padding: 0; display: block !important; }
+    .modal-box { box-shadow: none; border: none; max-width: 100%; max-height: none; }
+    .modal-ft, .modal-x { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+<!-- ============================ CABECERA ============================ -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#" class="brand-lockup" aria-label="ЯeVive, inicio del portal" onclick="switchView('view1'); return false;">
+      <svg width="136" height="36" viewBox="0 0 136 36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ЯeVive">
+        <circle cx="18" cy="18" r="15.5" stroke="#B91C28" stroke-width="2" stroke-dasharray="78 18" stroke-linecap="round"/>
+        <path d="M23.5 10H15.2C12.3 10 10.6 11.7 10.6 14.3C10.6 16.5 11.9 18 14.2 18.5L10.3 26H13.7L17.2 18.8H20.4V26H23.5V10ZM20.4 16.2H15.8C14.3 16.2 13.6 15.5 13.6 14.3C13.6 13.1 14.3 12.4 15.8 12.4H20.4V16.2Z" fill="#B91C28"/>
+        <text x="41" y="25" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.6">
+          <tspan fill="#B91C28">Я</tspan><tspan fill="#18181B">eVive</tspan>
+        </text>
+      </svg>
+    </a>
+
+    <nav class="nav-steps" role="tablist" aria-label="Fases del expediente">
+      <button type="button" class="step-tab active" role="tab" aria-selected="true" data-view="view1">
+        <span class="step-num">1</span> Comparativa
+      </button>
+      <button type="button" class="step-tab" role="tab" aria-selected="false" data-view="view2">
+        <span class="step-num">2</span> Inventario QR
+      </button>
+      <button type="button" class="step-tab" role="tab" aria-selected="false" data-view="view3">
+        <span class="step-num">3</span> Plano 2D y 3D
+      </button>
+      <button type="button" class="step-tab" role="tab" aria-selected="false" data-view="view4">
+        <span class="step-num">4</span> Seguimiento y cierre
+      </button>
+    </nav>
+
+    <div class="context-pill">
+      <div class="avatar" aria-hidden="true">MG</div>
+      <div class="context-meta">
+        <span class="context-name">Marta Gómez</span>
+        <span class="context-sub" id="headerSummary">18 puestos · 4.140 € · Madrid</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="contenido-principal" class="container">
+
+  <!-- ================================================================ -->
+  <!-- VISTA 1: PRESUPUESTO COMPARATIVO                                 -->
+  <!-- ================================================================ -->
+  <section id="view1" class="view active" role="tabpanel" aria-label="Presupuesto comparativo">
+    <div class="page-head">
+      <div>
+        <h1>Presupuesto comparativo</h1>
+        <p>Configura modalidad, ubicación y volumen para obtener un precio cerrado frente a la compra de mobiliario nuevo.</p>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="openOnePageQuoteModal()">Ver presupuesto en PDF</button>
+      </div>
+    </div>
+
+    <div class="identity-strip">
+      <div class="identity-copy">
+        <strong>Gestión circular de mobiliario corporativo</strong>
+        <span>Peritaje en origen, flota fuera de horario, control de calidad independiente y certificado ODS 12.</span>
+      </div>
+      <svg width="236" height="44" viewBox="0 0 236 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="4" y="16" width="32" height="4" rx="1.5" fill="#18181B"/>
+        <rect x="8" y="20" width="3" height="14" rx="1" fill="#4A4A52"/>
+        <rect x="29" y="20" width="3" height="14" rx="1" fill="#4A4A52"/>
+        <rect x="14" y="8" width="12" height="7" rx="1" stroke="#B91C28" stroke-width="1.8"/>
+        <line x1="46" y1="22" x2="64" y2="22" stroke="#CCC7BE" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <rect x="74" y="9" width="26" height="26" rx="4" stroke="#18181B" stroke-width="1.8" fill="#FAF9F7"/>
+        <rect x="79" y="14" width="6" height="6" fill="#B91C28"/>
+        <rect x="89" y="14" width="6" height="6" fill="#18181B"/>
+        <rect x="79" y="24" width="6" height="6" fill="#18181B"/>
+        <rect x="89" y="24" width="3" height="3" fill="#B91C28"/>
+        <rect x="92" y="27" width="3" height="3" fill="#18181B"/>
+        <line x1="110" y1="22" x2="128" y2="22" stroke="#CCC7BE" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <circle cx="151" cy="22" r="13" stroke="#B91C28" stroke-width="2" stroke-dasharray="60 16" stroke-linecap="round"/>
+        <circle cx="151" cy="22" r="5" fill="#FDF2F2" stroke="#18181B" stroke-width="1.6"/>
+        <line x1="174" y1="22" x2="192" y2="22" stroke="#CCC7BE" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <rect x="202" y="8" width="26" height="28" rx="3" stroke="#18181B" stroke-width="1.8" fill="#FAF9F7"/>
+        <line x1="208" y1="16" x2="222" y2="16" stroke="#4A4A52" stroke-width="1.6" stroke-linecap="round"/>
+        <line x1="208" y1="21" x2="220" y2="21" stroke="#4A4A52" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="218" cy="29" r="3.5" fill="#B91C28"/>
+      </svg>
+    </div>
+
+    <div class="grid-config">
+      <div class="card">
+        <div class="card-hd"><h2>Parámetros del expediente</h2></div>
+
+        <div class="field">
+          <div class="field-label"><span>Modalidad</span></div>
+          <div class="mode-grid-3">
+            <button type="button" class="mode-tile" id="modeExpress" onclick="setMode('express')">
+              <strong>ЯeVive Express</strong>
+              <span>Retirada, taller básico y retorno QR.</span>
+            </button>
+            <button type="button" class="mode-tile active" id="modeReorg" onclick="setMode('reorg')">
+              <strong>Reorganización</strong>
+              <span>Redistribución con plano 2D y 3D.</span>
+            </button>
+            <button type="button" class="mode-tile" id="modeBolsa" onclick="setMode('bolsa')">
+              <strong>Bolsa anual</strong>
+              <span>Contrato recurrente hoteles y espacios.</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div>
+            <label for="selRegion" style="display:block; font-size:12.5px; font-weight:700; margin-bottom:5px;">Ubicación</label>
+            <select id="selRegion" class="select-field" onchange="updateQuote()">
+              <option value="Madrid">Comunidad de Madrid</option>
+              <option value="Toledo">Toledo (limítrofe)</option>
+              <option value="Guadalajara">Guadalajara (limítrofe)</option>
+              <option value="Segovia">Segovia (limítrofe)</option>
+              <option value="Avila">Ávila (limítrofe)</option>
+            </select>
+          </div>
+          <div>
+            <label for="selSegment" style="display:block; font-size:12.5px; font-weight:700; margin-bottom:5px;">Perfil cliente</label>
+            <select id="selSegment" class="select-field" onchange="updateQuote()">
+              <option value="Oficina administrativa">Oficina administrativa</option>
+              <option value="Espacio compartido">Espacio compartido</option>
+              <option value="Establecimiento hotelero">Hotel</option>
+              <option value="Licitación circular">Licitación circular</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label">
+            <label for="puestosRange">Volumen del espacio</label>
+            <span class="slider-val" id="puestosLabel">18 puestos</span>
+          </div>
+          <input type="range" id="puestosRange" min="5" max="40" value="18" oninput="updateQuote()">
+          <div class="slider-scale"><span>5 puestos</span><span>20</span><span>40 puestos</span></div>
+        </div>
+
+        <div class="field">
+          <label class="toggle-row">
+            <div class="toggle-text">
+              <strong>Ejecución fuera de horario</strong>
+              <span>Montaje en fin de semana con cero días de parada</span>
+            </div>
+            <span class="switch">
+              <input type="checkbox" id="chkNight" checked onchange="updateQuote()">
+              <span class="switch-track"></span>
+            </span>
+          </label>
+          <label class="toggle-row">
+            <div class="toggle-text">
+              <strong>Cesión al catálogo circular</strong>
+              <span>Bonificación directa por mobiliario sobrante apto</span>
+            </div>
+            <span class="switch">
+              <input type="checkbox" id="chkCatalog" checked onchange="updateQuote()">
+              <span class="switch-track"></span>
+            </span>
+          </label>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-block" onclick="switchView('view2')">
+          Continuar a inventario QR
+        </button>
+
+        <!-- Interlocutor único (enfoque Concierge del MVS) -->
+        <div class="concierge-box">
+          <div class="concierge-av" aria-hidden="true">LS</div>
+          <div class="concierge-txt">
+            <strong>Interlocutor único: Laura Serrano</strong>
+            <span>Gestora de proyecto asignada · Madrid</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" aria-live="polite">
+        <div class="savings-box">
+          <div>
+            <div class="savings-eyebrow">Ahorro directo estimado</div>
+            <div class="savings-num" id="savingsAmount">7.560 €</div>
+            <div class="savings-sub" id="savingsPct">64,6 % menos frente a sustituir el mobiliario</div>
+          </div>
+          <div style="text-align:right;">
+            <span class="badge badge-eco" id="wastePill">864 kg de residuo evitado</span>
+            <div class="savings-sub" style="margin-top:6px;" id="co2Pill">1.382 kg CO₂e evitados</div>
+          </div>
+        </div>
+
+        <div class="bar-compare">
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span><strong>ЯeVive</strong> · <span id="reviveSubtitle" style="color:var(--ink-2);">Reorganización (18 puestos · Madrid)</span></span>
+              <strong style="color:var(--brand-ink);" id="priceRevive">4.140 €</strong>
+            </div>
+            <div class="bar-track"><div class="bar-fill revive" id="barRevive" style="width:35%;"></div></div>
+          </div>
+          <div class="bar-row" style="margin-bottom:0;">
+            <div class="bar-meta">
+              <span style="color:var(--ink-2);">Desechar y comprar mobiliario nuevo</span>
+              <strong style="color:var(--ink-2);" id="priceNew">11.700 €</strong>
+            </div>
+            <div class="bar-track"><div class="bar-fill new" style="width:100%;"></div></div>
+          </div>
+        </div>
+
+        <table class="clean-table" aria-label="Comparativa de condiciones del servicio">
+          <thead>
+            <tr>
+              <th>Criterio</th>
+              <th>ЯeVive</th>
+              <th>Compra convencional</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Parada operativa</td>
+              <td class="val-eco" id="reviveDowntime">0 días laborables</td>
+              <td class="val-muted">3 a 5 días laborables</td>
+            </tr>
+            <tr>
+              <td>Plazo operativo</td>
+              <td class="val-strong" id="reviveLeadTime">5 días (margen preventivo de 48 h en nave)</td>
+              <td class="val-muted">4 a 6 semanas de suministro</td>
+            </tr>
+            <tr>
+              <td>Gestión y cobro</td>
+              <td class="val-strong">Interlocutor único y factura consolidada</td>
+              <td class="val-muted">3 a 4 proveedores distintos</td>
+            </tr>
+            <tr>
+              <td>Garantía técnica</td>
+              <td class="val-strong">24 meses tras inspección independiente</td>
+              <td class="val-muted">Sin cobertura de retirada previa</td>
+            </tr>
+            <tr>
+              <td>Trazabilidad ambiental</td>
+              <td class="val-eco">Certificado ODS 12 y gestor autorizado</td>
+              <td class="val-muted" id="newWasteRow">864 kg enviados a vertedero</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- VISTA 2: INVENTARIO QR, GARANTIAS Y CATALOGO CIRCULAR            -->
+  <!-- ================================================================ -->
+  <section id="view2" class="view" role="tabpanel" aria-label="Inventario QR y garantías">
+    <div class="page-head">
+      <div>
+        <h1>Inventario QR y garantías</h1>
+        <p>Auditoría en origen con clasificación técnica de estado. Abre cualquier fila para consultar su ficha de garantía.</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="openCatalogModal()">Catálogo circular</button>
+        <button type="button" class="btn btn-primary" onclick="switchView('view3')">Abrir plano espacial</button>
+      </div>
+    </div>
+
+    <!-- 4 Etiquetas KPI compactas, centradas y con tonos armónicos diferenciados -->
+    <div class="kpi-strip" aria-label="Resumen cuantitativo del inventario">
+      <div class="kpi-pill-card kpi-tone-stone">
+        <div class="kpi-head-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+          </svg>
+          <span>Piezas etiquetadas</span>
+        </div>
+        <div class="kpi-num" id="kpiTotal">54</div>
+        <div class="kpi-share">100 % auditadas con QR</div>
+      </div>
+
+      <div class="kpi-pill-card kpi-tone-eco">
+        <div class="kpi-head-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.3 2.3 4.7-5.3"/>
+          </svg>
+          <span>Reubicación directa</span>
+        </div>
+        <div class="kpi-num" id="kpiDirect">31</div>
+        <div class="kpi-share" id="kpiDirectPct">57 % · Grado A</div>
+      </div>
+
+      <div class="kpi-pill-card kpi-tone-amber">
+        <div class="kpi-head-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-5.8 5.8a1.5 1.5 0 0 0 2.1 2.1l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.2 2.2-2.1-2.1 2.2-2.2z"/>
+          </svg>
+          <span>Reacondicionamiento en nave</span>
+        </div>
+        <div class="kpi-num" id="kpiWorkshop">19</div>
+        <div class="kpi-share" id="kpiWorkshopPct">35 % · Grado B (W1)</div>
+      </div>
+
+      <div class="kpi-pill-card kpi-tone-brand">
+        <div class="kpi-head-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="3 6 5 6 21 6"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/>
+          </svg>
+          <span>Retirada a gestor autorizado</span>
+        </div>
+        <div class="kpi-num" id="kpiRecycle">4</div>
+        <div class="kpi-share" id="kpiRecyclePct">8 % · Descarte trazado</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="toolbar">
+        <div class="segmented" role="group" aria-label="Filtrar inventario por estado">
+          <button type="button" class="seg-opt active" onclick="filterInventory('all', this)">Todas</button>
+          <button type="button" class="seg-opt" onclick="filterInventory('apto', this)">Apto directo</button>
+          <button type="button" class="seg-opt" onclick="filterInventory('taller', this)">En nave</button>
+          <button type="button" class="seg-opt" onclick="filterInventory('gestor', this)">Gestor</button>
+        </div>
+
+        <div class="toolbar-right">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="search" class="search-box" id="invSearch" placeholder="Buscar código, mueble o zona" oninput="renderInventory()">
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="exportInventoryCsv()">Exportar CSV</button>
+        </div>
+      </div>
+
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Código QR</th>
+              <th>Elemento</th>
+              <th>Zona origen</th>
+              <th>Grado</th>
+              <th>Estado</th>
+              <th>Actuación prevista</th>
+              <th>Garantía</th>
+              <th style="text-align:right;">Documentación</th>
+            </tr>
+          </thead>
+          <tbody id="invTableBody"></tbody>
+        </table>
+      </div>
+      <div class="table-footnote">
+        <span id="invSampleNote">Mostrando 10 piezas representativas de 54 etiquetadas en la hoja de control MVS.</span>
+        <span>Clasificación validada tras control de calidad independiente.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- VISTA 3: PLANO 2D Y PERSPECTIVA 3D                               -->
+  <!-- ================================================================ -->
+  <section id="view3" class="view" role="tabpanel" aria-label="Distribución espacial 2D y 3D">
+    <div class="page-head">
+      <div>
+        <h1>Distribución espacial</h1>
+        <p>Arrastra cualquier pieza en planta 2D y gira la vista 3D desde arriba para validar pasos y encaje.</p>
+      </div>
+      <div class="segmented" role="group" aria-label="Alternar entre estado actual y propuesta">
+        <button type="button" class="seg-opt" id="btnBefore" onclick="loadLayout('before')">Estado actual</button>
+        <button type="button" class="seg-opt active" id="btnAfter" onclick="loadLayout('after')">Propuesta ЯeVive</button>
+      </div>
+    </div>
+
+    <div class="grid-studio">
+      <div class="card" style="padding:16px;">
+        <div class="studio-bar">
+          <div class="studio-group">
+            <div class="segmented" role="group" aria-label="Seleccionar paneles visibles">
+              <button type="button" class="seg-opt active" id="btnSplit" onclick="setStageMode('split')">Vista 2D y 3D</button>
+              <button type="button" class="seg-opt" id="btnOnly2D" onclick="setStageMode('2d')">Solo planta 2D</button>
+              <button type="button" class="seg-opt" id="btnOnly3D" onclick="setStageMode('3d')">Solo vista 3D</button>
+            </div>
+          </div>
+
+          <div class="studio-group">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="rotateSelected()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/>
+              </svg>
+              Girar 90 grados
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="addExtraDesk()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              Añadir puesto
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnUndo" onclick="undoLayout()" disabled>Deshacer</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="resetCurrentLayout()">Restablecer</button>
+          </div>
+        </div>
+
+        <div class="space-metrics">
+          <span>Superficie útil: <strong>70 m² (10 × 7 m)</strong></span>
+          <span>Piezas en planta: <strong id="spaceCount">8 elementos</strong></span>
+          <span>Estado de pasos: <strong id="spaceClearance" style="color:var(--eco);">Libre de solapamientos</strong></span>
+        </div>
+
+        <div id="canvasStage" class="stage">
+          <div class="pane pane-2d">
+            <div class="pane-head">
+              <span>Planta 2D interactiva</span>
+              <span class="pane-hint">Arrastra con ratón o usa teclado</span>
+            </div>
+            <div class="canvas-wrap" id="wrap2D">
+              <canvas id="canvas2D" tabindex="0" aria-label="Plano interactivo de oficina en 2D"></canvas>
+            </div>
+          </div>
+
+          <div class="pane pane-3d">
+            <div class="pane-head">
+              <span>Perspectiva 3D</span>
+              <div class="cam-presets">
+                <button type="button" class="cam-btn" onclick="setCamPreset('iso')">Isométrica</button>
+                <button type="button" class="cam-btn" onclick="setCamPreset('front')">Frontal</button>
+                <button type="button" class="cam-btn" onclick="setCamPreset('top')">Cenital</button>
+              </div>
+            </div>
+            <div class="canvas-wrap" id="wrap3D">
+              <canvas id="canvas3D" aria-label="Vista tridimensional interactiva de la oficina"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div id="collisionAlert" class="alert-bar" role="status" aria-live="polite">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <span id="collisionText">Solapamiento detectado entre dos piezas.</span>
+        </div>
+      </div>
+
+      <div class="card" style="padding:18px;">
+        <div class="inspector-panel">
+          <div class="inspector-kicker">Elemento seleccionado</div>
+          <div class="inspector-title" id="selName">Isla 1 · RV-26-001</div>
+          <div class="inspector-meta" id="selCoords">1,60 × 0,80 m · Posición (1,8; 1,5) · 0°</div>
+          <div class="inspector-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openSelectedQr()">Ver ficha QR</button>
+            <button type="button" class="btn btn-soft btn-sm" id="btnRemoveExtra" onclick="removeSelectedExtra()" disabled>Quitar puesto</button>
+          </div>
+        </div>
+
+        <label for="commentInput" style="display:block; font-size:13px; font-weight:700; color:var(--ink);">Notas para el gestor único</label>
+        <div class="notes-feed" id="commentList"></div>
+
+        <textarea id="commentInput" class="note-area" placeholder="Escribe un ajuste concreto sobre esta distribución"></textarea>
+        <button type="button" class="btn btn-secondary btn-sm btn-block" style="margin-bottom:13px;" onclick="addComment()">Guardar nota</button>
+
+        <div style="border-top:1px solid var(--border); padding-top:13px;">
+          <button type="button" class="btn btn-primary btn-block" id="approveBtn" onclick="approveLayout()">
+            Aprobar distribución
+          </button>
+          <div class="approved-box" id="approveStatus">
+            Distribución aprobada por Marta Gómez
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- VISTA 4: SEGUIMIENTO OPERATIVO Y CIERRE DOCUMENTAL               -->
+  <!-- ================================================================ -->
+  <section id="view4" class="view" role="tabpanel" aria-label="Seguimiento operativo y cierre">
+    <div class="page-head">
+      <div>
+        <h1>Seguimiento y documentación</h1>
+        <p>Trazabilidad completa con separación explícita entre reacondicionamiento en nave y control de calidad.</p>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <span class="badge badge-stone" id="planSyncBadge">Plano espacial: pendiente de validación</span>
+        <span class="badge badge-eco">Expediente RV-2026-0142 · Finalizado</span>
+      </div>
+    </div>
+
+    <div class="grid-track">
+      <div class="card">
+        <div class="card-hd"><h2>Hitos del servicio</h2></div>
+        <div class="timeline" id="timelineList"></div>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-hd"><h2>Detalle de la fase y trazabilidad QR</h2></div>
+          <div id="phaseDetailBox" style="font-size:13.5px; color:var(--ink-2);"></div>
+
+          <table class="trace-table" aria-label="Registro de lecturas QR en flota inversa y nave">
+            <thead>
+              <tr>
+                <th>Punto de control</th>
+                <th>Lecturas QR</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Recogida origen (20:30 h)</td>
+                <td><strong id="trPicked">54 / 54</strong></td>
+                <td><span class="badge badge-eco">Sin incidencias</span></td>
+              </tr>
+              <tr>
+                <td>Entrada nave y taller W1</td>
+                <td><strong id="trWorkshop">19 / 19</strong></td>
+                <td><span class="badge badge-amber">Margen 48 h ok</span></td>
+              </tr>
+              <tr>
+                <td>Inspección Calidad independiente</td>
+                <td><strong id="trQa">50 / 50</strong></td>
+                <td><span class="badge badge-steel">Verificado</span></td>
+              </tr>
+              <tr>
+                <td>Montaje final en destino</td>
+                <td><strong id="trDone">50 / 50</strong></td>
+                <td><span class="badge badge-eco">Entregado</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-hd"><h2>Documentos de cierre</h2></div>
+          <div class="doc-card">
+            <h3>Factura consolidada</h3>
+            <p>Importe único para peritaje QR, flota inversa, reacondicionamiento y montaje fuera de horario.</p>
+            <button type="button" class="btn btn-primary btn-sm btn-block" onclick="openInvoiceModal()">Abrir factura</button>
+          </div>
+          <div class="doc-card">
+            <h3>Certificado ambiental ODS 12</h3>
+            <p>Acreditación de residuos evitados, tasa de circularidad y gestión autorizada de descartes.</p>
+            <button type="button" class="btn btn-soft btn-sm btn-block" onclick="openCertModal()">Abrir certificado ODS 12</button>
+          </div>
+          <div class="doc-card">
+            <h3>Garantía consolidada del expediente</h3>
+            <p>Cobertura de 18 a 24 meses respaldada por el control de calidad independiente.</p>
+            <button type="button" class="btn btn-secondary btn-sm btn-block" onclick="openGlobalWarrantyModal()">Abrir garantía consolidada</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================ PIE DISCRETO + FEEDBACK GRID ============================ -->
+<footer class="site-footer">
+  <span>ЯeVive Circular S.L. · Prototipo de alta fidelidad (Fase MVS: Concierge y Mago de Oz) · Comunidad de Madrid</span>
+  <button type="button" class="btn btn-secondary btn-sm" onclick="openFeedbackGridModal()">
+    Evaluación UX (Feedback Grid)
+  </button>
+</footer>
+
+<!-- ============================ MODAL ACCESIBLE ============================ -->
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="closeModal(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-hd">
+      <h2 id="modalTitle">Documento</h2>
+      <button type="button" class="modal-x" aria-label="Cerrar ventana" onclick="closeModal()">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-bd" id="modalBody"></div>
+    <div class="modal-ft" id="modalFooter">
+      <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">Imprimir o guardar PDF</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="closeModal()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================================
+// ESTADO GLOBAL DEL EXPEDIENTE
+// ============================================================================
+const state = {
+  mode: 'reorg',           // 'express' | 'reorg' | 'bolsa'
+  region: 'Madrid',
+  segment: 'Oficina administrativa',
+  puestos: 18,
+  nightWork: true,
+  catalogCredit: true,
+  revivePrice: 4140,
+  newPrice: 11700,
+  wasteKg: 864,
+  co2Kg: 1382,
+  totalPieces: 54,
+  directPieces: 31,
+  workshopPieces: 19,
+  recyclePieces: 4,
+  invFilter: 'all',
+  layoutScenario: 'after',
+  stageMode: 'split',
+  selectedId: 'desk1',
+  hoveredId: null,
+  extraCount: 0,
+  layoutApproved: false
+};
+
+const feedbackStore = {
+  caso1: {
+    perfil: 'Responsable de oficina administrativa (Madrid)',
+    funciona: 'La comparativa directa frente a comprar mobiliario nuevo aclara el ahorro en segundos.',
+    mejorar: 'Indicar el plazo estimado en días laborables desde la primera pantalla.',
+    dudas: 'Si la cesión al catálogo circular exige un número mínimo de piezas.',
+    ideas: 'Permitir descargar el presupuesto cerrado en una sola hoja para dirección.'
+  },
+  caso2: {
+    perfil: 'Dirección de establecimiento hotelero o espacio compartido',
+    funciona: 'La separación entre taller y control de calidad genera confianza en la garantía.',
+    mejorar: 'Facilitar una opción rápida para contratos recurrentes anuales.',
+    dudas: 'Cobertura geográfica fuera de la capital hacia provincias limítrofes.',
+    ideas: 'Añadir descarga directa del inventario QR en formato CSV.'
+  }
+};
+
+const fmtEur = n => Math.round(n).toLocaleString('es-ES') + ' €';
+
+// ============================================================================
+// NAVEGACION ENTRE VISTAS
+// ============================================================================
+function switchView(viewId) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.step-tab').forEach(b => {
+    const active = b.dataset.view === viewId;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+  document.getElementById(viewId).classList.add('active');
+
+  if (viewId === 'view3') {
+    requestAnimationFrame(() => {
+      syncCanvasSizes();
+      drawAllNow();
+    });
+  }
+}
+
+document.querySelectorAll('.step-tab').forEach(btn => {
+  btn.addEventListener('click', () => switchView(btn.dataset.view));
+});
+
+// ============================================================================
+// VISTA 1: MOTOR DE COMPARATIVA ECONOMICA (MODELO MIXTO + LIMITROFES)
+// ============================================================================
+function setMode(mode) {
+  state.mode = mode;
+  document.getElementById('modeExpress').classList.toggle('active', mode === 'express');
+  document.getElementById('modeReorg').classList.toggle('active', mode === 'reorg');
+  document.getElementById('modeBolsa').classList.toggle('active', mode === 'bolsa');
+  updateQuote();
+}
+
+function getModeLabel() {
+  if (state.mode === 'express') return 'ЯeVive Express';
+  if (state.mode === 'bolsa') return 'Bolsa anual recurrente';
+  return 'Reorganización pequeña';
+}
+
+function updateQuote() {
+  state.puestos = parseInt(document.getElementById('puestosRange').value, 10);
+  state.region = document.getElementById('selRegion').value;
+  state.segment = document.getElementById('selSegment').value;
+  state.nightWork = document.getElementById('chkNight').checked;
+  state.catalogCredit = document.getElementById('chkCatalog').checked;
+
+  document.getElementById('puestosLabel').textContent = `${state.puestos} puestos`;
+
+  const regionPlus = state.region === 'Madrid' ? 0 : 220;
+  let baseRevive = 0;
+  if (state.mode === 'express') {
+    baseRevive = 650 + state.puestos * 95;
+  } else if (state.mode === 'bolsa') {
+    baseRevive = 4200 + state.puestos * 100;
+  } else {
+    baseRevive = 1200 + state.puestos * 185;
+  }
+
+  const nightAdj = state.nightWork ? 0 : -150;
+  const credit = state.catalogCredit ? Math.round(state.puestos * 20) : 0;
+  state.revivePrice = Math.max(950, baseRevive + regionPlus + nightAdj - credit);
+
+  state.newPrice = state.mode === 'bolsa'
+    ? Math.round(state.puestos * 820)
+    : state.puestos * 650;
+
+  const savings = Math.max(400, state.newPrice - state.revivePrice);
+  const pct = ((savings / state.newPrice) * 100).toFixed(1).replace('.', ',');
+  const ratio = Math.max(12, Math.min(95, (state.revivePrice / state.newPrice) * 100));
+
+  state.wasteKg = state.puestos * 48;
+  state.co2Kg = Math.round(state.wasteKg * 1.6);
+
+  document.getElementById('headerSummary').textContent =
+    `${state.puestos} puestos · ${fmtEur(state.revivePrice)} · ${state.region}`;
+
+  document.getElementById('savingsAmount').textContent = fmtEur(savings);
+  document.getElementById('savingsPct').textContent = `${pct} % menos frente a sustituir el mobiliario`;
+  document.getElementById('wastePill').textContent = `${state.wasteKg.toLocaleString('es-ES')} kg de residuo evitado`;
+  document.getElementById('co2Pill').textContent = `${state.co2Kg.toLocaleString('es-ES')} kg CO₂e evitados`;
+
+  document.getElementById('reviveSubtitle').textContent =
+    `${getModeLabel()} (${state.puestos} puestos · ${state.region})`;
+  document.getElementById('priceRevive').textContent = fmtEur(state.revivePrice);
+  document.getElementById('priceNew').textContent = fmtEur(state.newPrice);
+  document.getElementById('barRevive').style.width = `${ratio.toFixed(1)}%`;
+
+  document.getElementById('reviveDowntime').textContent = state.nightWork ? '0 días laborables' : '1 día laborable';
+  document.getElementById('reviveLeadTime').textContent =
+    state.mode === 'express'
+      ? '3 días (incluye margen preventivo de 48 h en nave)'
+      : (state.mode === 'bolsa' ? 'Cobertura anual con respuesta en 72 h' : '5 días (incluye margen preventivo de 48 h en nave)');
+  document.getElementById('newWasteRow').textContent = `${state.wasteKg.toLocaleString('es-ES')} kg enviados a vertedero`;
+
+  // KPIs Vista 2 y trazabilidad Vista 4 sincronizados
+  state.totalPieces = state.puestos * 3;
+  state.directPieces = Math.round(state.totalPieces * 0.58);
+  state.workshopPieces = Math.round(state.totalPieces * 0.35);
+  state.recyclePieces = Math.max(1, state.totalPieces - state.directPieces - state.workshopPieces);
+
+  document.getElementById('kpiTotal').textContent = state.totalPieces;
+  document.getElementById('kpiDirect').textContent = state.directPieces;
+  document.getElementById('kpiWorkshop').textContent = state.workshopPieces;
+  document.getElementById('kpiRecycle').textContent = state.recyclePieces;
+
+  const pDir = Math.round((state.directPieces / state.totalPieces) * 100);
+  const pWrk = Math.round((state.workshopPieces / state.totalPieces) * 100);
+  const pRec = Math.max(1, 100 - pDir - pWrk);
+  document.getElementById('kpiDirectPct').textContent = `${pDir} % · Grado A`;
+  document.getElementById('kpiWorkshopPct').textContent = `${pWrk} % · Grado B (W1)`;
+  document.getElementById('kpiRecyclePct').textContent = `${pRec} % · Descarte trazado`;
+
+  const recovered = state.directPieces + state.workshopPieces;
+  document.getElementById('trPicked').textContent = `${state.totalPieces} / ${state.totalPieces}`;
+  document.getElementById('trWorkshop').textContent = `${state.workshopPieces} / ${state.workshopPieces}`;
+  document.getElementById('trQa').textContent = `${recovered} / ${recovered}`;
+  document.getElementById('trDone').textContent = `${recovered} / ${recovered}`;
+  document.getElementById('invSampleNote').textContent =
+    `Mostrando 10 piezas representativas de ${state.totalPieces} etiquetadas en la hoja de control MVS.`;
+}
+
+// ============================================================================
+// VISTA 2: INVENTARIO QR, CLASIFICACION DE GRADO, CSV Y CATALOGO CIRCULAR
+// ============================================================================
+const inventoryData = [
+  { qr: 'RV-26-001', name: 'Mesa operativa 160×80 cm (roble)', zone: 'Zona Operativa A', grade: 'Grado A', status: 'apto', label: 'Apto directo', action: 'Limpieza técnica y traslado', warranty: '24 meses', weight: 32, qaBy: 'Carlos Ruiz (Calidad)', qaDate: '06/12/2026', notes: 'Estructura firme y tablero sin desperfectos.' },
+  { qr: 'RV-26-002', name: 'Mesa operativa 160×80 cm (roble)', zone: 'Zona Operativa A', grade: 'Grado B', status: 'taller', label: 'En nave', action: 'Canteado frontal y ajuste de nivel', warranty: '24 meses', weight: 32, qaBy: 'Carlos Ruiz (Calidad)', qaDate: '06/12/2026', notes: 'Roce superficial en el canto delantero restaurado.' },
+  { qr: 'RV-26-003', name: 'Silla ergonómica respaldo malla', zone: 'Zona Operativa A', grade: 'Grado B', status: 'taller', label: 'En nave', action: 'Cambio de pistón y retapizado', warranty: '18 meses', weight: 15, qaBy: 'Carlos Ruiz (Calidad)', qaDate: '06/12/2026', notes: 'Mecanismo sincro correcto; tejido ignífugo nuevo.' },
+  { qr: 'RV-26-004', name: 'Cajonera metálica 3 cajones', zone: 'Zona Operativa A', grade: 'Grado A', status: 'apto', label: 'Apto directo', action: 'Engrase de guías y etiquetado', warranty: '24 meses', weight: 22, qaBy: 'Carlos Ruiz (Calidad)', qaDate: '06/12/2026', notes: 'Cierre centralizado operativo con copia de llave.' },
+  { qr: 'RV-26-005', name: 'Mesa de reuniones 240×110 cm', zone: 'Sala Reuniones', grade: 'Grado B', status: 'taller', label: 'En nave', action: 'Pulido de superficie y pasacables', warranty: '24 meses', weight: 68, qaBy: 'Carlos Ruiz (Calidad)', qaDate: '06/12/2026', notes: 'Alta estabilidad; actualización de conectividad central.' },
+  { qr: 'RV-26-006', name: 'Armario archivador alto', zone: 'Zona Archivo', grade: 'Grado A', status: 'apto', label: 'Apto directo', action: 'Desmontaje parcial y nivelación', warranty: '24 meses', weight: 54, qaBy: 'Carlos Ruiz (Calidad)', qaDate: '06/12/2026', notes: 'Baldas reforzadas sin deformación.' },
+  { qr: 'RV-26-007', name: 'Silla confidente patín (lote 4 uds.)', zone: 'Sala Reuniones', grade: 'Grado A', status: 'apto', label: 'Apto directo', action: 'Higienización textil en seco', warranty: '18 meses', weight: 36, qaBy: 'Carlos Ruiz (Calidad)', qaDate: '06/12/2026', notes: 'Sin desgaste en costuras ni estructura.' },
+  { qr: 'RV-26-008', name: 'Mampara acústica 160 cm', zone: 'Zona Operativa B', grade: 'Grado B', status: 'taller', label: 'En nave', action: 'Sustitución de pinzas de anclaje', warranty: '24 meses', weight: 14, qaBy: 'Carlos Ruiz (Calidad)', qaDate: '06/12/2026', notes: 'Panel fonoabsorbente íntegro.' },
+  { qr: 'RV-26-009', name: 'Silla dirección piel sintética', zone: 'Despacho', grade: 'Descarte', status: 'gestor', label: 'Gestor', action: 'Desmontaje selectivo certificado', warranty: 'No aplica', weight: 19, qaBy: 'Gestor autorizado CAM-0412', qaDate: '05/12/2026', notes: 'Base fracturada; coste de reparación no viable.' },
+  { qr: 'RV-26-010', name: 'Sofá recepción 2 plazas', zone: 'Recepción', grade: 'Grado B', status: 'taller', label: 'En nave', action: 'Limpieza por inyección-extracción', warranty: '18 meses', weight: 41, qaBy: 'Carlos Ruiz (Calidad)', qaDate: '06/12/2026', notes: 'Espumas en buen estado; higienización profunda.' }
+];
+
+const circularCatalogLots = [
+  { code: 'LOT-MAD-014', title: 'Lote 4 puestos operativos (roble y estructura grafito)', grade: 'Grado A', warranty: '24 meses', price: 1180, origin: 'Excedente oficina Chamartín' },
+  { code: 'LOT-MAD-019', title: 'Conjunto sala de reuniones 8 plazas + 6 sillas malla', grade: 'Grado B reacondicionado', warranty: '18 meses', price: 1350, origin: 'Redistribución coworking Centro' },
+  { code: 'LOT-MAD-023', title: 'Pack archivo y recepción (3 armarios altos + sofá 2 pl.)', grade: 'Grado A', warranty: '24 meses', price: 1090, origin: 'Renovación sede Alcobendas' }
+];
+
+function filterInventory(status, btn) {
+  state.invFilter = status;
+  btn.parentElement.querySelectorAll('.seg-opt').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  renderInventory();
+}
+
+function renderInventory() {
+  const q = (document.getElementById('invSearch').value || '').toLowerCase();
+  const rows = inventoryData.filter(item => {
+    const okStatus = state.invFilter === 'all' || item.status === state.invFilter;
+    const okText = item.qr.toLowerCase().includes(q) || item.name.toLowerCase().includes(q) || item.zone.toLowerCase().includes(q) || item.grade.toLowerCase().includes(q);
+    return okStatus && okText;
+  });
+
+  document.getElementById('invTableBody').innerHTML = rows.map(item => {
+    const cls = item.status === 'apto' ? 'badge-eco' : (item.status === 'taller' ? 'badge-amber' : 'badge-brand');
+    return `
+      <tr>
+        <td><span class="qr-code">${item.qr}</span></td>
+        <td><strong>${item.name}</strong></td>
+        <td style="color:var(--ink-2);">${item.zone}</td>
+        <td><span class="badge badge-stone">${item.grade}</span></td>
+        <td><span class="badge ${cls}">${item.label}</span></td>
+        <td style="color:var(--ink-2);">${item.action}</td>
+        <td>${item.warranty}</td>
+        <td style="text-align:right;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="openQrModal('${item.qr}')">Consultar ficha</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function exportInventoryCsv() {
+  const headers = ['Codigo_QR', 'Elemento', 'Zona_Origen', 'Grado', 'Estado', 'Actuacion', 'Garantia', 'Peso_kg', 'Control_Calidad'];
+  const lines = [headers.join(';')];
+  inventoryData.forEach(r => {
+    lines.push([r.qr, r.name, r.zone, r.grade, r.label, r.action, r.warranty, r.weight, r.qaBy].join(';'));
+  });
+  const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'ReVive_Inventario_QR_RV-2026-0142.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function generateQrSvg(seed) {
+  const size = 21;
+  let hash = 0;
+  for (let i = 0; i < seed.length; i++) hash = ((hash << 5) - hash + seed.charCodeAt(i)) | 0;
+  let cells = '';
+  const finder = (r, c) => (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
+      let dark = false;
+      if (finder(r, c)) {
+        const lr = r < 7 ? r : r - (size - 7);
+        const lc = c < 7 ? c : c - (size - 7);
+        dark = (lr === 0 || lr === 6 || lc === 0 || lc === 6 || (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4));
+      } else {
+        dark = Math.abs((hash ^ (r * 73856093) ^ (c * 19349663)) % 17) < 8;
+      }
+      if (dark) cells += `<rect x="${c * 5}" y="${r * 5}" width="5" height="5" fill="#18181B"/>`;
+    }
+  }
+  return `<svg width="112" height="112" viewBox="0 0 ${size * 5} ${size * 5}" xmlns="http://www.w3.org/2000/svg" style="border:6px solid #fff; border-radius:6px; box-shadow:0 0 0 1px #E5E2DC;">${cells}</svg>`;
+}
+
+function openQrModal(code) {
+  const item = inventoryData.find(x => x.qr === code) || inventoryData[0];
+  openModal(`Ficha técnica y garantía · ${item.qr}`, `
+    <div style="display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;">
+      <div style="text-align:center;">
+        ${generateQrSvg(item.qr)}
+        <div class="qr-code" style="margin-top:6px;">${item.qr}</div>
+        <div style="margin-top:6px;"><span class="badge badge-stone">${item.grade}</span></div>
+      </div>
+      <div style="flex:1; min-width:240px;">
+        <div style="font-size:15.5px; font-weight:700; margin-bottom:10px;">${item.name}</div>
+        <table class="clean-table">
+          <tr><td class="val-muted">Expediente</td><td class="val-strong">RV-2026-0142 (Marta Gómez)</td></tr>
+          <tr><td class="val-muted">Zona origen</td><td>${item.zone}</td></tr>
+          <tr><td class="val-muted">Dictamen y grado</td><td>${item.label} (${item.grade})</td></tr>
+          <tr><td class="val-muted">Actuación</td><td>${item.action}</td></tr>
+          <tr><td class="val-muted">Peso registrado</td><td>${item.weight} kg</td></tr>
+          <tr><td class="val-muted">Control de calidad</td><td class="val-strong">${item.qaBy} · ${item.qaDate}</td></tr>
+          <tr><td class="val-muted">Garantía emitida</td><td class="val-eco">${item.warranty}</td></tr>
+          <tr><td class="val-muted">Observaciones</td><td>${item.notes}</td></tr>
+        </table>
+      </div>
+    </div>
+  `);
+}
+
+function openCatalogModal() {
+  openModal('Catálogo circular de lotes reacondicionados', `
+    <p style="font-size:13.5px; color:var(--ink-2); margin-bottom:14px;">
+      Tercera línea del modelo de ingresos mixto: mobiliario sobrante cedido por clientes en mudanza, reacondicionado en nave y verificado mediante control de calidad independiente (importe medio de lote: 1.200 €).
+    </p>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Lote</th>
+          <th>Composición</th>
+          <th>Grado</th>
+          <th>Garantía</th>
+          <th style="text-align:right;">Precio lote</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${circularCatalogLots.map(l => `
+          <tr>
+            <td><span class="qr-code">${l.code}</span></td>
+            <td><strong>${l.title}</strong><div style="font-size:11.5px; color:var(--ink-muted);">${l.origin}</div></td>
+            <td><span class="badge badge-stone">${l.grade}</span></td>
+            <td>${l.warranty}</td>
+            <td style="text-align:right; font-weight:700; color:var(--brand-ink);">${fmtEur(l.price)}</td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `);
+}
+
+function openOnePageQuoteModal() {
+  const savings = Math.max(400, state.newPrice - state.revivePrice);
+  const pct = ((savings / state.newPrice) * 100).toFixed(1).replace('.', ',');
+  openModal('Presupuesto comparativo cerrado (PDF)', `
+    <div class="cert-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid var(--ink); padding-bottom:10px; margin-bottom:14px;">
+        <div>
+          <div style="font-size:20px; font-weight:700;"><span style="color:var(--brand);">Я</span>eVive Circular S.L.</div>
+          <div style="font-size:12px; color:var(--ink-muted);">Propuesta comercial cerrada · ${state.region}</div>
+        </div>
+        <div style="text-align:right; font-size:12px; color:var(--ink-2);">
+          <strong>Ref. PRE-2026-0142</strong><br>Validez: 30 días
+        </div>
+      </div>
+      <p style="font-size:13px; color:var(--ink-2); margin-bottom:14px;">
+        <strong>Cliente:</strong> Marta Gómez (${state.segment}) · <strong>Modalidad:</strong> ${getModeLabel()} · <strong>Alcance:</strong> ${state.puestos} puestos (${state.totalPieces} piezas estimadas).
+      </p>
+      <table class="clean-table" style="margin-bottom:14px;">
+        <thead>
+          <tr><th>Concepto</th><th>Propuesta ЯeVive</th><th>Compra nueva</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Importe total (sin IVA)</td><td class="val-strong" style="color:var(--brand-ink);">${fmtEur(state.revivePrice)}</td><td class="val-muted">${fmtEur(state.newPrice)}</td></tr>
+          <tr><td>Ahorro directo</td><td class="val-eco">${fmtEur(savings)} (${pct} %)</td><td class="val-muted">0 €</td></tr>
+          <tr><td>Parada laboral</td><td class="val-eco">${state.nightWork ? '0 días laborables' : '1 día laborable'}</td><td class="val-muted">3 a 5 días</td></tr>
+          <tr><td>Garantía y respaldo</td><td class="val-strong">18 a 24 meses (calidad independiente)</td><td class="val-muted">4 a 6 semanas entrega</td></tr>
+          <tr><td>Residuo evitado</td><td class="val-eco">${state.wasteKg.toLocaleString('es-ES')} kg (${state.co2Kg.toLocaleString('es-ES')} kg CO₂e)</td><td class="val-muted">Vertedero sin certificado</td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:12px; color:var(--ink-muted); border-top:1px solid var(--border); padding-top:10px;">
+        Interlocutor único asignado: Laura Serrano · Incluye peritaje QR, margen logístico preventivo de 48 h en nave, factura consolidada y certificado ODS 12.
+      </div>
+    </div>
+  `);
+}
+
+// ============================================================================
+// VISTA 3: EDITOR 2D + PERSPECTIVA 3D (SIN RESIZEOBSERVER, CERO BLOQUEOS)
+// ============================================================================
+const ROOM_W = 10.0;
+const ROOM_D = 7.0;
+
+const LAYOUTS = {
+  before: [
+    { id: 'desk1', qr: 'RV-26-001', label: 'Puesto 1', type: 'desk', x: 1.5, y: 1.4, w: 1.6, d: 0.8, h: 0.74, rot: 0, extra: false },
+    { id: 'desk2', qr: 'RV-26-002', label: 'Puesto 2', type: 'desk', x: 1.5, y: 3.1, w: 1.6, d: 0.8, h: 0.74, rot: 0, extra: false },
+    { id: 'desk3', qr: 'RV-26-001', label: 'Puesto 3', type: 'desk', x: 4.1, y: 1.9, w: 1.6, d: 0.8, h: 0.74, rot: 0, extra: false },
+    { id: 'desk4', qr: 'RV-26-002', label: 'Dirección', type: 'desk', x: 4.3, y: 5.0, w: 1.8, d: 0.85, h: 0.74, rot: 0, extra: false },
+    { id: 'meet1', qr: 'RV-26-005', label: 'Reuniones', type: 'meeting', x: 7.7, y: 3.9, w: 2.4, d: 1.15, h: 0.75, rot: 90, extra: false },
+    { id: 'cab1',  qr: 'RV-26-006', label: 'Archivador 1', type: 'cabinet', x: 0.8, y: 6.3, w: 1.1, d: 0.48, h: 1.80, rot: 0, extra: false },
+    { id: 'cab2',  qr: 'RV-26-006', label: 'Archivador 2', type: 'cabinet', x: 2.05, y: 6.3, w: 1.1, d: 0.48, h: 1.80, rot: 0, extra: false },
+    { id: 'sofa1', qr: 'RV-26-010', label: 'Sofá Espera', type: 'sofa', x: 8.1, y: 1.0, w: 1.8, d: 0.82, h: 0.78, rot: 0, extra: false }
+  ],
+  after: [
+    { id: 'desk1', qr: 'RV-26-001', label: 'Isla 1', type: 'desk', x: 1.8, y: 1.5, w: 1.6, d: 0.8, h: 0.74, rot: 0, extra: false },
+    { id: 'desk2', qr: 'RV-26-002', label: 'Isla 2', type: 'desk', x: 1.8, y: 2.5, w: 1.6, d: 0.8, h: 0.74, rot: 180, extra: false },
+    { id: 'desk3', qr: 'RV-26-001', label: 'Isla 3', type: 'desk', x: 4.3, y: 1.5, w: 1.6, d: 0.8, h: 0.74, rot: 0, extra: false },
+    { id: 'desk4', qr: 'RV-26-002', label: 'Isla 4', type: 'desk', x: 4.3, y: 2.5, w: 1.6, d: 0.8, h: 0.74, rot: 180, extra: false },
+    { id: 'meet1', qr: 'RV-26-005', label: 'Reuniones', type: 'meeting', x: 7.9, y: 2.3, w: 2.4, d: 1.15, h: 0.75, rot: 90, extra: false },
+    { id: 'cab1',  qr: 'RV-26-006', label: 'Archivador 1', type: 'cabinet', x: 1.0, y: 6.5, w: 1.2, d: 0.48, h: 1.80, rot: 0, extra: false },
+    { id: 'cab2',  qr: 'RV-26-006', label: 'Archivador 2', type: 'cabinet', x: 2.35, y: 6.5, w: 1.2, d: 0.48, h: 1.80, rot: 0, extra: false },
+    { id: 'sofa1', qr: 'RV-26-010', label: 'Zona Espera', type: 'sofa', x: 7.7, y: 5.9, w: 1.9, d: 0.82, h: 0.78, rot: 0, extra: false }
+  ]
+};
+
+let furniture = JSON.parse(JSON.stringify(LAYOUTS.after));
+const historyStack = [];
+let collidingIds = new Set();
+
+const comments = [
+  { author: 'Laura Serrano (ЯeVive)', time: '09:15', text: 'Agrupamos las cuatro islas junto a las ventanas para liberar el pasillo central.' },
+  { author: 'Marta Gómez', time: '10:40', text: 'Correcta la ubicación de los archivadores al fondo; revisaré el paso junto a reuniones.' }
+];
+
+const getDims = item => (item.rot % 180 === 0) ? { w: item.w, d: item.d } : { w: item.d, d: item.w };
+
+function pushHistory() {
+  historyStack.push(JSON.stringify(furniture));
+  if (historyStack.length > 25) historyStack.shift();
+  document.getElementById('btnUndo').disabled = historyStack.length === 0;
+}
+
+function undoLayout() {
+  if (historyStack.length === 0) return;
+  furniture = JSON.parse(historyStack.pop());
+  document.getElementById('btnUndo').disabled = historyStack.length === 0;
+  if (!furniture.some(f => f.id === state.selectedId) && furniture.length > 0) {
+    state.selectedId = furniture[0].id;
+  }
+  checkCollisions();
+  updateInspector();
+  scheduleRender();
+}
+
+function clampItem(item) {
+  const { w, d } = getDims(item);
+  item.x = Math.max(w / 2 + 0.12, Math.min(ROOM_W - w / 2 - 0.12, item.x));
+  item.y = Math.max(d / 2 + 0.12, Math.min(ROOM_D - d / 2 - 0.12, item.y));
+}
+
+function checkCollisions() {
+  collidingIds = new Set();
+  let firstPair = null;
+  for (let i = 0; i < furniture.length; i++) {
+    const a = furniture[i], da = getDims(a);
+    for (let j = i + 1; j < furniture.length; j++) {
+      const b = furniture[j], db = getDims(b);
+      const overlapX = Math.abs(a.x - b.x) < (da.w + db.w) * 0.5 - 0.04;
+      const overlapY = Math.abs(a.y - b.y) < (da.d + db.d) * 0.5 - 0.04;
+      if (overlapX && overlapY) {
+        collidingIds.add(a.id);
+        collidingIds.add(b.id);
+        if (!firstPair) firstPair = [a.label, b.label];
+      }
+    }
+  }
+  document.getElementById('spaceCount').textContent = `${furniture.length} elementos`;
+  const clr = document.getElementById('spaceClearance');
+  const bar = document.getElementById('collisionAlert');
+  if (firstPair) {
+    clr.textContent = 'Revisar solapamiento';
+    clr.style.color = 'var(--brand-ink)';
+    document.getElementById('collisionText').textContent =
+      `Solapamiento detectado entre ${firstPair[0]} y ${firstPair[1]}. Desplaza una de las piezas para liberar el paso.`;
+    bar.classList.add('visible');
+  } else {
+    clr.textContent = 'Libre de solapamientos';
+    clr.style.color = 'var(--eco)';
+    bar.classList.remove('visible');
+  }
+}
+
+function setStageMode(mode) {
+  state.stageMode = mode;
+  const stage = document.getElementById('canvasStage');
+  stage.className = 'stage' + (mode === '2d' ? ' mode-2d' : (mode === '3d' ? ' mode-3d' : ''));
+  document.getElementById('btnSplit').classList.toggle('active', mode === 'split');
+  document.getElementById('btnOnly2D').classList.toggle('active', mode === '2d');
+  document.getElementById('btnOnly3D').classList.toggle('active', mode === '3d');
+  requestAnimationFrame(() => {
+    syncCanvasSizes();
+    drawAllNow();
+  });
+}
+
+function loadLayout(scenario) {
+  pushHistory();
+  state.layoutScenario = scenario;
+  furniture = JSON.parse(JSON.stringify(LAYOUTS[scenario]));
+  state.selectedId = furniture[0].id;
+  document.getElementById('btnBefore').classList.toggle('active', scenario === 'before');
+  document.getElementById('btnAfter').classList.toggle('active', scenario === 'after');
+  checkCollisions();
+  updateInspector();
+  scheduleRender();
+}
+
+function resetCurrentLayout() { loadLayout(state.layoutScenario); }
+
+function rotateSelected() {
+  const item = furniture.find(f => f.id === state.selectedId);
+  if (!item) return;
+  pushHistory();
+  item.rot = (item.rot + 90) % 360;
+  clampItem(item);
+  checkCollisions();
+  updateInspector();
+  scheduleRender();
+}
+
+function addExtraDesk() {
+  pushHistory();
+  state.extraCount++;
+  const id = 'extra' + state.extraCount;
+  const item = {
+    id, qr: 'RV-26-001', label: `Puesto extra ${state.extraCount}`,
+    type: 'desk', x: 5.0, y: 4.8, w: 1.6, d: 0.8, h: 0.74, rot: 0, extra: true
+  };
+  furniture.push(item);
+  state.selectedId = id;
+  checkCollisions();
+  updateInspector();
+  scheduleRender();
+}
+
+function removeSelectedExtra() {
+  const idx = furniture.findIndex(f => f.id === state.selectedId && f.extra);
+  if (idx === -1) return;
+  pushHistory();
+  furniture.splice(idx, 1);
+  state.selectedId = furniture[0].id;
+  checkCollisions();
+  updateInspector();
+  scheduleRender();
+}
+
+function openSelectedQr() {
+  const item = furniture.find(f => f.id === state.selectedId);
+  if (item) openQrModal(item.qr);
+}
+
+const elSelName = document.getElementById('selName');
+const elSelCoords = document.getElementById('selCoords');
+const elBtnRemove = document.getElementById('btnRemoveExtra');
+function updateInspector() {
+  const item = furniture.find(f => f.id === state.selectedId);
+  if (!item) return;
+  const { w, d } = getDims(item);
+  elSelName.textContent = `${item.label} · ${item.qr}`;
+  elSelCoords.textContent = `${w.toFixed(2).replace('.', ',')} × ${d.toFixed(2).replace('.', ',')} m · Posición (${item.x.toFixed(1).replace('.', ',')}; ${item.y.toFixed(1).replace('.', ',')}) · ${item.rot}°`;
+  elBtnRemove.disabled = !item.extra;
+}
+
+function renderComments() {
+  const list = document.getElementById('commentList');
+  list.innerHTML = comments.map(c => `
+    <div class="note-item">
+      <div class="note-meta">${c.author} · ${c.time}</div>
+      <div>${c.text}</div>
+    </div>
+  `).join('');
+  list.scrollTop = list.scrollHeight;
+}
+
+function addComment() {
+  const input = document.getElementById('commentInput');
+  const txt = input.value.trim();
+  if (!txt) return;
+  const now = new Date();
+  const t = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  comments.push({ author: 'Marta Gómez', time: t, text: txt });
+  input.value = '';
+  renderComments();
+}
+
+function approveLayout() {
+  state.layoutApproved = true;
+  document.getElementById('approveStatus').style.display = 'block';
+  const badge = document.getElementById('planSyncBadge');
+  badge.className = 'badge badge-eco';
+  badge.textContent = 'Plano espacial: aprobado por Marta Gómez';
+  const btn = document.getElementById('approveBtn');
+  btn.textContent = 'Continuar a seguimiento';
+  btn.onclick = () => switchView('view4');
+}
+
+// ============================================================================
+// GESTION DE LIENZOS SEGURA (CONTAINERS CON HEIGHT FIJO Y CANVAS ABSOLUTO)
+// ============================================================================
+const wrap2D = document.getElementById('wrap2D');
+const wrap3D = document.getElementById('wrap3D');
+const c2d = document.getElementById('canvas2D');
+const ctx2d = c2d.getContext('2d', { alpha: false });
+const c3d = document.getElementById('canvas3D');
+const ctx3d = c3d.getContext('2d', { alpha: false });
+
+let c2dW = 0, c2dH = 0, c3dW = 0, c3dH = 0, dpr = 1;
+let metrics2D = { scale: 40, ox: 20, oy: 20 };
+let rafPending = false;
+
+function syncCanvasSizes() {
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  if (state.stageMode !== '3d') {
+    const w2 = wrap2D.clientWidth;
+    const h2 = wrap2D.clientHeight;
+    if (w2 > 0 && h2 > 0) {
+      c2dW = w2; c2dH = h2;
+      const tw = Math.round(w2 * dpr), th = Math.round(h2 * dpr);
+      if (c2d.width !== tw || c2d.height !== th) {
+        c2d.width = tw;
+        c2d.height = th;
+      }
+      const pad = 28;
+      const scale = Math.min((w2 - pad * 2) / ROOM_W, (h2 - pad * 2) / ROOM_D);
+      metrics2D = { scale, ox: (w2 - ROOM_W * scale) / 2, oy: (h2 - ROOM_D * scale) / 2 };
+    }
+  }
+
+  if (state.stageMode !== '2d') {
+    const w3 = wrap3D.clientWidth;
+    const h3 = wrap3D.clientHeight;
+    if (w3 > 0 && h3 > 0) {
+      c3dW = w3; c3dH = h3;
+      const tw = Math.round(w3 * dpr), th = Math.round(h3 * dpr);
+      if (c3d.width !== tw || c3d.height !== th) {
+        c3d.width = tw;
+        c3d.height = th;
+      }
+    }
+  }
+}
+
+let resizeTimer = null;
+window.addEventListener('resize', () => {
+  if (!document.getElementById('view3').classList.contains('active')) return;
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    syncCanvasSizes();
+    drawAllNow();
+  }, 60);
+});
+
+function scheduleRender() {
+  if (rafPending) return;
+  rafPending = true;
+  requestAnimationFrame(() => {
+    rafPending = false;
+    drawAllNow();
+  });
+}
+
+function drawAllNow() {
+  if (state.stageMode !== '3d' && c2dW > 0) render2D();
+  if (state.stageMode !== '2d' && c3dW > 0) render3D();
+}
+
+// ============================================================================
+// RENDERIZADOR 2D ARQUITECTONICO (ARIAL)
+// ============================================================================
+function render2D() {
+  const { scale, ox, oy } = metrics2D;
+  ctx2d.save();
+  ctx2d.scale(dpr, dpr);
+
+  ctx2d.fillStyle = '#FAF9F7';
+  ctx2d.fillRect(0, 0, c2dW, c2dH);
+
+  const rw = ROOM_W * scale, rd = ROOM_D * scale;
+  ctx2d.fillStyle = '#FFFFFF';
+  ctx2d.fillRect(ox, oy, rw, rd);
+
+  ctx2d.strokeStyle = '#EFECE6';
+  ctx2d.lineWidth = 1;
+  ctx2d.beginPath();
+  for (let x = 1; x < ROOM_W; x++) {
+    ctx2d.moveTo(ox + x * scale, oy);
+    ctx2d.lineTo(ox + x * scale, oy + rd);
+  }
+  for (let y = 1; y < ROOM_D; y++) {
+    ctx2d.moveTo(ox, oy + y * scale);
+    ctx2d.lineTo(ox + rw, oy + y * scale);
+  }
+  ctx2d.stroke();
+
+  ctx2d.fillStyle = '#C8C3B8';
+  ctx2d.font = 'bold 10px Arial, sans-serif';
+  ctx2d.textAlign = 'left';
+  ctx2d.fillText('OPERATIVA', ox + 10, oy + 18);
+  ctx2d.fillText('REUNIONES', ox + 6.7 * scale, oy + 18);
+  ctx2d.fillText('ARCHIVO', ox + 10, oy + rd - 12);
+
+  ctx2d.strokeStyle = '#27272A';
+  ctx2d.lineWidth = 4;
+  ctx2d.strokeRect(ox, oy, rw, rd);
+
+  ctx2d.strokeStyle = '#60A5FA';
+  ctx2d.lineWidth = 4;
+  ctx2d.beginPath();
+  ctx2d.moveTo(ox + 1.0 * scale, oy);
+  ctx2d.lineTo(ox + 5.6 * scale, oy);
+  ctx2d.moveTo(ox + 6.8 * scale, oy);
+  ctx2d.lineTo(ox + 9.2 * scale, oy);
+  ctx2d.stroke();
+
+  ctx2d.strokeStyle = '#FFFFFF';
+  ctx2d.lineWidth = 6;
+  ctx2d.beginPath();
+  ctx2d.moveTo(ox + 4.4 * scale, oy + rd);
+  ctx2d.lineTo(ox + 5.5 * scale, oy + rd);
+  ctx2d.stroke();
+  ctx2d.strokeStyle = '#A1A1AA';
+  ctx2d.lineWidth = 1.2;
+  ctx2d.beginPath();
+  ctx2d.arc(ox + 4.4 * scale, oy + rd, 1.1 * scale, -Math.PI / 2, 0);
+  ctx2d.stroke();
+
+  for (let i = 0; i < furniture.length; i++) {
+    const item = furniture[i];
+    const { w, d } = getDims(item);
+    const px = ox + (item.x - w / 2) * scale;
+    const py = oy + (item.y - d / 2) * scale;
+    const pw = w * scale;
+    const ph = d * scale;
+    const isSel = item.id === state.selectedId;
+    const isHov = item.id === state.hoveredId;
+    const isCol = collidingIds.has(item.id);
+
+    ctx2d.fillStyle = 'rgba(24, 24, 27, 0.08)';
+    ctx2d.fillRect(px + 3, py + 3, pw, ph);
+
+    if (item.type === 'desk') {
+      ctx2d.fillStyle = '#52525B';
+      const chR = 0.21 * scale;
+      let cx = ox + item.x * scale, cy = oy + item.y * scale;
+      if (item.rot === 0) cy = py + ph + chR * 0.45;
+      else if (item.rot === 180) cy = py - chR * 0.45;
+      else if (item.rot === 90) cx = px - chR * 0.45;
+      else cx = px + pw + chR * 0.45;
+      ctx2d.beginPath(); ctx2d.arc(cx, cy, chR, 0, Math.PI * 2); ctx2d.fill();
+
+      ctx2d.fillStyle = '#DEC8A6';
+      ctx2d.fillRect(px, py, pw, ph);
+      ctx2d.fillStyle = '#18181B';
+      if (item.rot % 180 === 0) ctx2d.fillRect(px + pw * 0.3, py + (item.rot === 0 ? 5 : ph - 9), pw * 0.4, 4);
+      else ctx2d.fillRect(px + (item.rot === 90 ? pw - 9 : 5), py + ph * 0.3, 4, ph * 0.4);
+    } else if (item.type === 'meeting') {
+      ctx2d.fillStyle = '#52525B';
+      const chR = 0.19 * scale;
+      for (let k = 0; k < 3; k++) {
+        const t = (k + 0.5) / 3;
+        if (item.rot % 180 === 0) {
+          ctx2d.beginPath(); ctx2d.arc(px + t * pw, py - chR * 0.4, chR, 0, Math.PI * 2); ctx2d.fill();
+          ctx2d.beginPath(); ctx2d.arc(px + t * pw, py + ph + chR * 0.4, chR, 0, Math.PI * 2); ctx2d.fill();
+        } else {
+          ctx2d.beginPath(); ctx2d.arc(px - chR * 0.4, py + t * ph, chR, 0, Math.PI * 2); ctx2d.fill();
+          ctx2d.beginPath(); ctx2d.arc(px + pw + chR * 0.4, py + t * ph, chR, 0, Math.PI * 2); ctx2d.fill();
+        }
+      }
+      ctx2d.fillStyle = '#C9AE86';
+      ctx2d.fillRect(px, py, pw, ph);
+      ctx2d.fillStyle = '#52525B';
+      ctx2d.fillRect(px + pw * 0.4, py + ph * 0.4, pw * 0.2, ph * 0.2);
+    } else if (item.type === 'cabinet') {
+      ctx2d.fillStyle = '#52525B';
+      ctx2d.fillRect(px, py, pw, ph);
+      ctx2d.strokeStyle = 'rgba(255,255,255,0.35)';
+      ctx2d.lineWidth = 1;
+      ctx2d.beginPath(); ctx2d.moveTo(px + pw / 2, py); ctx2d.lineTo(px + pw / 2, py + ph); ctx2d.stroke();
+    } else {
+      ctx2d.fillStyle = '#6B705C';
+      ctx2d.fillRect(px, py, pw, ph);
+      ctx2d.fillStyle = '#525746';
+      ctx2d.fillRect(px, py + ph * 0.68, pw, ph * 0.32);
+    }
+
+    ctx2d.strokeStyle = isCol ? '#B91C28' : (isSel ? '#B91C28' : (isHov ? '#18181B' : '#71717A'));
+    ctx2d.lineWidth = (isSel || isCol) ? 2.6 : (isHov ? 1.8 : 1);
+    ctx2d.strokeRect(px, py, pw, ph);
+
+    ctx2d.fillStyle = (item.type === 'cabinet' || item.type === 'sofa') ? '#FFFFFF' : '#18181B';
+    ctx2d.font = 'bold 10px Arial, sans-serif';
+    ctx2d.textAlign = 'center';
+    ctx2d.textBaseline = 'middle';
+    ctx2d.fillText(item.label, px + pw / 2, py + ph / 2);
+  }
+
+  ctx2d.restore();
+}
+
+let draggingItem = null;
+let dragOffX = 0, dragOffY = 0;
+let dragMoved = false;
+
+function pointerToRoom(evt) {
+  const rect = c2d.getBoundingClientRect();
+  return {
+    mx: (evt.clientX - rect.left - metrics2D.ox) / metrics2D.scale,
+    my: (evt.clientY - rect.top - metrics2D.oy) / metrics2D.scale
+  };
+}
+
+function hitTest2D(mx, my) {
+  for (let i = furniture.length - 1; i >= 0; i--) {
+    const f = furniture[i];
+    const { w, d } = getDims(f);
+    if (mx >= f.x - w / 2 && mx <= f.x + w / 2 && my >= f.y - d / 2 && my <= f.y + d / 2) return f;
+  }
+  return null;
+}
+
+c2d.addEventListener('pointerdown', evt => {
+  const { mx, my } = pointerToRoom(evt);
+  const hit = hitTest2D(mx, my);
+  if (hit) {
+    pushHistory();
+    draggingItem = hit;
+    dragMoved = false;
+    state.selectedId = hit.id;
+    dragOffX = mx - hit.x;
+    dragOffY = my - hit.y;
+    c2d.classList.add('dragging');
+    c2d.setPointerCapture(evt.pointerId);
+    c2d.focus();
+    updateInspector();
+    scheduleRender();
+  }
+});
+
+c2d.addEventListener('pointermove', evt => {
+  if (draggingItem) {
+    const { mx, my } = pointerToRoom(evt);
+    const nx = Math.round((mx - dragOffX) * 4) / 4;
+    const ny = Math.round((my - dragOffY) * 4) / 4;
+    if (nx !== draggingItem.x || ny !== draggingItem.y) {
+      draggingItem.x = nx;
+      draggingItem.y = ny;
+      clampItem(draggingItem);
+      dragMoved = true;
+      checkCollisions();
+      updateInspector();
+      scheduleRender();
+    }
+    return;
+  }
+  const { mx, my } = pointerToRoom(evt);
+  const hit = hitTest2D(mx, my);
+  const nextHover = hit ? hit.id : null;
+  if (nextHover !== state.hoveredId) {
+    state.hoveredId = nextHover;
+    scheduleRender();
+  }
+});
+
+c2d.addEventListener('pointerup', () => {
+  if (draggingItem && !dragMoved) {
+    historyStack.pop();
+    document.getElementById('btnUndo').disabled = historyStack.length === 0;
+  }
+  draggingItem = null;
+  c2d.classList.remove('dragging');
+});
+
+c2d.addEventListener('keydown', evt => {
+  const item = furniture.find(f => f.id === state.selectedId);
+  if (!item) return;
+  const step = 0.25;
+  if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(evt.key)) {
+    evt.preventDefault();
+    pushHistory();
+    if (evt.key === 'ArrowUp')    item.y -= step;
+    if (evt.key === 'ArrowDown')  item.y += step;
+    if (evt.key === 'ArrowLeft')  item.x -= step;
+    if (evt.key === 'ArrowRight') item.x += step;
+    clampItem(item);
+    checkCollisions();
+    updateInspector();
+    scheduleRender();
+  } else if (evt.key === 'r' || evt.key === 'R') {
+    evt.preventDefault();
+    rotateSelected();
+  }
+});
+
+// ============================================================================
+// MOTOR 3D CENITAL REAL (LOOK-AT, BACKFACE CULLING, MUROS ABATIBLES)
+// ============================================================================
+const cam = { yaw: 0.58, pitch: 0.62, dist: 14.2 };
+
+function setCamPreset(preset) {
+  if (preset === 'iso')   { cam.yaw = 0.58; cam.pitch = 0.62; cam.dist = 14.2; }
+  if (preset === 'front') { cam.yaw = 0.0;  cam.pitch = 0.42; cam.dist = 13.8; }
+  if (preset === 'top')   { cam.yaw = 0.0;  cam.pitch = 1.32; cam.dist = 13.5; }
+  scheduleRender();
+}
+
+const LIGHT = { x: 0.45, y: 0.80, z: 0.38 };
+
+function hexToRgb(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+function buildCameraBasis() {
+  const tx = 0, ty = 0.35, tz = 0;
+  const cosP = Math.cos(cam.pitch), sinP = Math.sin(cam.pitch);
+  const cosY = Math.cos(cam.yaw),   sinY = Math.sin(cam.yaw);
+
+  const ex = tx + cam.dist * cosP * sinY;
+  const ey = ty + cam.dist * sinP;
+  const ez = tz + cam.dist * cosP * cosY;
+
+  let fx = tx - ex, fy = ty - ey, fz = tz - ez;
+  const fl = Math.hypot(fx, fy, fz) || 1;
+  fx /= fl; fy /= fl; fz /= fl;
+
+  let rx = -fz, ry = 0, rz = fx;
+  const rl = Math.hypot(rx, rz) || 1;
+  rx /= rl; rz /= rl;
+
+  const ux = ry * fz - rz * fy;
+  const uy = rz * fx - rx * fz;
+  const uz = rx * fy - ry * fx;
+
+  return { ex, ey, ez, fx, fy, fz, rx, ry, rz, ux, uy, uz };
+}
+
+function projectPt(rxRoom, ryRoom, rzHeight, basis, fov) {
+  const wx = rxRoom - ROOM_W / 2;
+  const wy = rzHeight;
+  const wz = ryRoom - ROOM_D / 2;
+
+  const vx = wx - basis.ex;
+  const vy = wy - basis.ey;
+  const vz = wz - basis.ez;
+
+  const px = vx * basis.rx + vy * basis.ry + vz * basis.rz;
+  const py = vx * basis.ux + vy * basis.uy + vz * basis.uz;
+  const pz = vx * basis.fx + vy * basis.fy + vz * basis.fz;
+
+  const s = fov / Math.max(0.5, pz);
+  return { sx: c3dW / 2 + px * s, sy: c3dH / 2 - py * s, depth: pz };
+}
+
+function pushBox(faces, cx, cy, z0, w, d, h, hexColor, basis, fov, isSel) {
+  const x0 = cx - w / 2, x1 = cx + w / 2;
+  const y0 = cy - d / 2, y1 = cy + d / 2;
+  const z1 = z0 + h;
+
+  const p = [
+    projectPt(x0, y0, z0, basis, fov),
+    projectPt(x1, y0, z0, basis, fov),
+    projectPt(x1, y1, z0, basis, fov),
+    projectPt(x0, y1, z0, basis, fov),
+    projectPt(x0, y0, z1, basis, fov),
+    projectPt(x1, y0, z1, basis, fov),
+    projectPt(x1, y1, z1, basis, fov),
+    projectPt(x0, y1, z1, basis, fov)
+  ];
+
+  const [r, g, b] = hexToRgb(hexColor);
+  const wx0 = x0 - ROOM_W / 2, wx1 = x1 - ROOM_W / 2;
+  const wz0 = y0 - ROOM_D / 2, wz1 = y1 - ROOM_D / 2;
+  const wxc = (wx0 + wx1) / 2, wzc = (wz0 + wz1) / 2, wyc = z0 + h / 2;
+
+  const quads = [
+    { idx: [4, 5, 6, 7], nx: 0,  ny: 1,  nz: 0,  fx: wxc, fy: z1,  fz: wzc },
+    { idx: [0, 1, 5, 4], nx: 0,  ny: 0,  nz: -1, fx: wxc, fy: wyc, fz: wz0 },
+    { idx: [2, 3, 7, 6], nx: 0,  ny: 0,  nz: 1,  fx: wxc, fy: wyc, fz: wz1 },
+    { idx: [1, 2, 6, 5], nx: 1,  ny: 0,  nz: 0,  fx: wx1, fy: wyc, fz: wzc },
+    { idx: [3, 0, 4, 7], nx: -1, ny: 0,  nz: 0,  fx: wx0, fy: wyc, fz: wzc }
+  ];
+
+  const stroke = isSel ? '#B91C28' : 'rgba(24,24,27,0.18)';
+  const lw = isSel ? 1.5 : 0.8;
+
+  for (let i = 0; i < quads.length; i++) {
+    const q = quads[i];
+    const dotEye = q.nx * (basis.ex - q.fx) + q.ny * (basis.ey - q.fy) + q.nz * (basis.ez - q.fz);
+    if (dotEye <= 0) continue;
+
+    const ndotl = Math.max(0, q.nx * LIGHT.x + q.ny * LIGHT.y + q.nz * LIGHT.z);
+    const shade = 0.64 + 0.40 * ndotl;
+    const fill = `rgb(${Math.min(255, Math.round(r * shade))},${Math.min(255, Math.round(g * shade))},${Math.min(255, Math.round(b * shade))})`;
+
+    const pts = [p[q.idx[0]], p[q.idx[1]], p[q.idx[2]], p[q.idx[3]]];
+    const depth = (pts[0].depth + pts[1].depth + pts[2].depth + pts[3].depth) * 0.25;
+    faces.push({ pts, depth, fill, stroke, lw });
+  }
+}
+
+function render3D() {
+  ctx3d.save();
+  ctx3d.scale(dpr, dpr);
+
+  const bg = ctx3d.createLinearGradient(0, 0, 0, c3dH);
+  bg.addColorStop(0, '#F3F1EC');
+  bg.addColorStop(1, '#FAF9F7');
+  ctx3d.fillStyle = bg;
+  ctx3d.fillRect(0, 0, c3dW, c3dH);
+
+  const basis = buildCameraBasis();
+  const fov = Math.min(c3dW, c3dH) * 1.15;
+
+  const f0 = projectPt(0, 0, 0, basis, fov);
+  const f1 = projectPt(ROOM_W, 0, 0, basis, fov);
+  const f2 = projectPt(ROOM_W, ROOM_D, 0, basis, fov);
+  const f3 = projectPt(0, ROOM_D, 0, basis, fov);
+
+  ctx3d.beginPath();
+  ctx3d.moveTo(f0.sx, f0.sy); ctx3d.lineTo(f1.sx, f1.sy);
+  ctx3d.lineTo(f2.sx, f2.sy); ctx3d.lineTo(f3.sx, f3.sy);
+  ctx3d.closePath();
+  ctx3d.fillStyle = '#FFFFFF';
+  ctx3d.fill();
+  ctx3d.strokeStyle = '#CCC7BE';
+  ctx3d.lineWidth = 1.5;
+  ctx3d.stroke();
+
+  ctx3d.strokeStyle = '#EFECE6';
+  ctx3d.lineWidth = 1;
+  ctx3d.beginPath();
+  for (let x = 1; x < ROOM_W; x++) {
+    const a = projectPt(x, 0, 0, basis, fov), b = projectPt(x, ROOM_D, 0, basis, fov);
+    ctx3d.moveTo(a.sx, a.sy); ctx3d.lineTo(b.sx, b.sy);
+  }
+  for (let y = 1; y < ROOM_D; y++) {
+    const a = projectPt(0, y, 0, basis, fov), b = projectPt(ROOM_W, y, 0, basis, fov);
+    ctx3d.moveTo(a.sx, a.sy); ctx3d.lineTo(b.sx, b.sy);
+  }
+  ctx3d.stroke();
+
+  const wallH = 2.55;
+  const walls = [
+    { pts: [[0,0,0],[ROOM_W,0,0],[ROOM_W,0,wallH],[0,0,wallH]], nx: 0, nz: 1,  cx: 0,          cz: -ROOM_D/2, fill: '#ECE9E2', windows: true },
+    { pts: [[ROOM_W,ROOM_D,0],[0,ROOM_D,0],[0,ROOM_D,wallH],[ROOM_W,ROOM_D,wallH]], nx: 0, nz: -1, cx: 0, cz: ROOM_D/2, fill: '#E7E3DB', windows: false },
+    { pts: [[0,ROOM_D,0],[0,0,0],[0,0,wallH],[0,ROOM_D,wallH]], nx: 1, nz: 0,  cx: -ROOM_W/2,  cz: 0,         fill: '#E2DDD4', windows: false },
+    { pts: [[ROOM_W,0,0],[ROOM_W,ROOM_D,0],[ROOM_W,ROOM_D,wallH],[ROOM_W,0,wallH]], nx: -1, nz: 0, cx: ROOM_W/2, cz: 0, fill: '#E2DDD4', windows: false }
+  ];
+
+  walls.forEach(w => {
+    const dotEye = w.nx * (basis.ex - w.cx) + w.nz * (basis.ez - w.cz);
+    if (dotEye <= 0) return;
+    const pp = w.pts.map(pt => projectPt(pt[0], pt[1], pt[2], basis, fov));
+    ctx3d.beginPath();
+    ctx3d.moveTo(pp[0].sx, pp[0].sy);
+    pp.slice(1).forEach(pt => ctx3d.lineTo(pt.sx, pt.sy));
+    ctx3d.closePath();
+    ctx3d.fillStyle = w.fill;
+    ctx3d.fill();
+    ctx3d.strokeStyle = '#A8A29E';
+    ctx3d.lineWidth = 1.2;
+    ctx3d.stroke();
+
+    if (w.windows) {
+      [[1.0, 5.6], [6.8, 9.2]].forEach(([xA, xB]) => {
+        const wp = [
+          projectPt(xA, 0.02, 0.95, basis, fov),
+          projectPt(xB, 0.02, 0.95, basis, fov),
+          projectPt(xB, 0.02, 2.20, basis, fov),
+          projectPt(xA, 0.02, 2.20, basis, fov)
+        ];
+        ctx3d.beginPath();
+        ctx3d.moveTo(wp[0].sx, wp[0].sy);
+        wp.slice(1).forEach(pt => ctx3d.lineTo(pt.sx, pt.sy));
+        ctx3d.closePath();
+        ctx3d.fillStyle = '#E0F0FA';
+        ctx3d.fill();
+        ctx3d.strokeStyle = '#71717A';
+        ctx3d.lineWidth = 1.1;
+        ctx3d.stroke();
+      });
+    }
+  });
+
+  furniture.forEach(item => {
+    const { w, d } = getDims(item);
+    const pad = 0.06;
+    const sp = [
+      projectPt(item.x - w/2 - pad, item.y - d/2 - pad, 0.01, basis, fov),
+      projectPt(item.x + w/2 + pad, item.y - d/2 - pad, 0.01, basis, fov),
+      projectPt(item.x + w/2 + pad, item.y + d/2 + pad, 0.01, basis, fov),
+      projectPt(item.x - w/2 - pad, item.y + d/2 + pad, 0.01, basis, fov)
+    ];
+    ctx3d.beginPath();
+    ctx3d.moveTo(sp[0].sx, sp[0].sy);
+    sp.slice(1).forEach(pt => ctx3d.lineTo(pt.sx, pt.sy));
+    ctx3d.closePath();
+    ctx3d.fillStyle = item.id === state.selectedId ? 'rgba(185, 28, 40, 0.18)' : 'rgba(24, 24, 27, 0.10)';
+    ctx3d.fill();
+  });
+
+  const sortedItems = furniture.map(item => {
+    const wx = item.x - ROOM_W / 2, wz = item.y - ROOM_D / 2;
+    const dist = Math.hypot(wx - basis.ex, 0.4 - basis.ey, wz - basis.ez);
+    return { item, dist };
+  }).sort((a, b) => b.dist - a.dist);
+
+  sortedItems.forEach(({ item }) => {
+    const { w, d } = getDims(item);
+    const isSel = item.id === state.selectedId;
+    const faces = [];
+
+    if (item.type === 'desk') {
+      const topCol = isSel ? '#D96B73' : '#DEC8A6';
+      if (item.rot % 180 === 0) {
+        pushBox(faces, item.x - w * 0.44, item.y, 0, 0.08, d * 0.84, item.h - 0.06, '#3F3F46', basis, fov, false);
+        pushBox(faces, item.x + w * 0.44, item.y, 0, 0.08, d * 0.84, item.h - 0.06, '#3F3F46', basis, fov, false);
+      } else {
+        pushBox(faces, item.x, item.y - d * 0.44, 0, w * 0.84, 0.08, item.h - 0.06, '#3F3F46', basis, fov, false);
+        pushBox(faces, item.x, item.y + d * 0.44, 0, w * 0.84, 0.08, item.h - 0.06, '#3F3F46', basis, fov, false);
+      }
+      pushBox(faces, item.x, item.y, item.h - 0.06, w, d, 0.06, topCol, basis, fov, isSel);
+      const monW = item.rot % 180 === 0 ? 0.52 : 0.06;
+      const monD = item.rot % 180 === 0 ? 0.06 : 0.52;
+      const offY = item.rot === 0 ? -d * 0.24 : (item.rot === 180 ? d * 0.24 : 0);
+      const offX = item.rot === 90 ? w * 0.24 : (item.rot === 270 ? -w * 0.24 : 0);
+      pushBox(faces, item.x + offX, item.y + offY, item.h + 0.04, monW, monD, 0.34, '#27272A', basis, fov, false);
+      const chY = item.rot === 0 ? item.y + d * 0.62 : (item.rot === 180 ? item.y - d * 0.62 : item.y);
+      const chX = item.rot === 90 ? item.x - w * 0.62 : (item.rot === 270 ? item.x + w * 0.62 : item.x);
+      pushBox(faces, chX, chY, 0.0, 0.44, 0.44, 0.46, '#52525B', basis, fov, false);
+    } else if (item.type === 'meeting') {
+      const topCol = isSel ? '#D96B73' : '#C9AE86';
+      pushBox(faces, item.x, item.y, 0, w * 0.55, d * 0.55, item.h - 0.07, '#3F3F46', basis, fov, false);
+      pushBox(faces, item.x, item.y, item.h - 0.07, w, d, 0.07, topCol, basis, fov, isSel);
+    } else if (item.type === 'sofa') {
+      const col = isSel ? '#C45A62' : '#6B705C';
+      pushBox(faces, item.x, item.y, 0, w, d, 0.42, col, basis, fov, isSel);
+      pushBox(faces, item.x, item.y + d * 0.34, 0.42, w, d * 0.30, 0.40, '#525746', basis, fov, isSel);
+    } else {
+      const col = isSel ? '#A63A42' : '#52525B';
+      pushBox(faces, item.x, item.y, 0, w, d, item.h, col, basis, fov, isSel);
+    }
+
+    faces.sort((a, b) => b.depth - a.depth);
+    for (let i = 0; i < faces.length; i++) {
+      const f = faces[i];
+      ctx3d.beginPath();
+      ctx3d.moveTo(f.pts[0].sx, f.pts[0].sy);
+      ctx3d.lineTo(f.pts[1].sx, f.pts[1].sy);
+      ctx3d.lineTo(f.pts[2].sx, f.pts[2].sy);
+      ctx3d.lineTo(f.pts[3].sx, f.pts[3].sy);
+      ctx3d.closePath();
+      ctx3d.fillStyle = f.fill;
+      ctx3d.fill();
+      ctx3d.strokeStyle = f.stroke;
+      ctx3d.lineWidth = f.lw;
+      ctx3d.stroke();
+    }
+  });
+
+  ctx3d.fillStyle = '#63636D';
+  ctx3d.font = '11px Arial, sans-serif';
+  ctx3d.fillText('Arrastra para rotar 360 grados · Rueda para acercar o alejar', 12, c3dH - 12);
+  ctx3d.restore();
+}
+
+let orbiting = false, lastX = 0, lastY = 0;
+c3d.addEventListener('pointerdown', evt => {
+  orbiting = true; lastX = evt.clientX; lastY = evt.clientY;
+  c3d.classList.add('orbiting');
+  c3d.setPointerCapture(evt.pointerId);
+});
+c3d.addEventListener('pointermove', evt => {
+  if (!orbiting) return;
+  const dx = evt.clientX - lastX;
+  const dy = evt.clientY - lastY;
+  lastX = evt.clientX; lastY = evt.clientY;
+  cam.yaw -= dx * 0.008;
+  cam.pitch = Math.max(0.32, Math.min(1.34, cam.pitch + dy * 0.006));
+  scheduleRender();
+});
+c3d.addEventListener('pointerup', () => {
+  orbiting = false;
+  c3d.classList.remove('orbiting');
+});
+c3d.addEventListener('wheel', evt => {
+  evt.preventDefault();
+  cam.dist = Math.max(8.5, Math.min(23, cam.dist + evt.deltaY * 0.01));
+  scheduleRender();
+}, { passive: false });
+
+// ============================================================================
+// VISTA 4: HITOS OPERATIVOS Y DOCUMENTOS DE CIERRE
+// ============================================================================
+const timelineSteps = [
+  {
+    num: 1, cls: '', badge: 'badge-eco', badgeText: 'Completado · 03/12',
+    title: 'Peritaje en origen y etiquetado QR',
+    short: 'Auditoría individual del mobiliario y clasificación técnica por grados.',
+    detail: '<p><strong>Responsable:</strong> Perito técnico de ЯeVive.</p><p style="margin-top:6px;">Cada pieza recibe una etiqueta QR vinculada a la hoja de control MVS para asignarla a Grado A (reubicación directa), Grado B (reacondicionamiento en nave) o descarte a gestor autorizado.</p>'
+  },
+  {
+    num: 2, cls: '', badge: 'badge-eco', badgeText: 'Completado · 04/12 (20:30 h)',
+    title: 'Control logístico de flota inversa',
+    short: 'Recogida nocturna planificada, consolidación hacia nave y control QR en tránsito.',
+    detail: '<p><strong>Alcance operativo:</strong> Planificación de rutas de recogida, consolidación de cargas hacia nave, control de incidencias en tránsito mediante lectura QR y coordinación nocturna con flota externa subcontratada para evitar paradas laborales.</p>'
+  },
+  {
+    num: 3, cls: 'ms-w1', badge: 'badge-amber', badgeText: 'Fase independiente · W1 (48 h)',
+    title: 'Reacondicionamiento en nave',
+    short: 'Limpieza técnica, canteado, tapicería y ajustes estructurales.',
+    detail: '<p><strong>Cuello de botella W1:</strong> Comprende únicamente los trabajos físicos de restauración. Se ejecuta separada del control de calidad con un <strong>margen preventivo de 48 horas</strong> para absorber picos sin retrasar el montaje.</p>'
+  },
+  {
+    num: 4, cls: 'ms-qa', badge: 'badge-steel', badgeText: 'Fase independiente · Verificado',
+    title: 'Control de calidad y certificación',
+    short: 'Inspección técnica independiente tras taller y emisión de garantías QR.',
+    detail: '<p><strong>Validación separada:</strong> Un técnico distinto al taller (Carlos Ruiz) comprueba estabilidad, ergonomía y acabado de cada unidad. Solo las piezas aprobadas reciben cobertura de garantía de 18 a 24 meses.</p>'
+  },
+  {
+    num: 5, cls: '', badge: 'badge-eco', badgeText: 'Listo para descarga',
+    title: 'Retorno, montaje y cierre documental',
+    short: 'Instalación fuera de horario según el plano aprobado, factura única y certificado ODS 12.',
+    detail: '<p><strong>Cierre del expediente:</strong> Oficina montada antes del inicio de jornada con factura consolidada, certificado ambiental ODS 12 y garantía global disponibles.</p>'
+  }
+];
+
+function renderTimeline(activeIdx = 2) {
+  document.getElementById('timelineList').innerHTML = timelineSteps.map((s, idx) => `
+    <button type="button" class="milestone ${s.cls} ${idx === activeIdx ? 'selected' : ''}" onclick="renderTimeline(${idx})">
+      <div class="ms-num">${s.num}</div>
+      <div class="ms-content">
+        <div class="ms-top">
+          <span class="ms-title">${s.title}</span>
+          <span class="badge ${s.badge}">${s.badgeText}</span>
+        </div>
+        <div class="ms-desc">${s.short}</div>
+      </div>
+    </button>
+  `).join('');
+
+  const cur = timelineSteps[activeIdx];
+  document.getElementById('phaseDetailBox').innerHTML = `
+    <div style="font-size:14.5px; font-weight:700; color:var(--ink); margin-bottom:6px;">${cur.num}. ${cur.title}</div>
+    ${cur.detail}
+  `;
+}
+
+function openInvoiceModal() {
+  const base = state.revivePrice;
+  const iva = Math.round(base * 0.21);
+  const total = base + iva;
+  openModal('Factura consolidada · FAC-2026-0142', `
+    <div style="border:1px solid var(--border); border-radius:8px; padding:18px;">
+      <div style="display:flex; justify-content:space-between; border-bottom:2px solid var(--ink); padding-bottom:10px; margin-bottom:14px;">
+        <div>
+          <div style="font-size:20px; font-weight:700;"><span style="color:var(--brand);">Я</span>eVive Circular S.L.</div>
+          <div style="font-size:12px; color:var(--ink-muted);">CIF: B-89451203 · Comunidad de Madrid</div>
+        </div>
+        <div style="text-align:right; font-size:12px; color:var(--ink-2);">
+          <strong>FAC-2026-0142</strong><br>07/12/2026 · Exp. RV-2026-0142
+        </div>
+      </div>
+      <div style="margin-bottom:14px; font-size:13px;">
+        <strong>Cliente:</strong> Marta Gómez (${state.segment} · ${state.region}) · <strong>Modalidad:</strong> ${getModeLabel()} (${state.puestos} puestos)
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr><th>Concepto</th><th style="text-align:right;">Importe</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Peritaje en origen, etiquetado QR y gestión única (Laura Serrano)</td><td style="text-align:right;">${fmtEur(base * 0.20)}</td></tr>
+          <tr><td>Control logístico de flota inversa y montaje fuera de horario</td><td style="text-align:right;">${fmtEur(base * 0.35)}</td></tr>
+          <tr><td>Reacondicionamiento en nave y control de calidad independiente</td><td style="text-align:right;">${fmtEur(base * 0.45)}</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:14px; text-align:right; font-size:13.5px; line-height:1.7;">
+        <div>Base imponible: <strong>${fmtEur(base)}</strong></div>
+        <div>IVA (21 %): <strong>${fmtEur(iva)}</strong></div>
+        <div style="font-size:18px; color:var(--brand-ink); margin-top:4px;">Total: <strong>${fmtEur(total)}</strong></div>
+      </div>
+    </div>
+  `);
+}
+
+function openCertModal() {
+  const recovered = state.directPieces + state.workshopPieces;
+  const recoveryPct = ((recovered / state.totalPieces) * 100).toFixed(1).replace('.', ',');
+  openModal('Certificado ambiental ODS 12', `
+    <div class="cert-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:14px;">
+        <div>
+          <div style="font-size:20px; font-weight:700;"><span style="color:var(--brand);">Я</span>eVive</div>
+          <div style="font-size:12px; color:var(--ink-2);">Certificado de trazabilidad y reutilización de mobiliario corporativo</div>
+        </div>
+        <div class="ods-seal">ODS 12</div>
+      </div>
+      <p style="font-size:13.5px; color:var(--ink-2); margin-bottom:14px;">
+        Se acredita que el expediente <strong style="color:var(--ink);">RV-2026-0142</strong> de <strong style="color:var(--ink);">Marta Gómez</strong> (${state.puestos} puestos, ${state.region}) se ha completado bajo criterios de economía circular, control de calidad independiente y retirada certificada de ${state.recyclePieces} piezas no recuperables a través de gestor autorizado (código CAM-0412).
+      </p>
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="kpi-pill-card kpi-tone-eco">
+          <div class="kpi-head-row">Residuos evitados</div>
+          <div class="kpi-num">${state.wasteKg.toLocaleString('es-ES')} kg</div>
+        </div>
+        <div class="kpi-pill-card kpi-tone-stone">
+          <div class="kpi-head-row">Emisiones evitadas</div>
+          <div class="kpi-num">${state.co2Kg.toLocaleString('es-ES')} kg CO₂e</div>
+        </div>
+        <div class="kpi-pill-card kpi-tone-amber">
+          <div class="kpi-head-row">Tasa recuperación</div>
+          <div class="kpi-num">${recoveryPct} %</div>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--ink-muted); border-top:1px solid var(--border); padding-top:10px; flex-wrap:wrap; gap:8px;">
+        <span>Código de verificación: ODS12-MAD-2026-0142</span>
+        <span>Alineado con Ley 1/2024 de Economía Circular (CAM)</span>
+      </div>
+    </div>
+  `);
+}
+
+function openGlobalWarrantyModal() {
+  const covered = inventoryData.filter(x => x.status !== 'gestor');
+  openModal('Garantía consolidada del expediente · RV-2026-0142', `
+    <p style="font-size:13.5px; color:var(--ink-2); margin-bottom:14px;">
+      Documento emitido tras la inspección independiente realizada el 06/12/2026 por Carlos Ruiz (Departamento de Calidad ЯeVive). Cubre defectos estructurales, herrajes, pistones y acabados restaurados en nave.
+    </p>
+    <table class="data-table">
+      <thead>
+        <tr><th>Código QR</th><th>Pieza cubierta</th><th>Grado</th><th>Cobertura</th></tr>
+      </thead>
+      <tbody>
+        ${covered.map(i => `
+          <tr>
+            <td><span class="qr-code">${i.qr}</span></td>
+            <td>${i.name}</td>
+            <td><span class="badge badge-stone">${i.grade}</span></td>
+            <td style="font-weight:700; color:var(--eco);">${i.warranty}</td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `);
+}
+
+// ============================================================================
+// PANEL DE EVALUACION UX: INTERACCION CONSTRUCTIVA Y FEEDBACK GRID (AP. 2.3)
+// ============================================================================
+let activeFeedbackCase = 'caso1';
+
+function openFeedbackGridModal() {
+  renderFeedbackModalContent();
+  const bd = document.getElementById('modalBackdrop');
+  bd.classList.add('open');
+  bd.querySelector('.modal-x').focus();
+}
+
+function switchFeedbackCase(caseKey) {
+  saveCurrentFeedbackInputs();
+  activeFeedbackCase = caseKey;
+  renderFeedbackModalContent();
+}
+
+function saveCurrentFeedbackInputs() {
+  const f1 = document.getElementById('fgFunciona');
+  if (!f1) return;
+  feedbackStore[activeFeedbackCase] = {
+    perfil: document.getElementById('fgPerfil').value,
+    funciona: f1.value,
+    mejorar: document.getElementById('fgMejorar').value,
+    dudas: document.getElementById('fgDudas').value,
+    ideas: document.getElementById('fgIdeas').value
+  };
+}
+
+function renderFeedbackModalContent() {
+  const cur = feedbackStore[activeFeedbackCase];
+  document.getElementById('modalTitle').textContent = 'Evaluación UX · Matriz Feedback Grid (Apartado 2.3)';
+  document.getElementById('modalBody').innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
+      <div class="segmented">
+        <button type="button" class="seg-opt ${activeFeedbackCase === 'caso1' ? 'active' : ''}" onclick="switchFeedbackCase('caso1')">Caso 1 (Oficina)</button>
+        <button type="button" class="seg-opt ${activeFeedbackCase === 'caso2' ? 'active' : ''}" onclick="switchFeedbackCase('caso2')">Caso 2 (Hotel o espacio)</button>
+      </div>
+      <span style="font-size:12px; color:var(--ink-muted);">Técnica: interacción constructiva en voz alta</span>
+    </div>
+    <div style="margin-bottom:12px;">
+      <label for="fgPerfil" style="display:block; font-size:12px; font-weight:700; margin-bottom:4px;">Perfil evaluado</label>
+      <input type="text" id="fgPerfil" class="select-field" value="${cur.perfil}" oninput="saveCurrentFeedbackInputs()">
+    </div>
+    <div class="grid-2">
+      <div class="fg-quad">
+        <label for="fgFunciona">Qué funciona y gusta</label>
+        <textarea id="fgFunciona" oninput="saveCurrentFeedbackInputs()">${cur.funciona}</textarea>
+      </div>
+      <div class="fg-quad">
+        <label for="fgMejorar">Qué necesita mejorar</label>
+        <textarea id="fgMejorar" oninput="saveCurrentFeedbackInputs()">${cur.mejorar}</textarea>
+      </div>
+      <div class="fg-quad">
+        <label for="fgDudas">Dudas que surgen</label>
+        <textarea id="fgDudas" oninput="saveCurrentFeedbackInputs()">${cur.dudas}</textarea>
+      </div>
+      <div class="fg-quad">
+        <label for="fgIdeas">Nuevas ideas a considerar</label>
+        <textarea id="fgIdeas" oninput="saveCurrentFeedbackInputs()">${cur.ideas}</textarea>
+      </div>
+    </div>
+    <div id="fgCopyStatus" style="margin-top:10px; font-size:12px; font-weight:700; color:var(--eco); display:none;">
+      Resumen de ambos casos copiado al portapapeles para pegar en la Tabla 2 de la memoria.
+    </div>
+  `;
+  document.getElementById('modalFooter').innerHTML = `
+    <button type="button" class="btn btn-secondary btn-sm" onclick="copyFeedbackSummary()">Copiar resumen para memoria</button>
+    <button type="button" class="btn btn-primary btn-sm" onclick="closeModal()">Cerrar</button>
+  `;
+}
+
+function copyFeedbackSummary() {
+  saveCurrentFeedbackInputs();
+  const lines = ['caso1', 'caso2'].map((k, idx) => {
+    const c = feedbackStore[k];
+    return `Caso ${idx + 1}: ${c.perfil}\n- Qué funciona y gusta: ${c.funciona}\n- Qué necesita mejorar: ${c.mejorar}\n- Dudas que surgen: ${c.dudas}\n- Nuevas ideas: ${c.ideas}`;
+  }).join('\n\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(lines).then(() => {
+      document.getElementById('fgCopyStatus').style.display = 'block';
+    });
+  } else {
+    document.getElementById('fgCopyStatus').textContent = 'Selecciona y copia el contenido de los campos.';
+    document.getElementById('fgCopyStatus').style.display = 'block';
+  }
+}
+
+// ============================================================================
+// CONTROLADOR DE DIALOGOS ACCESIBLES (ESC + FOCO)
+// ============================================================================
+let lastTriggerEl = null;
+function openModal(title, html) {
+  lastTriggerEl = document.activeElement;
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = html;
+  document.getElementById('modalFooter').innerHTML = `
+    <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">Imprimir o guardar PDF</button>
+    <button type="button" class="btn btn-primary btn-sm" onclick="closeModal()">Cerrar</button>
+  `;
+  const bd = document.getElementById('modalBackdrop');
+  bd.classList.add('open');
+  bd.querySelector('.modal-x').focus();
+}
+
+function closeModal(evt) {
+  if (!evt || evt.target.id === 'modalBackdrop') {
+    document.getElementById('modalBackdrop').classList.remove('open');
+    if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') lastTriggerEl.focus();
+  }
+}
+
+document.addEventListener('keydown', evt => {
+  if (evt.key === 'Escape') closeModal();
+});
+
+// ============================================================================
+// INICIALIZACION
+// ============================================================================
+updateQuote();
+renderInventory();
+renderComments();
+checkCollisions();
+updateInspector();
+renderTimeline(2);
+</script>
+</body>
+</html>
