@@ -6,49 +6,72 @@
 <title>ЯeVive · Portal de Gestión Circular de Mobiliario</title>
 <style>
   :root {
-    /* Paleta editorial y arquitectónica ЯeVive (contraste verificado WCAG 2.2 AA/AAA) */
-    --bg: #F6F5F2;
-    --surface: #FFFFFF;
-    --surface-alt: #FAF9F7;
-    --surface-hover: #F1EFEA;
-    --border: #E5E2DC;
-    --border-strong: #CCC7BE;
+    /* ======================================================================
+       SISTEMA DESIGN 3 HIBRIDO · ЯeVive
+       ====================================================================== */
+    --md-sys-color-surface: #F6F5F2;
+    --md-sys-color-surface-container-lowest: #FFFFFF;
+    --md-sys-color-surface-container-low: #FAF9F7;
+    --md-sys-color-surface-container: #F3F0EA;
+    --md-sys-color-surface-container-high: #ECE8DF;
+    --md-sys-color-surface-container-highest: #E5E0D6;
 
-    --ink: #18181B;           /* 17.7:1 sobre blanco */
-    --ink-2: #4A4A52;         /* 8.8:1 sobre blanco */
-    --ink-muted: #63636D;     /* 5.9:1 sobre blanco */
+    --md-sys-color-on-surface: #18181B;           /* 17,7:1 sobre blanco */
+    --md-sys-color-on-surface-variant: #4A4A52;   /* 8,8:1 sobre blanco */
+    --md-sys-color-on-surface-muted: #5C5C66;     /* 6,6:1 sobre blanco */
+    --md-sys-color-outline: #73706A;              /* >= 4,5:1 sobre superficie */
+    --md-sys-color-outline-variant: #E2DDD4;
 
-    /* Identidad ЯeVive: rojo arquitectónico (R invertida) */
-    --brand: #B91C28;         /* 6.4:1 con texto blanco */
-    --brand-hover: #991520;
-    --brand-ink: #9E1620;     /* 7.4:1 sobre tint */
-    --brand-tint: #FDF2F2;
-    --brand-border: #F2C4C8;
+    /* Rol Primary reservado estrictamente a marca ЯeVive y CTA principal (Regla 13) */
+    --md-sys-color-primary: #B91C28;              /* 6,4:1 con texto blanco */
+    --md-sys-color-primary-hover: #991520;
+    --md-sys-color-on-primary: #FFFFFF;
 
-    /* Semánticos armónicos sobre base cálida */
-    --stone-bg: #F3F0EA;
-    --stone-border: #DED8CC;
-    --stone-ink: #3F3D38;
+    /* Rol Secondary (grafito cálido para navegación, controles activos y acciones secundarias) */
+    --md-sys-color-secondary: #3F3D38;
+    --md-sys-color-secondary-container: #F3F0EA;
+    --md-sys-color-on-secondary-container: #18181B;
 
-    --eco: #1F573D;           /* 7.7:1 sobre eco-tint */
-    --eco-tint: #EDF5F0;
-    --eco-border: #C7DFD0;
+    /* Rol Tertiary (verde circular para ahorro, ODS 12 y estados aptos) */
+    --md-sys-color-tertiary: #1F573D;
+    --md-sys-color-tertiary-container: #EDF5F0;
+    --md-sys-color-on-tertiary-container: #1B4B34;
+    --md-sys-color-tertiary-border: #C7DFD0;
 
-    --amber: #7C4710;         /* 6.89:1 sobre amber-tint */
-    --amber-tint: #FBF3E6;
-    --amber-border: #EED4AC;
+    /* Roles Inverse para M3 Snackbar */
+    --md-sys-color-inverse-surface: #18181B;
+    --md-sys-color-inverse-on-surface: #FFFFFF;
+    --md-sys-color-inverse-action: #F5C2C7;
 
-    --steel: #1B4973;         /* 8.4:1 sobre steel-tint */
-    --steel-tint: #EDF4FA;
-    --steel-border: #C2D8EC;
+    /* Tokens semánticos extendidos (sin azul en texto no clicable) */
+    --md-ext-amber: #7C4710;
+    --md-ext-amber-num: #6B3A08;
+    --md-ext-amber-container: #FBF3E6;
+    --md-ext-amber-border: #EED4AC;
 
-    --radius-sm: 6px;
-    --radius-md: 10px;
-    --radius-lg: 14px;
-    --shadow-xs: 0 1px 2px rgba(24, 24, 27, 0.05);
-    --shadow-md: 0 12px 32px rgba(24, 24, 27, 0.14);
+    --md-ext-rose: #7A2029;
+    --md-ext-rose-num: #63171F;
+    --md-ext-rose-container: #FCF0F1;
+    --md-ext-rose-border: #E9CCD0;
 
-    /* Tipografía base solicitada: Arial limpia y consistente con la memoria */
+    --md-ext-qa: #2E3A36;
+    --md-ext-qa-container: #EEF1F0;
+    --md-ext-qa-border: #C9D2CF;
+
+    /* Escala de forma M3 adaptada a estética arquitectónica sobria */
+    --md-sys-shape-xs: 4px;
+    --md-sys-shape-sm: 8px;
+    --md-sys-shape-md: 12px;
+    --md-sys-shape-lg: 16px;
+    --md-sys-shape-dialog: 20px;
+    --md-sys-shape-full: 9999px;
+
+    /* Elevación y scrim M3 (32 % opacidad en modales) */
+    --md-sys-elevation-1: 0 1px 2px rgba(24, 24, 27, 0.05), 0 1px 3px rgba(24, 24, 27, 0.04);
+    --md-sys-elevation-3: 0 10px 28px rgba(24, 24, 27, 0.14), 0 2px 6px rgba(24, 24, 27, 0.08);
+    --md-sys-scrim: rgba(24, 24, 27, 0.34);
+
+    /* Tipografía base Arial consistente con la memoria técnica */
     --font-sans: Arial, 'Helvetica Neue', Helvetica, sans-serif;
     --font-mono: Consolas, 'Liberation Mono', Menlo, monospace;
   }
@@ -58,8 +81,8 @@
 
   body {
     font-family: var(--font-sans);
-    background: var(--bg);
-    color: var(--ink);
+    background: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
     font-size: 14.5px;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
@@ -73,7 +96,7 @@
   }
 
   :focus-visible {
-    outline: 2.5px solid var(--brand);
+    outline: 2.5px solid var(--md-sys-color-on-surface);
     outline-offset: 2px;
   }
 
@@ -82,19 +105,19 @@
     left: -9999px;
     top: 8px;
     z-index: 200;
-    background: var(--ink);
+    background: var(--md-sys-color-on-surface);
     color: #fff;
     padding: 10px 16px;
-    border-radius: var(--radius-sm);
+    border-radius: var(--md-sys-shape-sm);
     font-weight: 700;
     text-decoration: none;
   }
   .skip-link:focus { left: 16px; }
 
-  /* ======================== CABECERA Y NAVEGACION ======================== */
+  /* ======================== CABECERA Y M3 TABS ======================== */
   .topbar {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
+    background: var(--md-sys-color-surface-container-lowest);
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
     position: sticky;
     top: 0;
     z-index: 40;
@@ -103,12 +126,11 @@
     max-width: 1320px;
     margin: 0 auto;
     padding: 0 24px;
-    min-height: 68px;
+    min-height: 66px;
     display: flex;
-    align-items: center;
+    align-items: stretch;
     justify-content: space-between;
     gap: 18px;
-    flex-wrap: wrap;
   }
 
   .brand-lockup {
@@ -119,9 +141,10 @@
     flex-shrink: 0;
   }
 
+  /* M3 Primary Tabs con indicador inferior limpio */
   .nav-steps {
     display: flex;
-    align-items: center;
+    align-items: stretch;
     gap: 4px;
     overflow-x: auto;
     scrollbar-width: none;
@@ -129,74 +152,130 @@
   .nav-steps::-webkit-scrollbar { display: none; }
 
   .step-tab {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    min-height: 42px;
-    padding: 8px 14px;
-    border: 1px solid transparent;
+    min-height: 48px;
+    padding: 0 16px;
+    border: none;
     background: transparent;
-    color: var(--ink-2);
-    font-size: 13.5px;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 14px;
     font-weight: 700;
-    border-radius: var(--radius-sm);
     cursor: pointer;
     white-space: nowrap;
-    transition: background 0.14s, color 0.14s, border-color 0.14s;
+    transition: background 0.14s, color 0.14s;
   }
   .step-tab:hover {
-    background: var(--surface-hover);
-    color: var(--ink);
+    background: rgba(24, 24, 27, 0.05);
+    color: var(--md-sys-color-on-surface);
+  }
+  .step-tab:active {
+    background: rgba(24, 24, 27, 0.09);
   }
   .step-tab.active {
-    background: var(--brand-tint);
-    color: var(--brand-ink);
-    border-color: var(--brand-border);
+    color: var(--md-sys-color-on-surface);
+  }
+  .step-tab.active::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 0;
+    height: 3px;
+    background: var(--md-sys-color-on-surface);
+    border-radius: 3px 3px 0 0;
   }
   .step-num {
     width: 22px;
     height: 22px;
-    border-radius: 999px;
-    background: var(--surface-hover);
-    border: 1px solid var(--border-strong);
-    color: var(--ink-2);
-    font-size: 11.5px;
+    border-radius: var(--md-sys-shape-full);
+    background: var(--md-sys-color-surface-container);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 12.5px;
     font-weight: 700;
     display: inline-flex;
     align-items: center;
     justify-content: center;
   }
   .step-tab.active .step-num {
-    background: var(--brand);
-    border-color: var(--brand);
+    background: var(--md-sys-color-on-surface);
+    border-color: var(--md-sys-color-on-surface);
     color: #fff;
   }
 
   .context-pill {
+    align-self: center;
     display: flex;
     align-items: center;
     gap: 11px;
     padding: 6px 14px 6px 8px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--surface-alt);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-full);
+    background: var(--md-sys-color-surface-container-low);
     flex-shrink: 0;
   }
   .avatar {
     width: 30px;
     height: 30px;
-    border-radius: 999px;
-    background: var(--ink);
+    border-radius: var(--md-sys-shape-full);
+    background: var(--md-sys-color-on-surface);
     color: #fff;
-    font-size: 11.5px;
+    font-size: 12.5px;
     font-weight: 700;
     display: inline-flex;
     align-items: center;
     justify-content: center;
   }
   .context-meta { line-height: 1.25; }
-  .context-name { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink); }
-  .context-sub  { display: block; font-size: 11.5px; color: var(--ink-muted); }
+  .context-name { display: block; font-size: 13px; font-weight: 700; color: var(--md-sys-color-on-surface); }
+  .context-sub  { display: block; font-size: 12.5px; color: var(--md-sys-color-on-surface-muted); }
+
+  /* M3 Bottom Navigation Bar solo en móvil (Regla 24: alcance del pulgar) */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    background: var(--md-sys-color-surface-container-lowest);
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    box-shadow: 0 -2px 10px rgba(24, 24, 27, 0.06);
+  }
+  .mob-tab {
+    border: none;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 52px;
+    padding: 4px 2px;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: var(--md-sys-shape-sm);
+  }
+  .mob-pill {
+    width: 52px;
+    height: 28px;
+    border-radius: var(--md-sys-shape-full);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.14s;
+  }
+  .mob-tab svg { width: 18px; height: 18px; }
+  .mob-tab.active { color: var(--md-sys-color-on-surface); }
+  .mob-tab.active .mob-pill { background: var(--md-sys-color-surface-container-high); }
 
   /* ======================== CONTENEDOR PRINCIPAL ======================== */
   .container {
@@ -216,25 +295,25 @@
     flex-wrap: wrap;
   }
   .page-head h1 {
-    font-size: 22px;
+    font-size: 23px;
     font-weight: 700;
     letter-spacing: -0.015em;
-    color: var(--ink);
+    color: var(--md-sys-color-on-surface);
     line-height: 1.25;
   }
   .page-head p {
     font-size: 14px;
-    color: var(--ink-2);
+    color: var(--md-sys-color-on-surface-variant);
     margin-top: 4px;
     max-width: none;
   }
 
   .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    background: var(--md-sys-color-surface-container-lowest);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-md);
     padding: 20px 22px;
-    box-shadow: var(--shadow-xs);
+    box-shadow: var(--md-sys-elevation-1);
   }
   .card-hd {
     display: flex;
@@ -245,102 +324,191 @@
     flex-wrap: wrap;
   }
   .card-hd h2 {
-    font-size: 15.5px;
+    font-size: 16px;
     font-weight: 700;
-    color: var(--ink);
+    color: var(--md-sys-color-on-surface);
   }
 
-  .grid-config { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 20px; align-items: start; }
-  .grid-studio { display: grid; grid-template-columns: minmax(0, 1fr) 315px; gap: 18px; align-items: start; }
+  .grid-config { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 20px; align-items: start; }
+  .grid-studio { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; align-items: start; }
   .grid-track  { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 20px; align-items: start; }
   .grid-2      { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .grid-3      { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .grid-4      { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 
-  @media (max-width: 1040px) {
+  @media (max-width: 1080px) {
     .grid-config, .grid-studio, .grid-track { grid-template-columns: minmax(0, 1fr); }
     .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .context-meta { display: none; }
   }
+  @media (max-width: 768px) {
+    .seg-opt, .cam-btn, .btn-sm, .filter-chip { min-height: 44px; padding: 8px 14px; }
+  }
   @media (max-width: 640px) {
+    body { font-size: 15px; padding-bottom: 72px; }
+    .nav-steps { display: none; }
+    .mobile-nav { display: grid; }
     .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr); }
     .topbar-inner, .container { padding-left: 16px; padding-right: 16px; }
   }
+  /* UX02: Áreas táctiles generosas en tablets y pantallas táctiles independientemente del ancho */
+  @media (pointer: coarse) {
+    .btn, .btn-sm, .seg-opt, .cam-btn, .filter-chip, .step-tab, .select-field, .num-input {
+      min-height: 44px;
+    }
+  }
 
-  /* ======================== BOTONES Y CONTROLES ======================== */
+  /* ======================== BOTONES M3 HIBRIDO (STATE LAYERS) ======================== */
   .btn {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 7px;
     min-height: 40px;
-    padding: 8px 15px;
-    border-radius: var(--radius-sm);
+    padding: 8px 18px;
+    border-radius: var(--md-sys-shape-sm);
     border: 1px solid transparent;
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
-    transition: background 0.14s, border-color 0.14s, color 0.14s;
+    transition: background 0.14s, border-color 0.14s, color 0.14s, box-shadow 0.14s;
     text-decoration: none;
   }
-  .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+  .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
 
-  .btn-primary { background: var(--brand); color: #fff; }
-  .btn-primary:hover { background: var(--brand-hover); }
+  /* M3 Filled Primary (único uso de rojo CTA) */
+  .btn-primary {
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+  }
+  .btn-primary:hover {
+    background: var(--md-sys-color-primary-hover);
+    box-shadow: 0 2px 6px rgba(185, 28, 40, 0.24);
+  }
+  .btn-primary:active:not(:disabled) {
+    background: #84121B;
+    box-shadow: none;
+  }
 
-  .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
-  .btn-secondary:hover { background: var(--surface-hover); }
+  /* M3 Outlined Button */
+  .btn-secondary {
+    background: var(--md-sys-color-surface-container-lowest);
+    color: var(--md-sys-color-on-surface);
+    border-color: var(--md-sys-color-outline);
+  }
+  .btn-secondary:hover { background: rgba(24, 24, 27, 0.06); }
+  .btn-secondary:active:not(:disabled) { background: rgba(24, 24, 27, 0.10); }
 
-  .btn-soft { background: var(--brand-tint); color: var(--brand-ink); border-color: var(--brand-border); }
-  .btn-soft:hover { background: #FBE4E6; }
+  /* M3 Filled Tonal (Verde circular) */
+  .btn-eco {
+    background: var(--md-sys-color-tertiary-container);
+    color: var(--md-sys-color-tertiary);
+    border-color: var(--md-sys-color-tertiary-border);
+  }
+  .btn-eco:hover { background: #DFECE4; }
+  .btn-eco:active:not(:disabled) { background: #D2E4D9; }
 
-  .btn-sm { min-height: 34px; padding: 6px 11px; font-size: 12.5px; }
+  /* M3 Outlined Destructive / Reset (Fitts + Ética: separado y diferenciado en burdeos sobrio) */
+  .btn-caution {
+    background: var(--md-sys-color-surface-container-lowest);
+    color: var(--md-ext-rose);
+    border-color: var(--md-ext-rose-border);
+  }
+  .btn-caution:hover:not(:disabled) {
+    background: var(--md-ext-rose-container);
+    border-color: var(--md-ext-rose);
+  }
+  .btn-caution:active:not(:disabled) { background: #F7DFE1; }
+
+  /* M3 Text Button (para acciones ligeras en diálogos) */
+  .btn-text {
+    background: transparent;
+    color: var(--md-sys-color-on-surface);
+    border-color: transparent;
+    padding: 8px 14px;
+  }
+  .btn-text:hover { background: rgba(24, 24, 27, 0.06); }
+
+  .btn-sm { min-height: 36px; padding: 6px 13px; font-size: 13px; }
   .btn-block { width: 100%; }
-  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn:disabled { opacity: 0.42; cursor: not-allowed; }
 
+  /* M3 Segmented Button */
   .segmented {
     display: inline-flex;
-    background: var(--bg);
+    background: var(--md-sys-color-surface-container);
     padding: 3px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
+    border-radius: var(--md-sys-shape-sm);
+    border: 1px solid var(--md-sys-color-outline-variant);
     gap: 2px;
     flex-wrap: wrap;
   }
   .seg-opt {
     border: none;
     background: transparent;
-    min-height: 34px;
-    padding: 6px 12px;
+    min-height: 36px;
+    padding: 6px 13px;
     border-radius: 6px;
-    font-size: 12.5px;
+    font-size: 13px;
     font-weight: 700;
-    color: var(--ink-2);
+    color: var(--md-sys-color-on-surface-variant);
     cursor: pointer;
     transition: background 0.12s, color 0.12s;
   }
-  .seg-opt:hover { color: var(--ink); }
+  .seg-opt:hover { color: var(--md-sys-color-on-surface); background: rgba(24, 24, 27, 0.04); }
   .seg-opt.active {
-    background: var(--surface);
-    color: var(--ink);
-    box-shadow: 0 1px 3px rgba(24, 24, 27, 0.1);
+    background: var(--md-sys-color-surface-container-lowest);
+    color: var(--md-sys-color-on-surface);
+    box-shadow: var(--md-sys-elevation-1);
   }
+
+  /* M3 Filter Chips (Vista 2) */
+  .chip-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 6px 13px;
+    border-radius: var(--md-sys-shape-sm);
+    border: 1px solid var(--md-sys-color-outline);
+    background: var(--md-sys-color-surface-container-lowest);
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s, color 0.12s;
+  }
+  .filter-chip:hover { background: rgba(24, 24, 27, 0.05); color: var(--md-sys-color-on-surface); }
+  .filter-chip .chip-check { display: none; width: 14px; height: 14px; }
+  .filter-chip.active {
+    background: var(--md-sys-color-surface-container-high);
+    border-color: var(--md-sys-color-on-surface);
+    color: var(--md-sys-color-on-surface);
+  }
+  .filter-chip.active .chip-check { display: inline-block; }
 
   .badge {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 3px 10px;
-    border-radius: 999px;
-    font-size: 11.5px;
+    padding: 4px 10px;
+    border-radius: var(--md-sys-shape-full);
+    font-size: 12.5px;
     font-weight: 700;
     white-space: nowrap;
   }
-  .badge-brand { background: var(--brand-tint); color: var(--brand-ink); border: 1px solid var(--brand-border); }
-  .badge-eco   { background: var(--eco-tint);   color: var(--eco);       border: 1px solid var(--eco-border); }
-  .badge-amber { background: var(--amber-tint); color: var(--amber);     border: 1px solid var(--amber-border); }
-  .badge-steel { background: var(--steel-tint); color: var(--steel);     border: 1px solid var(--steel-border); }
-  .badge-stone { background: var(--stone-bg);   color: var(--stone-ink); border: 1px solid var(--stone-border); }
+  .badge-rose  { background: var(--md-ext-rose-container);     color: var(--md-ext-rose);  border: 1px solid var(--md-ext-rose-border); }
+  .badge-eco   { background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-tertiary); border: 1px solid var(--md-sys-color-tertiary-border); }
+  .badge-amber { background: var(--md-ext-amber-container);    color: var(--md-ext-amber); border: 1px solid var(--md-ext-amber-border); }
+  .badge-qa    { background: var(--md-ext-qa-container);       color: var(--md-ext-qa);    border: 1px solid var(--md-ext-qa-border); }
+  .badge-stone { background: var(--md-sys-color-surface-container); color: var(--md-sys-color-secondary); border: 1px solid var(--md-sys-color-outline-variant); }
 
   /* ======================== IDENTIDAD VISUAL VECTORIAL ======================== */
   .identity-strip {
@@ -348,115 +516,146 @@
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--brand);
-    border-radius: var(--radius-md);
+    background: var(--md-sys-color-surface-container-lowest);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-left: 4px solid var(--md-sys-color-on-surface);
+    border-radius: var(--md-sys-shape-md);
     padding: 13px 20px;
     margin-bottom: 18px;
     flex-wrap: wrap;
   }
-  .identity-copy strong { display: block; font-size: 14px; color: var(--ink); }
-  .identity-copy span   { display: block; font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
+  .identity-copy strong { display: block; font-size: 14.5px; color: var(--md-sys-color-on-surface); }
+  .identity-copy span   { display: block; font-size: 13px; color: var(--md-sys-color-on-surface-variant); margin-top: 2px; }
 
   /* ======================== VISTA 1: COMPARATIVA ======================== */
   .field { margin-bottom: 16px; }
   .field-label {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
-    font-size: 13px;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
     font-weight: 700;
-    color: var(--ink);
+    color: var(--md-sys-color-on-surface);
     margin-bottom: 7px;
   }
   .mode-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .mode-tile {
     text-align: center;
     padding: 10px 6px;
-    border-radius: var(--radius-md);
-    border: 1.5px solid var(--border);
-    background: var(--surface);
+    border-radius: var(--md-sys-shape-sm);
+    border: 1.5px solid var(--md-sys-color-outline-variant);
+    background: var(--md-sys-color-surface-container-lowest);
     cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    transition: border-color 0.14s, background 0.14s;
+    transition: border-color 0.12s, background 0.12s;
   }
-  .mode-tile:hover { border-color: var(--border-strong); background: var(--surface-alt); }
-  .mode-tile.active { border-color: var(--brand); background: var(--brand-tint); }
-  .mode-tile strong { display: block; font-size: 12px; color: var(--ink); margin-bottom: 4px; white-space: nowrap; }
-  .mode-tile.active strong { color: var(--brand-ink); }
-  .mode-tile span { display: block; font-size: 11.5px; color: var(--ink-2); line-height: 1.3; }
+  .mode-tile:hover { border-color: var(--md-sys-color-outline); background: var(--md-sys-color-surface-container-low); }
+  .mode-tile.active { border-color: var(--md-sys-color-on-surface); background: var(--md-sys-color-surface-container); }
+  .mode-tile strong { display: block; font-size: 12.5px; color: var(--md-sys-color-on-surface); margin-bottom: 4px; white-space: nowrap; }
+  .mode-tile span { display: block; font-size: 12.5px; color: var(--md-sys-color-on-surface-variant); line-height: 1.3; }
 
   .select-field {
     width: 100%;
-    min-height: 36px;
-    padding: 6px 10px;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-sm);
-    background: var(--surface);
-    font-size: 13px;
-    color: var(--ink);
+    min-height: 40px;
+    padding: 7px 10px;
+    border: 1px solid var(--md-sys-color-outline);
+    border-radius: var(--md-sys-shape-sm);
+    background: var(--md-sys-color-surface-container-lowest);
+    font-size: 13.5px;
+    color: var(--md-sys-color-on-surface);
   }
 
-  .slider-val { font-size: 14.5px; font-weight: 700; color: var(--brand-ink); }
+  /* Entrada numérica directa junto al deslizador (UX09 Tesler / accesibilidad) */
+  .volume-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .num-input {
+    width: 62px;
+    min-height: 34px;
+    padding: 4px 8px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 14px;
+    border: 1px solid var(--md-sys-color-outline);
+    border-radius: var(--md-sys-shape-sm);
+    background: var(--md-sys-color-surface-container-lowest);
+    color: var(--md-sys-color-on-surface);
+  }
+  .volume-unit { font-size: 13.5px; font-weight: 700; color: var(--md-sys-color-on-surface-variant); }
+
   input[type="range"] {
     width: 100%;
-    accent-color: var(--brand);
+    accent-color: var(--md-sys-color-on-surface);
     height: 6px;
     cursor: pointer;
   }
   .slider-scale {
     display: flex;
     justify-content: space-between;
-    font-size: 11.5px;
-    color: var(--ink-muted);
+    font-size: 12.5px;
+    color: var(--md-sys-color-on-surface-muted);
     margin-top: 5px;
   }
 
+  /* M3 Switch con marca interior */
   .toggle-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
     padding: 10px 0;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--md-sys-color-outline-variant);
     cursor: pointer;
   }
-  .toggle-text strong { display: block; font-size: 13px; color: var(--ink); }
-  .toggle-text span   { display: block; font-size: 12px; color: var(--ink-2); }
-  .switch { position: relative; width: 40px; height: 22px; flex-shrink: 0; }
+  .toggle-text strong { display: block; font-size: 13.5px; color: var(--md-sys-color-on-surface); }
+  .toggle-text span   { display: block; font-size: 12.5px; color: var(--md-sys-color-on-surface-variant); }
+  .switch { position: relative; width: 46px; height: 26px; flex-shrink: 0; }
   .switch input { opacity: 0; width: 0; height: 0; }
   .switch-track {
     position: absolute;
     inset: 0;
-    border-radius: 999px;
-    background: var(--border-strong);
-    transition: background 0.15s;
+    border-radius: var(--md-sys-shape-full);
+    background: var(--md-sys-color-surface-container-highest);
+    border: 1.5px solid var(--md-sys-color-outline);
+    transition: background 0.15s, border-color 0.15s;
   }
-  .switch-track::after {
-    content: "";
+  .switch-thumb {
     position: absolute;
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
-    background: #fff;
-    top: 3px;
-    left: 3px;
-    transition: transform 0.15s;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+    background: var(--md-sys-color-on-surface-variant);
+    top: 4px;
+    left: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s, background 0.15s;
   }
-  .switch input:checked + .switch-track { background: var(--brand); }
-  .switch input:checked + .switch-track::after { transform: translateX(18px); }
+  .switch-thumb svg { width: 11px; height: 11px; opacity: 0; color: var(--md-sys-color-tertiary); transition: opacity 0.12s; }
+  .switch input:checked + .switch-track {
+    background: var(--md-sys-color-tertiary);
+    border-color: var(--md-sys-color-tertiary);
+  }
+  .switch input:checked ~ .switch-thumb {
+    transform: translateX(20px);
+    background: #FFFFFF;
+  }
+  .switch input:checked ~ .switch-thumb svg { opacity: 1; }
+  .switch input:focus-visible + .switch-track { outline: 2.5px solid var(--md-sys-color-on-surface); outline-offset: 2px; }
 
   .concierge-box {
     margin-top: 14px;
     padding: 11px 13px;
-    border-radius: var(--radius-md);
-    background: var(--stone-bg);
-    border: 1px solid var(--stone-border);
+    border-radius: var(--md-sys-shape-sm);
+    background: var(--md-sys-color-surface-container);
+    border: 1px solid var(--md-sys-color-outline-variant);
     display: flex;
     align-items: center;
     gap: 11px;
@@ -464,18 +663,18 @@
   .concierge-av {
     width: 34px;
     height: 34px;
-    border-radius: 999px;
-    background: var(--brand);
+    border-radius: var(--md-sys-shape-full);
+    background: var(--md-sys-color-secondary);
     color: #fff;
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 700;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
   }
-  .concierge-txt strong { display: block; font-size: 12.5px; color: var(--ink); }
-  .concierge-txt span   { display: block; font-size: 11.5px; color: var(--ink-2); }
+  .concierge-txt strong { display: block; font-size: 13px; color: var(--md-sys-color-on-surface); }
+  .concierge-txt span   { display: block; font-size: 12.5px; color: var(--md-sys-color-on-surface-variant); }
 
   .savings-box {
     display: flex;
@@ -483,45 +682,83 @@
     align-items: center;
     gap: 16px;
     padding: 16px 18px;
-    background: var(--surface-alt);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
+    background: var(--md-sys-color-surface-container-low);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-md);
     margin-bottom: 18px;
     flex-wrap: wrap;
   }
-  .savings-eyebrow { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--brand-ink); }
-  .savings-num { font-size: 30px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1.15; margin-top: 2px; }
-  .savings-sub { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+  .savings-eyebrow { font-size: 13px; font-weight: 700; color: var(--md-sys-color-tertiary); }
+  .savings-num { font-size: 30px; font-weight: 700; color: var(--md-sys-color-on-surface); letter-spacing: -0.02em; line-height: 1.15; margin-top: 2px; }
+  .savings-sub { font-size: 13px; color: var(--md-sys-color-on-surface-variant); margin-top: 3px; }
 
-  .bar-compare { margin-bottom: 18px; }
+  .bar-compare { margin-bottom: 16px; }
   .bar-row { margin-bottom: 13px; }
-  .bar-meta { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; gap: 8px; }
-  .bar-track { height: 11px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
-  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.2s ease; }
-  .bar-fill.revive { background: var(--brand); }
+  .bar-meta { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 5px; gap: 8px; }
+  .bar-track { height: 11px; background: var(--md-sys-color-surface-container); border-radius: var(--md-sys-shape-full); overflow: hidden; border: 1px solid var(--md-sys-color-outline-variant); }
+  .bar-fill { height: 100%; border-radius: var(--md-sys-shape-full); transition: width 0.2s ease; }
+  .bar-fill.revive { background: var(--md-sys-color-tertiary); }
   .bar-fill.new    { background: #A1A1AA; }
+
+  .vat-note {
+    font-size: 12.5px;
+    color: var(--md-sys-color-on-surface-muted);
+    margin-bottom: 12px;
+  }
 
   .clean-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
   .clean-table th {
     text-align: left;
-    font-size: 11.5px;
+    font-size: 12.5px;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--ink-muted);
+    color: var(--md-sys-color-on-surface-muted);
     padding: 9px 10px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
   }
   .clean-table td {
     padding: 10px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
   }
   .clean-table tr:last-child td { border-bottom: none; }
-  .val-strong { font-weight: 700; color: var(--ink); }
-  .val-eco    { font-weight: 700; color: var(--eco); }
-  .val-muted  { color: var(--ink-2); }
+  .val-strong { font-weight: 700; color: var(--md-sys-color-on-surface); }
+  .val-eco    { font-weight: 700; color: var(--md-sys-color-tertiary); }
+  .val-muted  { color: var(--md-sys-color-on-surface-variant); }
 
-  /* ======================== VISTA 2: INVENTARIO QR (KPI REDISEÑADOS) ======================== */
+  /* UX09 Transparencia de supuestos de cálculo (desplegable limpio) */
+  .assumptions-box {
+    margin-top: 14px;
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    padding-top: 12px;
+  }
+  .assumptions-box summary {
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--md-sys-color-on-surface-variant);
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 0;
+  }
+  .assumptions-box summary::-webkit-details-marker { display: none; }
+  .assumptions-box summary:hover { color: var(--md-sys-color-on-surface); }
+  .assumptions-box summary svg { width: 14px; height: 14px; transition: transform 0.15s; }
+  .assumptions-box[open] summary svg { transform: rotate(90deg); }
+  .assumptions-body {
+    margin-top: 8px;
+    padding: 12px 14px;
+    border-radius: var(--md-sys-shape-sm);
+    background: var(--md-sys-color-surface-container-low);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    font-size: 12.5px;
+    color: var(--md-sys-color-on-surface-variant);
+    line-height: 1.55;
+  }
+  .assumptions-body ul { padding-left: 18px; margin-top: 4px; }
+  .assumptions-body li { margin-bottom: 3px; }
+
+  /* ======================== VISTA 2: INVENTARIO QR (M3 FILLED KPI CARDS) ======================== */
   .kpi-strip {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -532,8 +769,8 @@
   @media (max-width: 520px) { .kpi-strip { grid-template-columns: minmax(0, 1fr); } }
 
   .kpi-pill-card {
-    border-radius: var(--radius-md);
-    padding: 11px 14px 12px;
+    border-radius: var(--md-sys-shape-md);
+    padding: 10px 12px 11px;
     text-align: center;
     display: flex;
     flex-direction: column;
@@ -541,30 +778,30 @@
     justify-content: center;
     border: 1px solid transparent;
     border-top-width: 3px;
-    box-shadow: var(--shadow-xs);
-    transition: transform 0.12s ease;
+    box-shadow: var(--md-sys-elevation-1);
+    transition: background 0.14s, transform 0.12s;
   }
   .kpi-pill-card:hover { transform: translateY(-1px); }
 
   .kpi-tone-stone {
-    background: var(--stone-bg);
-    border-color: var(--stone-border);
+    background: var(--md-sys-color-surface-container);
+    border-color: var(--md-sys-color-outline-variant);
     border-top-color: #52525B;
   }
   .kpi-tone-eco {
-    background: var(--eco-tint);
-    border-color: var(--eco-border);
-    border-top-color: var(--eco);
+    background: var(--md-sys-color-tertiary-container);
+    border-color: var(--md-sys-color-tertiary-border);
+    border-top-color: var(--md-sys-color-tertiary);
   }
   .kpi-tone-amber {
-    background: var(--amber-tint);
-    border-color: var(--amber-border);
-    border-top-color: var(--amber);
+    background: var(--md-ext-amber-container);
+    border-color: var(--md-ext-amber-border);
+    border-top-color: var(--md-ext-amber);
   }
-  .kpi-tone-brand {
-    background: var(--brand-tint);
-    border-color: var(--brand-border);
-    border-top-color: var(--brand);
+  .kpi-tone-rose {
+    background: var(--md-ext-rose-container);
+    border-color: var(--md-ext-rose-border);
+    border-top-color: var(--md-ext-rose);
   }
 
   .kpi-head-row {
@@ -572,17 +809,16 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    font-size: 11.5px;
+    font-size: 12.5px;
     font-weight: 700;
-    letter-spacing: 0.02em;
     margin-bottom: 3px;
   }
   .kpi-head-row svg { width: 14px; height: 14px; flex-shrink: 0; }
 
-  .kpi-tone-stone .kpi-head-row { color: var(--stone-ink); }
-  .kpi-tone-eco   .kpi-head-row { color: var(--eco); }
-  .kpi-tone-amber .kpi-head-row { color: var(--amber); }
-  .kpi-tone-brand .kpi-head-row { color: var(--brand-ink); }
+  .kpi-tone-stone .kpi-head-row { color: var(--md-sys-color-secondary); }
+  .kpi-tone-eco   .kpi-head-row { color: var(--md-sys-color-tertiary); }
+  .kpi-tone-amber .kpi-head-row { color: var(--md-ext-amber); }
+  .kpi-tone-rose  .kpi-head-row { color: var(--md-ext-rose); }
 
   .kpi-num {
     font-size: 22px;
@@ -590,22 +826,22 @@
     line-height: 1.15;
     letter-spacing: -0.02em;
   }
-  .kpi-tone-stone .kpi-num { color: var(--ink); }
-  .kpi-tone-eco   .kpi-num { color: #1B4B34; }
-  .kpi-tone-amber .kpi-num { color: #6B3A08; }
-  .kpi-tone-brand .kpi-num { color: #8A141E; }
+  .kpi-tone-stone .kpi-num { color: var(--md-sys-color-on-surface); }
+  .kpi-tone-eco   .kpi-num { color: var(--md-sys-color-on-tertiary-container); }
+  .kpi-tone-amber .kpi-num { color: var(--md-ext-amber-num); }
+  .kpi-tone-rose  .kpi-num { color: var(--md-ext-rose-num); }
 
   .kpi-share {
-    font-size: 11px;
+    font-size: 12.5px;
     margin-top: 2px;
-    color: var(--ink-muted);
+    color: var(--md-sys-color-on-surface-muted);
   }
 
   .toolbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     margin-bottom: 14px;
     flex-wrap: wrap;
   }
@@ -615,57 +851,68 @@
     gap: 8px;
     flex-wrap: wrap;
   }
-  .search-wrap { position: relative; min-width: 230px; }
+
+  /* M3 Search Bar (píldora tonal con contraste claro) */
+  .search-wrap { position: relative; min-width: 280px; }
   .search-wrap svg {
     position: absolute;
-    left: 10px;
+    left: 13px;
     top: 50%;
     transform: translateY(-50%);
-    width: 15px;
-    height: 15px;
-    color: var(--ink-muted);
+    width: 16px;
+    height: 16px;
+    color: var(--md-sys-color-on-surface-muted);
     pointer-events: none;
   }
   .search-box {
     width: 100%;
-    min-height: 36px;
-    padding: 6px 11px 6px 32px;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-sm);
-    font-size: 13px;
-    background: var(--surface);
+    min-height: 40px;
+    padding: 7px 14px 7px 38px;
+    border: 1px solid var(--md-sys-color-outline);
+    border-radius: var(--md-sys-shape-full);
+    font-size: 13.5px;
+    background: var(--md-sys-color-surface-container-low);
+  }
+  .search-box:focus {
+    background: var(--md-sys-color-surface-container-lowest);
   }
 
   .data-table-wrap { overflow-x: auto; }
   .data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
   .data-table th {
-    background: var(--surface-alt);
-    color: var(--ink-muted);
-    font-size: 11.5px;
+    background: var(--md-sys-color-surface-container-low);
+    color: var(--md-sys-color-on-surface-muted);
+    font-size: 12.5px;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
     text-align: left;
     padding: 10px 11px;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
   }
   .data-table td {
     padding: 11px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
     vertical-align: middle;
   }
-  .data-table tbody tr:hover td { background: var(--surface-alt); }
-  .qr-code { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--ink); }
+  .data-table tbody tr:hover td { background: var(--md-sys-color-surface-container-low); }
+  .qr-code { font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; color: var(--md-sys-color-on-surface); }
   .table-footnote {
     margin-top: 10px;
-    font-size: 12px;
-    color: var(--ink-muted);
+    font-size: 12.5px;
+    color: var(--md-sys-color-on-surface-muted);
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 8px;
   }
+
+  .empty-state {
+    text-align: center;
+    padding: 28px 16px;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .empty-state strong { display: block; color: var(--md-sys-color-on-surface); font-size: 14.5px; margin-bottom: 4px; }
+  .empty-state p { font-size: 13px; margin-bottom: 12px; }
 
   /* ======================== VISTA 3: PLANO 2D Y 3D ======================== */
   .studio-bar {
@@ -677,6 +924,12 @@
     margin-bottom: 12px;
   }
   .studio-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .tool-divider {
+    width: 1px;
+    height: 24px;
+    background: var(--md-sys-color-outline-variant);
+    margin: 0 3px;
+  }
 
   .space-metrics {
     display: flex;
@@ -686,13 +939,13 @@
     flex-wrap: wrap;
     padding: 8px 12px;
     margin-bottom: 12px;
-    border-radius: var(--radius-sm);
-    background: var(--surface-alt);
-    border: 1px solid var(--border);
-    font-size: 12.5px;
-    color: var(--ink-2);
+    border-radius: var(--md-sys-shape-sm);
+    background: var(--md-sys-color-surface-container-low);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    font-size: 13px;
+    color: var(--md-sys-color-on-surface-variant);
   }
-  .space-metrics strong { color: var(--ink); }
+  .space-metrics strong { color: var(--md-sys-color-on-surface); }
 
   .stage {
     display: grid;
@@ -707,43 +960,46 @@
 
   .pane {
     min-width: 0;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    background: var(--surface);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-md);
+    background: var(--md-sys-color-surface-container-lowest);
     overflow: hidden;
   }
   .pane-head {
-    padding: 8px 12px;
-    background: var(--surface-alt);
-    border-bottom: 1px solid var(--border);
+    padding: 7px 12px;
+    background: var(--md-sys-color-surface-container-low);
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--md-sys-color-on-surface);
+    flex-wrap: wrap;
+  }
+  .pane-hint { font-weight: 400; color: var(--md-sys-color-on-surface-muted); font-size: 12.5px; }
+  .cam-presets { display: inline-flex; gap: 5px; }
+  .cam-btn {
+    border: 1px solid var(--md-sys-color-outline);
+    background: var(--md-sys-color-surface-container-lowest);
+    color: var(--md-sys-color-on-surface-variant);
+    min-height: 34px;
+    padding: 5px 10px;
+    border-radius: 6px;
     font-size: 12.5px;
     font-weight: 700;
-    color: var(--ink);
-  }
-  .pane-hint { font-weight: 400; color: var(--ink-muted); font-size: 11.5px; }
-  .cam-presets { display: inline-flex; gap: 4px; }
-  .cam-btn {
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--ink-2);
-    padding: 3px 9px;
-    border-radius: 5px;
-    font-size: 11.5px;
-    font-weight: 700;
     cursor: pointer;
+    transition: background 0.12s, color 0.12s;
   }
-  .cam-btn:hover { background: var(--surface-hover); color: var(--ink); }
+  .cam-btn:hover { background: rgba(24, 24, 27, 0.06); color: var(--md-sys-color-on-surface); }
 
   .canvas-wrap {
     position: relative;
     width: 100%;
     height: 420px;
     overflow: hidden;
-    background: var(--surface-alt);
+    background: var(--md-sys-color-surface-container-low);
   }
   .canvas-wrap canvas {
     position: absolute;
@@ -751,77 +1007,149 @@
     width: 100%;
     height: 100%;
     display: block;
-    touch-action: none;
     user-select: none;
   }
-  #canvas2D { cursor: grab; }
-  #canvas2D.dragging { cursor: grabbing; }
-  #canvas3D { cursor: grab; }
+  #canvas2D { cursor: grab; touch-action: pan-y; }
+  #canvas2D.dragging { cursor: grabbing; touch-action: none; }
+  #canvas3D { cursor: grab; touch-action: none; }
   #canvas3D.orbiting { cursor: grabbing; }
 
   .alert-bar {
     display: none;
     margin-top: 12px;
-    padding: 9px 13px;
-    border-radius: var(--radius-sm);
-    background: var(--brand-tint);
-    border: 1px solid var(--brand-border);
-    color: var(--brand-ink);
-    font-size: 12.5px;
+    padding: 10px 14px;
+    border-radius: var(--md-sys-shape-sm);
+    background: #FDF2F2;
+    border: 1px solid #E5A9AE;
+    color: #9E1620;
+    font-size: 13px;
     font-weight: 700;
     align-items: center;
     gap: 8px;
   }
   .alert-bar.visible { display: flex; }
 
+  /* M3 Dropdown Menu para Añadir elemento */
+  .dropdown-wrap {
+    position: relative;
+    display: inline-flex;
+  }
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 265px;
+    z-index: 60;
+    background: var(--md-sys-color-surface-container-lowest);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-md);
+    box-shadow: var(--md-sys-elevation-3);
+    padding: 6px;
+  }
+  .dropdown-menu.open { display: block; }
+  .dropdown-item {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 42px;
+    padding: 8px 10px;
+    border: none;
+    background: transparent;
+    border-radius: var(--md-sys-shape-sm);
+    cursor: pointer;
+    color: var(--md-sys-color-on-surface);
+    transition: background 0.12s;
+  }
+  .dropdown-item:hover { background: var(--md-sys-color-surface-container); }
+  .dropdown-item:active { background: var(--md-sys-color-surface-container-high); }
+  .dropdown-item svg {
+    width: 18px;
+    height: 18px;
+    color: var(--md-sys-color-on-surface-variant);
+    flex-shrink: 0;
+  }
+  .dropdown-item-text strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--md-sys-color-on-surface);
+    line-height: 1.25;
+  }
+  .dropdown-item-text span {
+    display: block;
+    font-size: 12.5px;
+    color: var(--md-sys-color-on-surface-muted);
+    line-height: 1.25;
+  }
+  .dropdown-sep {
+    height: 1px;
+    background: var(--md-sys-color-outline-variant);
+    margin: 5px 6px;
+  }
+
   .inspector-panel {
-    background: var(--surface-alt);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
+    background: var(--md-sys-color-surface-container-low);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-md);
     padding: 13px;
     margin-bottom: 14px;
   }
-  .inspector-kicker { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); }
-  .inspector-title  { font-size: 14.5px; font-weight: 700; color: var(--ink); margin: 3px 0 4px; }
-  .inspector-meta   { font-size: 12.5px; color: var(--ink-2); margin-bottom: 10px; }
-  .inspector-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .inspector-kicker { display: block; font-size: 12.5px; font-weight: 700; color: var(--md-sys-color-on-surface-muted); margin-bottom: 5px; }
+  .inspector-meta   { font-size: 12.5px; color: var(--md-sys-color-on-surface-variant); margin: 8px 0 10px; }
+  .inspector-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: space-between; }
 
   .notes-feed {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    max-height: 165px;
+    max-height: 155px;
     overflow-y: auto;
     margin: 8px 0 10px;
   }
   .note-item {
-    background: var(--surface-alt);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
+    background: var(--md-sys-color-surface-container-low);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-sm);
     padding: 8px 10px;
-    font-size: 12.5px;
+    font-size: 13px;
   }
-  .note-meta { font-size: 11px; color: var(--ink-muted); font-weight: 700; margin-bottom: 2px; }
+  .note-meta { font-size: 12.5px; color: var(--md-sys-color-on-surface-muted); font-weight: 700; margin-bottom: 2px; }
   .note-area {
     width: 100%;
-    min-height: 58px;
+    min-height: 62px;
     padding: 8px 10px;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-sm);
-    font-size: 13px;
+    border: 1px solid var(--md-sys-color-outline);
+    border-radius: var(--md-sys-shape-sm);
+    font-size: 13.5px;
     resize: vertical;
-    margin-bottom: 8px;
-    background: var(--surface);
+    margin-bottom: 6px;
+    background: var(--md-sys-color-surface-container-lowest);
   }
+  .note-area.input-error {
+    border-color: var(--md-ext-amber);
+    background: var(--md-ext-amber-container);
+  }
+  .field-error {
+    display: none;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--md-ext-amber);
+    margin-bottom: 8px;
+  }
+  .field-error.visible { display: block; }
+
   .approved-box {
     display: none;
     margin-top: 9px;
     padding: 8px 11px;
-    border-radius: var(--radius-sm);
-    background: var(--eco-tint);
-    border: 1px solid var(--eco-border);
-    color: var(--eco);
-    font-size: 12.5px;
+    border-radius: var(--md-sys-shape-sm);
+    background: var(--md-sys-color-tertiary-container);
+    border: 1px solid var(--md-sys-color-tertiary-border);
+    color: var(--md-sys-color-tertiary);
+    font-size: 13px;
     font-weight: 700;
     text-align: center;
   }
@@ -835,22 +1163,22 @@
     align-items: flex-start;
     gap: 13px;
     padding: 14px 15px;
-    border-radius: var(--radius-md);
-    border: 1.5px solid var(--border);
-    background: var(--surface);
+    border-radius: var(--md-sys-shape-md);
+    border: 1.5px solid var(--md-sys-color-outline-variant);
+    background: var(--md-sys-color-surface-container-lowest);
     cursor: pointer;
-    transition: border-color 0.14s, background 0.14s;
+    transition: border-color 0.12s, background 0.12s;
   }
-  .milestone:hover { background: var(--surface-alt); border-color: var(--border-strong); }
-  .milestone.selected { border-color: var(--brand); background: #FFFDFD; }
+  .milestone:hover { background: var(--md-sys-color-surface-container-low); border-color: var(--md-sys-color-outline); }
+  .milestone.selected { border-color: var(--md-sys-color-on-surface); background: var(--md-sys-color-surface-container-low); }
 
   .ms-num {
     width: 28px;
     height: 28px;
-    border-radius: 999px;
-    background: var(--ink);
+    border-radius: var(--md-sys-shape-full);
+    background: var(--md-sys-color-on-surface);
     color: #fff;
-    font-size: 12.5px;
+    font-size: 13px;
     font-weight: 700;
     display: inline-flex;
     align-items: center;
@@ -858,9 +1186,8 @@
     flex-shrink: 0;
     margin-top: 1px;
   }
-  .milestone.ms-w1 .ms-num { background: var(--amber); }
-  .milestone.ms-qa .ms-num { background: var(--steel); }
-  .milestone.selected .ms-num { background: var(--brand); }
+  .milestone.ms-w1 .ms-num { background: var(--md-ext-amber); }
+  .milestone.ms-qa .ms-num { background: var(--md-ext-qa); }
 
   .ms-content { flex: 1; }
   .ms-top {
@@ -871,63 +1198,108 @@
     flex-wrap: wrap;
     margin-bottom: 3px;
   }
-  .ms-title { font-size: 14px; font-weight: 700; color: var(--ink); }
-  .ms-desc  { font-size: 13px; color: var(--ink-2); }
+  .ms-title { font-size: 14px; font-weight: 700; color: var(--md-sys-color-on-surface); }
+  .ms-desc  { font-size: 13px; color: var(--md-sys-color-on-surface-variant); }
 
   .trace-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 12.5px;
+    font-size: 13px;
     margin-top: 12px;
   }
   .trace-table th {
     text-align: left;
-    padding: 7px 8px;
-    background: var(--surface-alt);
-    color: var(--ink-muted);
-    font-size: 11px;
-    text-transform: uppercase;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
+    padding: 8px;
+    background: var(--md-sys-color-surface-container-low);
+    color: var(--md-sys-color-on-surface-muted);
+    font-size: 12.5px;
+    font-weight: 700;
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
   }
   .trace-table td {
-    padding: 7px 8px;
-    border-bottom: 1px solid var(--border);
-    color: var(--ink-2);
+    padding: 8px;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    color: var(--md-sys-color-on-surface-variant);
   }
 
   .doc-card {
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-md);
     padding: 14px 15px;
-    background: var(--surface-alt);
+    background: var(--md-sys-color-surface-container-low);
     margin-bottom: 11px;
   }
   .doc-card:last-child { margin-bottom: 0; }
-  .doc-card h3 { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
-  .doc-card p  { font-size: 12.5px; color: var(--ink-2); margin-bottom: 10px; }
+  .doc-card h3 { font-size: 14px; font-weight: 700; color: var(--md-sys-color-on-surface); margin-bottom: 3px; }
+  .doc-card p  { font-size: 13px; color: var(--md-sys-color-on-surface-variant); margin-bottom: 10px; }
 
-  /* ======================== PIE DE PAGINA Y EVALUACION UX ======================== */
+  /* ======================== PIE CORPORATIVO ======================== */
   .site-footer {
     max-width: 1320px;
     margin: 0 auto 32px;
     padding: 14px 24px 0;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--md-sys-color-outline-variant);
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
     flex-wrap: wrap;
-    font-size: 12px;
-    color: var(--ink-muted);
+    font-size: 12.5px;
+    color: var(--md-sys-color-on-surface-muted);
   }
 
-  /* ======================== DIALOGOS MODALES ======================== */
+  /* ======================== M3 SNACKBAR CON ACCION DESHACER ======================== */
+  .md-snackbar {
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    z-index: 150;
+    min-width: 280px;
+    max-width: 460px;
+    background: var(--md-sys-color-inverse-surface);
+    color: var(--md-sys-color-inverse-on-surface);
+    padding: 10px 16px;
+    border-radius: var(--md-sys-shape-xs);
+    font-size: 13.5px;
+    font-weight: 700;
+    box-shadow: var(--md-sys-elevation-3);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.14s ease, transform 0.14s ease;
+  }
+  .md-snackbar.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .snackbar-action {
+    border: none;
+    background: transparent;
+    color: var(--md-sys-color-inverse-action);
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 6px 8px;
+    border-radius: var(--md-sys-shape-xs);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .snackbar-action:hover { background: rgba(255, 255, 255, 0.10); }
+  @media (max-width: 640px) {
+    .md-snackbar { left: 12px; right: 12px; bottom: 76px; max-width: none; }
+  }
+
+  /* ======================== M3 BASIC DIALOGS (SCRIM 32 % + FOCUS TRAP) ======================== */
   .modal-backdrop {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(24, 24, 27, 0.52);
+    background: var(--md-sys-scrim);
     z-index: 100;
     align-items: center;
     justify-content: center;
@@ -935,90 +1307,109 @@
   }
   .modal-backdrop.open { display: flex; }
   .modal-box {
-    background: var(--surface);
-    border-radius: var(--radius-lg);
+    background: var(--md-sys-color-surface-container-lowest);
+    border-radius: var(--md-sys-shape-dialog);
     max-width: 720px;
     width: 100%;
     max-height: 90vh;
     overflow-y: auto;
-    box-shadow: var(--shadow-md);
-    border: 1px solid var(--border);
+    box-shadow: var(--md-sys-elevation-3);
+    border: 1px solid var(--md-sys-color-outline-variant);
   }
   .modal-hd {
-    padding: 15px 22px;
-    border-bottom: 1px solid var(--border);
+    padding: 20px 24px 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
   }
-  .modal-hd h2 { font-size: 16px; font-weight: 700; color: var(--ink); }
+  .modal-hd h2 { font-size: 18px; font-weight: 700; color: var(--md-sys-color-on-surface); }
   .modal-x {
-    width: 34px;
-    height: 34px;
-    border-radius: 6px;
-    border: 1px solid transparent;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--md-sys-shape-full);
+    border: none;
     background: transparent;
-    color: var(--ink-2);
+    color: var(--md-sys-color-on-surface-variant);
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
   }
-  .modal-x:hover { background: var(--surface-hover); color: var(--ink); }
-  .modal-bd { padding: 20px 22px; }
+  .modal-x:hover { background: rgba(24, 24, 27, 0.07); color: var(--md-sys-color-on-surface); }
+  .modal-bd { padding: 8px 24px 16px; }
   .modal-ft {
-    padding: 13px 22px;
-    border-top: 1px solid var(--border);
-    background: var(--surface-alt);
+    padding: 12px 24px 20px;
     display: flex;
     justify-content: flex-end;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
   }
 
   .cert-box {
-    border: 1.5px solid var(--ink);
-    border-radius: var(--radius-md);
+    border: 1.5px solid var(--md-sys-color-on-surface);
+    border-radius: var(--md-sys-shape-md);
     padding: 20px;
-    background: var(--surface);
+    background: var(--md-sys-color-surface-container-lowest);
   }
   .ods-seal {
-    background: #B8860B;
+    background: #8A6208;
     color: #fff;
     padding: 6px 12px;
-    border-radius: 6px;
-    font-size: 12px;
+    border-radius: var(--md-sys-shape-sm);
+    font-size: 12.5px;
     font-weight: 700;
   }
 
   .fg-quad {
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-sm);
     padding: 10px;
-    background: var(--surface-alt);
+    background: var(--md-sys-color-surface-container-low);
   }
   .fg-quad label {
     display: block;
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 700;
-    color: var(--ink);
+    color: var(--md-sys-color-on-surface);
     margin-bottom: 5px;
   }
   .fg-quad textarea {
     width: 100%;
     min-height: 64px;
     padding: 7px 9px;
-    border: 1px solid var(--border-strong);
-    border-radius: 5px;
-    background: var(--surface);
-    font-size: 12.5px;
+    border: 1px solid var(--md-sys-color-outline);
+    border-radius: 6px;
+    background: var(--md-sys-color-surface-container-lowest);
+    font-size: 13px;
     resize: vertical;
+  }
+  .obs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    border-radius: var(--md-sys-shape-sm);
+    background: var(--md-sys-color-surface-container);
+    border: 1px solid var(--md-sys-color-outline-variant);
+  }
+  @media (max-width: 640px) { .obs-grid { grid-template-columns: minmax(0, 1fr); } }
+
+  /* UX08: Alternativa sin movimiento (prefers-reduced-motion) */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      transition-duration: 0.001ms !important;
+      animation-duration: 0.001ms !important;
+    }
+    .kpi-pill-card:hover { transform: none; }
   }
 
   @media print {
-    .topbar, .container, .site-footer, .skip-link { display: none !important; }
+    .topbar, .container, .site-footer, .skip-link, .md-snackbar, .mobile-nav { display: none !important; }
     .modal-backdrop { position: static; background: none; padding: 0; display: block !important; }
-    .modal-box { box-shadow: none; border: none; max-width: 100%; max-height: none; }
+    .modal-box { box-shadow: none; border: none; max-width: 100%; max-height: none; border-radius: 0; }
     .modal-ft, .modal-x { display: none !important; }
   }
 </style>
@@ -1027,7 +1418,7 @@
 
 <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
 
-<!-- ============================ CABECERA ============================ -->
+<!-- ============================ CABECERA (M3 TABS) ============================ -->
 <header class="topbar">
   <div class="topbar-inner">
     <a href="#" class="brand-lockup" aria-label="ЯeVive, inicio del portal" onclick="switchView('view1'); return false;">
@@ -1090,22 +1481,22 @@
         <rect x="4" y="16" width="32" height="4" rx="1.5" fill="#18181B"/>
         <rect x="8" y="20" width="3" height="14" rx="1" fill="#4A4A52"/>
         <rect x="29" y="20" width="3" height="14" rx="1" fill="#4A4A52"/>
-        <rect x="14" y="8" width="12" height="7" rx="1" stroke="#B91C28" stroke-width="1.8"/>
+        <rect x="14" y="8" width="12" height="7" rx="1" stroke="#1F573D" stroke-width="1.8"/>
         <line x1="46" y1="22" x2="64" y2="22" stroke="#CCC7BE" stroke-width="1.5" stroke-dasharray="3 3"/>
         <rect x="74" y="9" width="26" height="26" rx="4" stroke="#18181B" stroke-width="1.8" fill="#FAF9F7"/>
-        <rect x="79" y="14" width="6" height="6" fill="#B91C28"/>
+        <rect x="79" y="14" width="6" height="6" fill="#1F573D"/>
         <rect x="89" y="14" width="6" height="6" fill="#18181B"/>
         <rect x="79" y="24" width="6" height="6" fill="#18181B"/>
-        <rect x="89" y="24" width="3" height="3" fill="#B91C28"/>
+        <rect x="89" y="24" width="3" height="3" fill="#1F573D"/>
         <rect x="92" y="27" width="3" height="3" fill="#18181B"/>
         <line x1="110" y1="22" x2="128" y2="22" stroke="#CCC7BE" stroke-width="1.5" stroke-dasharray="3 3"/>
-        <circle cx="151" cy="22" r="13" stroke="#B91C28" stroke-width="2" stroke-dasharray="60 16" stroke-linecap="round"/>
-        <circle cx="151" cy="22" r="5" fill="#FDF2F2" stroke="#18181B" stroke-width="1.6"/>
+        <circle cx="151" cy="22" r="13" stroke="#1F573D" stroke-width="2" stroke-dasharray="60 16" stroke-linecap="round"/>
+        <circle cx="151" cy="22" r="5" fill="#EDF5F0" stroke="#18181B" stroke-width="1.6"/>
         <line x1="174" y1="22" x2="192" y2="22" stroke="#CCC7BE" stroke-width="1.5" stroke-dasharray="3 3"/>
         <rect x="202" y="8" width="26" height="28" rx="3" stroke="#18181B" stroke-width="1.8" fill="#FAF9F7"/>
         <line x1="208" y1="16" x2="222" y2="16" stroke="#4A4A52" stroke-width="1.6" stroke-linecap="round"/>
         <line x1="208" y1="21" x2="220" y2="21" stroke="#4A4A52" stroke-width="1.6" stroke-linecap="round"/>
-        <circle cx="218" cy="29" r="3.5" fill="#B91C28"/>
+        <circle cx="218" cy="29" r="3.5" fill="#1F573D"/>
       </svg>
     </div>
 
@@ -1133,7 +1524,7 @@
 
         <div class="grid-2" style="margin-bottom:16px;">
           <div>
-            <label for="selRegion" style="display:block; font-size:12.5px; font-weight:700; margin-bottom:5px;">Ubicación</label>
+            <label for="selRegion" style="display:block; font-size:13px; font-weight:700; margin-bottom:5px;">Ubicación</label>
             <select id="selRegion" class="select-field" onchange="updateQuote()">
               <option value="Madrid">Comunidad de Madrid</option>
               <option value="Toledo">Toledo (limítrofe)</option>
@@ -1143,7 +1534,7 @@
             </select>
           </div>
           <div>
-            <label for="selSegment" style="display:block; font-size:12.5px; font-weight:700; margin-bottom:5px;">Perfil cliente</label>
+            <label for="selSegment" style="display:block; font-size:13px; font-weight:700; margin-bottom:5px;">Perfil cliente</label>
             <select id="selSegment" class="select-field" onchange="updateQuote()">
               <option value="Oficina administrativa">Oficina administrativa</option>
               <option value="Espacio compartido">Espacio compartido</option>
@@ -1155,10 +1546,13 @@
 
         <div class="field">
           <div class="field-label">
-            <label for="puestosRange">Volumen del espacio</label>
-            <span class="slider-val" id="puestosLabel">18 puestos</span>
+            <label for="puestosInput">Volumen del espacio</label>
+            <div class="volume-inline">
+              <input type="number" id="puestosInput" class="num-input" min="5" max="40" value="18" aria-label="Número exacto de puestos" onchange="syncFromNumber()" oninput="syncFromNumber(false)">
+              <span class="volume-unit">puestos</span>
+            </div>
           </div>
-          <input type="range" id="puestosRange" min="5" max="40" value="18" oninput="updateQuote()">
+          <input type="range" id="puestosRange" min="5" max="40" value="18" aria-label="Selector deslizante de puestos" oninput="syncFromRange()">
           <div class="slider-scale"><span>5 puestos</span><span>20</span><span>40 puestos</span></div>
         </div>
 
@@ -1171,6 +1565,9 @@
             <span class="switch">
               <input type="checkbox" id="chkNight" checked onchange="updateQuote()">
               <span class="switch-track"></span>
+              <span class="switch-thumb" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>
+              </span>
             </span>
           </label>
           <label class="toggle-row">
@@ -1181,6 +1578,9 @@
             <span class="switch">
               <input type="checkbox" id="chkCatalog" checked onchange="updateQuote()">
               <span class="switch-track"></span>
+              <span class="switch-thumb" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>
+              </span>
             </span>
           </label>
         </div>
@@ -1189,7 +1589,6 @@
           Continuar a inventario QR
         </button>
 
-        <!-- Interlocutor único (enfoque Concierge del MVS) -->
         <div class="concierge-box">
           <div class="concierge-av" aria-hidden="true">LS</div>
           <div class="concierge-txt">
@@ -1215,19 +1614,21 @@
         <div class="bar-compare">
           <div class="bar-row">
             <div class="bar-meta">
-              <span><strong>ЯeVive</strong> · <span id="reviveSubtitle" style="color:var(--ink-2);">Reorganización (18 puestos · Madrid)</span></span>
-              <strong style="color:var(--brand-ink);" id="priceRevive">4.140 €</strong>
+              <span><strong>ЯeVive</strong> · <span id="reviveSubtitle" style="color:var(--md-sys-color-on-surface-variant);">Reorganización pequeña (18 puestos · Madrid)</span></span>
+              <strong style="color:var(--md-sys-color-tertiary);" id="priceRevive">4.140 €</strong>
             </div>
             <div class="bar-track"><div class="bar-fill revive" id="barRevive" style="width:35%;"></div></div>
           </div>
           <div class="bar-row" style="margin-bottom:0;">
             <div class="bar-meta">
-              <span style="color:var(--ink-2);">Desechar y comprar mobiliario nuevo</span>
-              <strong style="color:var(--ink-2);" id="priceNew">11.700 €</strong>
+              <span style="color:var(--md-sys-color-on-surface-variant);">Desechar y comprar mobiliario nuevo</span>
+              <strong style="color:var(--md-sys-color-on-surface-variant);" id="priceNew">11.700 €</strong>
             </div>
             <div class="bar-track"><div class="bar-fill new" style="width:100%;"></div></div>
           </div>
         </div>
+
+        <div class="vat-note">Importes orientativos sin IVA (21 % aplicable en la factura final).</div>
 
         <table class="clean-table" aria-label="Comparativa de condiciones del servicio">
           <thead>
@@ -1265,6 +1666,23 @@
             </tr>
           </tbody>
         </table>
+
+        <details class="assumptions-box">
+          <summary>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 3 11 8 6 13"/></svg>
+            Cómo calculamos esta estimación
+          </summary>
+          <div class="assumptions-body">
+            Hipótesis de cálculo aplicadas al presupuesto orientativo:
+            <ul>
+              <li>Tarifa base de operación y tarifa por puesto: Express (650 € + 95 €/puesto), Reorganización (1.200 € + 185 €/puesto) y Bolsa anual (4.200 € + 100 €/puesto).</li>
+              <li>Desplazamiento logístico fuera de la Comunidad de Madrid: +220 € fijos en provincias limítrofes.</li>
+              <li>Bonificación por cesión de excedentes aptos al catálogo circular: descuento directo de 20 €/puesto; ejecución en horario laboral: -150 €.</li>
+              <li>Referencia de compra nueva (mobiliario, desmontaje, portes y vertedero): 650 €/puesto (820 €/puesto en rotación anual).</li>
+              <li>Impacto ambiental e inventario estimado: 3 piezas por puesto, 48 kg de residuo evitado por puesto y factor de 1,6 kg CO₂e por kg recuperado.</li>
+            </ul>
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -1284,7 +1702,6 @@
       </div>
     </div>
 
-    <!-- 4 Etiquetas KPI compactas, centradas y con tonos armónicos diferenciados -->
     <div class="kpi-strip" aria-label="Resumen cuantitativo del inventario">
       <div class="kpi-pill-card kpi-tone-stone">
         <div class="kpi-head-row">
@@ -1317,10 +1734,10 @@
           <span>Reacondicionamiento en nave</span>
         </div>
         <div class="kpi-num" id="kpiWorkshop">19</div>
-        <div class="kpi-share" id="kpiWorkshopPct">35 % · Grado B (W1)</div>
+        <div class="kpi-share" id="kpiWorkshopPct">35 % · Grado B (taller)</div>
       </div>
 
-      <div class="kpi-pill-card kpi-tone-brand">
+      <div class="kpi-pill-card kpi-tone-rose">
         <div class="kpi-head-row">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <polyline points="3 6 5 6 21 6"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/>
@@ -1334,11 +1751,23 @@
 
     <div class="card">
       <div class="toolbar">
-        <div class="segmented" role="group" aria-label="Filtrar inventario por estado">
-          <button type="button" class="seg-opt active" onclick="filterInventory('all', this)">Todas</button>
-          <button type="button" class="seg-opt" onclick="filterInventory('apto', this)">Apto directo</button>
-          <button type="button" class="seg-opt" onclick="filterInventory('taller', this)">En nave</button>
-          <button type="button" class="seg-opt" onclick="filterInventory('gestor', this)">Gestor</button>
+        <div class="chip-group" role="group" aria-label="Filtrar inventario por estado">
+          <button type="button" class="filter-chip active" data-filter="all" onclick="filterInventory('all', this)">
+            <svg class="chip-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>
+            Todas
+          </button>
+          <button type="button" class="filter-chip" data-filter="apto" onclick="filterInventory('apto', this)">
+            <svg class="chip-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>
+            Apto directo
+          </button>
+          <button type="button" class="filter-chip" data-filter="taller" onclick="filterInventory('taller', this)">
+            <svg class="chip-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>
+            En nave
+          </button>
+          <button type="button" class="filter-chip" data-filter="gestor" onclick="filterInventory('gestor', this)">
+            <svg class="chip-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>
+            Gestor
+          </button>
         </div>
 
         <div class="toolbar-right">
@@ -1346,7 +1775,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
             </svg>
-            <input type="search" class="search-box" id="invSearch" placeholder="Buscar código, mueble o zona" oninput="renderInventory()">
+            <input type="search" class="search-box" id="invSearch" aria-label="Buscar en el inventario" placeholder="Buscar código, mueble o zona" oninput="renderInventory()">
           </div>
           <button type="button" class="btn btn-secondary btn-sm" onclick="exportInventoryCsv()">Exportar CSV</button>
         </div>
@@ -1370,7 +1799,7 @@
         </table>
       </div>
       <div class="table-footnote">
-        <span id="invSampleNote">Mostrando 10 piezas representativas de 54 etiquetadas en la hoja de control MVS.</span>
+        <span id="invSampleNote">Mostrando 10 piezas representativas de 54 etiquetadas en el expediente.</span>
         <span>Clasificación validada tras control de calidad independiente.</span>
       </div>
     </div>
@@ -1409,31 +1838,89 @@
               </svg>
               Girar 90 grados
             </button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="addExtraDesk()">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
-              </svg>
-              Añadir puesto
-            </button>
+            <div class="dropdown-wrap" id="addElementWrap">
+              <button type="button" class="btn btn-secondary btn-sm" id="btnAddElement" aria-haspopup="menu" aria-expanded="false" aria-controls="addElementMenu" onclick="toggleAddMenu(event)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                Añadir elemento
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px; height:14px; margin-left:2px;">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+              <div id="addElementMenu" class="dropdown-menu" role="menu" aria-label="Seleccionar mobiliario para añadir">
+                <button type="button" class="dropdown-item" role="menuitem" onclick="addElement('workstation')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="5" width="18" height="6" rx="1"/><line x1="6" y1="11" x2="6" y2="19"/><line x1="18" y1="11" x2="18" y2="19"/><circle cx="12" cy="17" r="2.5"/></svg>
+                  <div class="dropdown-item-text">
+                    <strong>Puesto completo (mesa y silla)</strong>
+                    <span>Mesa 1,60 × 0,80 m con silla</span>
+                  </div>
+                </button>
+                <div class="dropdown-sep" role="separator"></div>
+                <button type="button" class="dropdown-item" role="menuitem" onclick="addElement('desk')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="6" width="18" height="5" rx="1"/><line x1="5" y1="11" x2="5" y2="19"/><line x1="19" y1="11" x2="19" y2="19"/></svg>
+                  <div class="dropdown-item-text">
+                    <strong>Mesa operativa</strong>
+                    <span>1,60 × 0,80 m · QR RV-26-001</span>
+                  </div>
+                </button>
+                <button type="button" class="dropdown-item" role="menuitem" onclick="addElement('chair')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 4h10v7H7z"/><path d="M6 14h12v3H6z"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+                  <div class="dropdown-item-text">
+                    <strong>Silla ergonómica</strong>
+                    <span>0,55 × 0,55 m · QR RV-26-003</span>
+                  </div>
+                </button>
+                <button type="button" class="dropdown-item" role="menuitem" onclick="addElement('meeting')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2" y="7" width="20" height="8" rx="1.5"/><line x1="7" y1="15" x2="7" y2="19"/><line x1="17" y1="15" x2="17" y2="19"/></svg>
+                  <div class="dropdown-item-text">
+                    <strong>Mesa de reuniones</strong>
+                    <span>2,40 × 1,15 m · QR RV-26-005</span>
+                  </div>
+                </button>
+                <button type="button" class="dropdown-item" role="menuitem" onclick="addElement('cabinet')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
+                  <div class="dropdown-item-text">
+                    <strong>Armario archivador</strong>
+                    <span>1,20 × 0,48 m · QR RV-26-006</span>
+                  </div>
+                </button>
+                <button type="button" class="dropdown-item" role="menuitem" onclick="addElement('sofa')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><rect x="2" y="11" width="20" height="6" rx="1.5"/><line x1="5" y1="17" x2="5" y2="20"/><line x1="19" y1="17" x2="19" y2="20"/></svg>
+                  <div class="dropdown-item-text">
+                    <strong>Sofá / zona de descanso</strong>
+                    <span>1,90 × 0,82 m · QR RV-26-010</span>
+                  </div>
+                </button>
+                <button type="button" class="dropdown-item" role="menuitem" onclick="addElement('screen')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="4" y="4" width="16" height="12" rx="1"/><line x1="7" y1="16" x2="7" y2="20"/><line x1="17" y1="16" x2="17" y2="20"/></svg>
+                  <div class="dropdown-item-text">
+                    <strong>Mampara acústica</strong>
+                    <span>1,60 × 0,14 m · QR RV-26-008</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+            <span class="tool-divider" aria-hidden="true"></span>
             <button type="button" class="btn btn-secondary btn-sm" id="btnUndo" onclick="undoLayout()" disabled>Deshacer</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="resetCurrentLayout()">Restablecer</button>
+            <button type="button" class="btn btn-caution btn-sm" onclick="resetCurrentLayout()">Restablecer</button>
           </div>
         </div>
 
         <div class="space-metrics">
           <span>Superficie útil: <strong>70 m² (10 × 7 m)</strong></span>
-          <span>Piezas en planta: <strong id="spaceCount">8 elementos</strong></span>
-          <span>Estado de pasos: <strong id="spaceClearance" style="color:var(--eco);">Libre de solapamientos</strong></span>
+          <span>Piezas en planta: <strong id="spaceCount">16 elementos</strong></span>
+          <span>Estado de pasos: <strong id="spaceClearance" style="color:var(--md-sys-color-tertiary);">Libre de solapamientos</strong></span>
         </div>
 
         <div id="canvasStage" class="stage">
           <div class="pane pane-2d">
             <div class="pane-head">
               <span>Planta 2D interactiva</span>
-              <span class="pane-hint">Arrastra con ratón o usa teclado</span>
+              <span class="pane-hint">Arrastra un mueble o mueve con teclado</span>
             </div>
             <div class="canvas-wrap" id="wrap2D">
-              <canvas id="canvas2D" tabindex="0" aria-label="Plano interactivo de oficina en 2D"></canvas>
+              <canvas id="canvas2D" tabindex="0" aria-label="Plano interactivo de oficina en 2D. Usa las teclas de dirección para desplazar la pieza seleccionada y la tecla R para girarla."></canvas>
             </div>
           </div>
 
@@ -1462,23 +1949,24 @@
 
       <div class="card" style="padding:18px;">
         <div class="inspector-panel">
-          <div class="inspector-kicker">Elemento seleccionado</div>
-          <div class="inspector-title" id="selName">Isla 1 · RV-26-001</div>
+          <label for="selElementPicker" class="inspector-kicker">Elemento seleccionado</label>
+          <select id="selElementPicker" class="select-field" onchange="selectElementById(this.value)"></select>
           <div class="inspector-meta" id="selCoords">1,60 × 0,80 m · Posición (1,8; 1,5) · 0°</div>
           <div class="inspector-actions">
             <button type="button" class="btn btn-secondary btn-sm" onclick="openSelectedQr()">Ver ficha QR</button>
-            <button type="button" class="btn btn-soft btn-sm" id="btnRemoveExtra" onclick="removeSelectedExtra()" disabled>Quitar puesto</button>
+            <button type="button" class="btn btn-caution btn-sm" id="btnRemoveItem" onclick="removeSelectedItem()">Quitar elemento</button>
           </div>
         </div>
 
-        <label for="commentInput" style="display:block; font-size:13px; font-weight:700; color:var(--ink);">Notas para el gestor único</label>
+        <label for="commentInput" style="display:block; font-size:13.5px; font-weight:700; color:var(--md-sys-color-on-surface);">Notas para el gestor único</label>
         <div class="notes-feed" id="commentList"></div>
 
-        <textarea id="commentInput" class="note-area" placeholder="Escribe un ajuste concreto sobre esta distribución"></textarea>
+        <textarea id="commentInput" class="note-area" placeholder="Escribe un ajuste concreto sobre esta distribución" oninput="clearCommentError()"></textarea>
+        <div id="commentError" class="field-error" role="alert">Escribe un texto antes de guardar la nota.</div>
         <button type="button" class="btn btn-secondary btn-sm btn-block" style="margin-bottom:13px;" onclick="addComment()">Guardar nota</button>
 
-        <div style="border-top:1px solid var(--border); padding-top:13px;">
-          <button type="button" class="btn btn-primary btn-block" id="approveBtn" onclick="approveLayout()">
+        <div style="border-top:1px solid var(--md-sys-color-outline-variant); padding-top:13px;">
+          <button type="button" class="btn btn-primary btn-block" id="approveBtn" onclick="requestApproveLayout()">
             Aprobar distribución
           </button>
           <div class="approved-box" id="approveStatus">
@@ -1499,8 +1987,9 @@
         <p>Trazabilidad completa con separación explícita entre reacondicionamiento en nave y control de calidad.</p>
       </div>
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-        <span class="badge badge-stone" id="planSyncBadge">Plano espacial: pendiente de validación</span>
-        <span class="badge badge-eco">Expediente RV-2026-0142 · Finalizado</span>
+        <span class="badge badge-amber" id="planSyncBadge">Plano espacial: pendiente de aprobar</span>
+        <span class="badge badge-stone" id="expStatusBadge">Expediente RV-2026-0142 · En curso</span>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="switchView('view1')">Volver a comparativa</button>
       </div>
     </div>
 
@@ -1511,9 +2000,9 @@
       </div>
 
       <div>
-        <div class="card" style="margin-bottom:16px;">
+        <div class="card" id="phaseDetailCard" style="margin-bottom:16px;">
           <div class="card-hd"><h2>Detalle de la fase y trazabilidad QR</h2></div>
-          <div id="phaseDetailBox" style="font-size:13.5px; color:var(--ink-2);"></div>
+          <div id="phaseDetailBox" style="font-size:13.5px; color:var(--md-sys-color-on-surface-variant);"></div>
 
           <table class="trace-table" aria-label="Registro de lecturas QR en flota inversa y nave">
             <thead>
@@ -1530,19 +2019,19 @@
                 <td><span class="badge badge-eco">Sin incidencias</span></td>
               </tr>
               <tr>
-                <td>Entrada nave y taller W1</td>
+                <td>Entrada nave y taller</td>
                 <td><strong id="trWorkshop">19 / 19</strong></td>
                 <td><span class="badge badge-amber">Margen 48 h ok</span></td>
               </tr>
               <tr>
                 <td>Inspección Calidad independiente</td>
                 <td><strong id="trQa">50 / 50</strong></td>
-                <td><span class="badge badge-steel">Verificado</span></td>
+                <td><span class="badge badge-qa">Verificado</span></td>
               </tr>
               <tr>
                 <td>Montaje final en destino</td>
                 <td><strong id="trDone">50 / 50</strong></td>
-                <td><span class="badge badge-eco">Entregado</span></td>
+                <td><span class="badge badge-eco" id="trDoneBadge">Programado</span></td>
               </tr>
             </tbody>
           </table>
@@ -1558,7 +2047,7 @@
           <div class="doc-card">
             <h3>Certificado ambiental ODS 12</h3>
             <p>Acreditación de residuos evitados, tasa de circularidad y gestión autorizada de descartes.</p>
-            <button type="button" class="btn btn-soft btn-sm btn-block" onclick="openCertModal()">Abrir certificado ODS 12</button>
+            <button type="button" class="btn btn-eco btn-sm btn-block" onclick="openCertModal()">Abrir certificado ODS 12</button>
           </div>
           <div class="doc-card">
             <h3>Garantía consolidada del expediente</h3>
@@ -1572,28 +2061,62 @@
 
 </main>
 
-<!-- ============================ PIE DISCRETO + FEEDBACK GRID ============================ -->
+<!-- ============================ PIE CORPORATIVO ============================ -->
 <footer class="site-footer">
-  <span>ЯeVive Circular S.L. · Prototipo de alta fidelidad (Fase MVS: Concierge y Mago de Oz) · Comunidad de Madrid</span>
+  <span>ЯeVive Circular S.L. · Portal cliente de gestión circular de mobiliario · Comunidad de Madrid</span>
   <button type="button" class="btn btn-secondary btn-sm" onclick="openFeedbackGridModal()">
-    Evaluación UX (Feedback Grid)
+    Registro de pruebas UX
   </button>
 </footer>
 
-<!-- ============================ MODAL ACCESIBLE ============================ -->
+<!-- ============================ M3 MOBILE BOTTOM NAV ============================ -->
+<nav class="mobile-nav" aria-label="Navegación principal móvil">
+  <button type="button" class="mob-tab active" data-view="view1" onclick="switchView('view1')">
+    <span class="mob-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+    </span>
+    <span>Ahorro</span>
+  </button>
+  <button type="button" class="mob-tab" data-view="view2" onclick="switchView('view2')">
+    <span class="mob-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+    </span>
+    <span>QR</span>
+  </button>
+  <button type="button" class="mob-tab" data-view="view3" onclick="switchView('view3')">
+    <span class="mob-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+    </span>
+    <span>Plano</span>
+  </button>
+  <button type="button" class="mob-tab" data-view="view4" onclick="switchView('view4')">
+    <span class="mob-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    </span>
+    <span>Cierre</span>
+  </button>
+</nav>
+
+<!-- ============================ M3 SNACKBAR ============================ -->
+<div id="uxSnackbar" class="md-snackbar" role="status" aria-live="polite">
+  <span id="snackbarText"></span>
+  <button type="button" id="snackbarActionBtn" class="snackbar-action" style="display:none;"></button>
+</div>
+
+<!-- ============================ M3 BASIC DIALOG ============================ -->
 <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="closeModal(event)">
-  <div class="modal-box" onclick="event.stopPropagation()">
+  <div class="modal-box" id="modalBox" onclick="event.stopPropagation()">
     <div class="modal-hd">
       <h2 id="modalTitle">Documento</h2>
       <button type="button" class="modal-x" aria-label="Cerrar ventana" onclick="closeModal()">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
         </svg>
       </button>
     </div>
     <div class="modal-bd" id="modalBody"></div>
     <div class="modal-ft" id="modalFooter">
-      <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">Imprimir o guardar PDF</button>
+      <button type="button" class="btn btn-text btn-sm" onclick="window.print()">Imprimir o PDF</button>
       <button type="button" class="btn btn-primary btn-sm" onclick="closeModal()">Cerrar</button>
     </div>
   </div>
@@ -1624,12 +2147,17 @@ const state = {
   selectedId: 'desk1',
   hoveredId: null,
   extraCount: 0,
-  layoutApproved: false
+  layoutApproved: false,
+  approvedWithWarning: false,
+  activeMilestoneIdx: 2
 };
 
 const feedbackStore = {
   caso1: {
     perfil: 'Responsable de oficina administrativa (Madrid)',
+    exito: 'Sí',
+    errores: 0,
+    tiempoSeg: 95,
     funciona: 'La comparativa directa frente a comprar mobiliario nuevo aclara el ahorro en segundos.',
     mejorar: 'Indicar el plazo estimado en días laborables desde la primera pantalla.',
     dudas: 'Si la cesión al catálogo circular exige un número mínimo de piezas.',
@@ -1637,6 +2165,9 @@ const feedbackStore = {
   },
   caso2: {
     perfil: 'Dirección de establecimiento hotelero o espacio compartido',
+    exito: 'Sí',
+    errores: 1,
+    tiempoSeg: 120,
     funciona: 'La separación entre taller y control de calidad genera confianza en la garantía.',
     mejorar: 'Facilitar una opción rápida para contratos recurrentes anuales.',
     dudas: 'Cobertura geográfica fuera de la capital hacia provincias limítrofes.',
@@ -1646,8 +2177,53 @@ const feedbackStore = {
 
 const fmtEur = n => Math.round(n).toLocaleString('es-ES') + ' €';
 
+/* UX05 (Postel): normaliza tildes, mayúsculas, guiones y espacios */
+function normText(str) {
+  return (str || '')
+    .toString()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[-_\s]+/g, '');
+}
+
+function normLoose(str) {
+  return (str || '')
+    .toString()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+}
+
 // ============================================================================
-// NAVEGACION ENTRE VISTAS
+// M3 SNACKBAR CON ACCION OPCIONAL (EJ. DESHACER)
+// ============================================================================
+let snackbarTimer = null;
+function showSnackbar(msg, actionLabel = null, actionFn = null) {
+  const bar = document.getElementById('uxSnackbar');
+  const txt = document.getElementById('snackbarText');
+  const btn = document.getElementById('snackbarActionBtn');
+  txt.textContent = msg;
+  if (actionLabel && typeof actionFn === 'function') {
+    btn.textContent = actionLabel;
+    btn.style.display = 'inline-block';
+    btn.onclick = () => {
+      bar.classList.remove('show');
+      clearTimeout(snackbarTimer);
+      actionFn();
+    };
+  } else {
+    btn.style.display = 'none';
+    btn.onclick = null;
+  }
+  bar.classList.add('show');
+  clearTimeout(snackbarTimer);
+  snackbarTimer = setTimeout(() => bar.classList.remove('show'), actionLabel ? 4200 : 2400);
+}
+
+// ============================================================================
+// NAVEGACION ENTRE VISTAS (ESCRITORIO + M3 MOBILE BOTTOM NAV)
 // ============================================================================
 function switchView(viewId) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -1656,13 +2232,20 @@ function switchView(viewId) {
     b.classList.toggle('active', active);
     b.setAttribute('aria-selected', active ? 'true' : 'false');
   });
+  document.querySelectorAll('.mob-tab').forEach(b => {
+    b.classList.toggle('active', b.dataset.view === viewId);
+  });
   document.getElementById(viewId).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'auto' });
 
   if (viewId === 'view3') {
     requestAnimationFrame(() => {
       syncCanvasSizes();
       drawAllNow();
     });
+  }
+  if (viewId === 'view4') {
+    syncApprovalUI();
   }
 }
 
@@ -1671,7 +2254,7 @@ document.querySelectorAll('.step-tab').forEach(btn => {
 });
 
 // ============================================================================
-// VISTA 1: MOTOR DE COMPARATIVA ECONOMICA (MODELO MIXTO + LIMITROFES)
+// VISTA 1: MOTOR DE COMPARATIVA ECONOMICA + INPUT NUMERICO SINCRONIZADO
 // ============================================================================
 function setMode(mode) {
   state.mode = mode;
@@ -1687,14 +2270,34 @@ function getModeLabel() {
   return 'Reorganización pequeña';
 }
 
+function syncFromRange() {
+  const val = parseInt(document.getElementById('puestosRange').value, 10);
+  document.getElementById('puestosInput').value = val;
+  updateQuote();
+}
+
+function syncFromNumber(clampNow = true) {
+  const inp = document.getElementById('puestosInput');
+  let val = parseInt(inp.value, 10);
+  if (isNaN(val)) {
+    if (!clampNow) return;
+    val = 18;
+  }
+  if (clampNow) {
+    val = Math.max(5, Math.min(40, val));
+    inp.value = val;
+  }
+  const clamped = Math.max(5, Math.min(40, val));
+  document.getElementById('puestosRange').value = clamped;
+  updateQuote();
+}
+
 function updateQuote() {
   state.puestos = parseInt(document.getElementById('puestosRange').value, 10);
   state.region = document.getElementById('selRegion').value;
   state.segment = document.getElementById('selSegment').value;
   state.nightWork = document.getElementById('chkNight').checked;
   state.catalogCredit = document.getElementById('chkCatalog').checked;
-
-  document.getElementById('puestosLabel').textContent = `${state.puestos} puestos`;
 
   const regionPlus = state.region === 'Madrid' ? 0 : 220;
   let baseRevive = 0;
@@ -1742,7 +2345,6 @@ function updateQuote() {
       : (state.mode === 'bolsa' ? 'Cobertura anual con respuesta en 72 h' : '5 días (incluye margen preventivo de 48 h en nave)');
   document.getElementById('newWasteRow').textContent = `${state.wasteKg.toLocaleString('es-ES')} kg enviados a vertedero`;
 
-  // KPIs Vista 2 y trazabilidad Vista 4 sincronizados
   state.totalPieces = state.puestos * 3;
   state.directPieces = Math.round(state.totalPieces * 0.58);
   state.workshopPieces = Math.round(state.totalPieces * 0.35);
@@ -1757,7 +2359,7 @@ function updateQuote() {
   const pWrk = Math.round((state.workshopPieces / state.totalPieces) * 100);
   const pRec = Math.max(1, 100 - pDir - pWrk);
   document.getElementById('kpiDirectPct').textContent = `${pDir} % · Grado A`;
-  document.getElementById('kpiWorkshopPct').textContent = `${pWrk} % · Grado B (W1)`;
+  document.getElementById('kpiWorkshopPct').textContent = `${pWrk} % · Grado B (taller)`;
   document.getElementById('kpiRecyclePct').textContent = `${pRec} % · Descarte trazado`;
 
   const recovered = state.directPieces + state.workshopPieces;
@@ -1766,11 +2368,11 @@ function updateQuote() {
   document.getElementById('trQa').textContent = `${recovered} / ${recovered}`;
   document.getElementById('trDone').textContent = `${recovered} / ${recovered}`;
   document.getElementById('invSampleNote').textContent =
-    `Mostrando 10 piezas representativas de ${state.totalPieces} etiquetadas en la hoja de control MVS.`;
+    `Mostrando 10 piezas representativas de ${state.totalPieces} etiquetadas en el expediente.`;
 }
 
 // ============================================================================
-// VISTA 2: INVENTARIO QR, CLASIFICACION DE GRADO, CSV Y CATALOGO CIRCULAR
+// VISTA 2: INVENTARIO QR (BUSQUEDA FLEXIBLE UX05 + ESTADO VACIO)
 // ============================================================================
 const inventoryData = [
   { qr: 'RV-26-001', name: 'Mesa operativa 160×80 cm (roble)', zone: 'Zona Operativa A', grade: 'Grado A', status: 'apto', label: 'Apto directo', action: 'Limpieza técnica y traslado', warranty: '24 meses', weight: 32, qaBy: 'Carlos Ruiz (Calidad)', qaDate: '06/12/2026', notes: 'Estructura firme y tablero sin desperfectos.' },
@@ -1787,35 +2389,67 @@ const inventoryData = [
 
 const circularCatalogLots = [
   { code: 'LOT-MAD-014', title: 'Lote 4 puestos operativos (roble y estructura grafito)', grade: 'Grado A', warranty: '24 meses', price: 1180, origin: 'Excedente oficina Chamartín' },
-  { code: 'LOT-MAD-019', title: 'Conjunto sala de reuniones 8 plazas + 6 sillas malla', grade: 'Grado B reacondicionado', warranty: '18 meses', price: 1350, origin: 'Redistribución coworking Centro' },
-  { code: 'LOT-MAD-023', title: 'Pack archivo y recepción (3 armarios altos + sofá 2 pl.)', grade: 'Grado A', warranty: '24 meses', price: 1090, origin: 'Renovación sede Alcobendas' }
+  { code: 'LOT-MAD-019', title: 'Conjunto sala de reuniones 8 plazas y 6 sillas malla', grade: 'Grado B reacondicionado', warranty: '18 meses', price: 1350, origin: 'Redistribución espacio compartido Centro' },
+  { code: 'LOT-MAD-023', title: 'Pack archivo y recepción (3 armarios altos y sofá 2 pl.)', grade: 'Grado A', warranty: '24 meses', price: 1090, origin: 'Renovación sede Alcobendas' }
 ];
 
 function filterInventory(status, btn) {
   state.invFilter = status;
-  btn.parentElement.querySelectorAll('.seg-opt').forEach(p => p.classList.remove('active'));
-  btn.classList.add('active');
+  document.querySelectorAll('.filter-chip').forEach(p => p.classList.remove('active'));
+  if (btn) {
+    btn.classList.add('active');
+  } else {
+    const match = document.querySelector(`.filter-chip[data-filter="${status}"]`);
+    if (match) match.classList.add('active');
+  }
   renderInventory();
 }
 
+function clearInventoryFilters() {
+  document.getElementById('invSearch').value = '';
+  filterInventory('all', null);
+  document.getElementById('invSearch').focus();
+}
+
 function renderInventory() {
-  const q = (document.getElementById('invSearch').value || '').toLowerCase();
+  const rawQ = document.getElementById('invSearch').value || '';
+  const qLoose = normLoose(rawQ);
+  const qCompact = normText(rawQ);
+
   const rows = inventoryData.filter(item => {
     const okStatus = state.invFilter === 'all' || item.status === state.invFilter;
-    const okText = item.qr.toLowerCase().includes(q) || item.name.toLowerCase().includes(q) || item.zone.toLowerCase().includes(q) || item.grade.toLowerCase().includes(q);
-    return okStatus && okText;
+    if (!qLoose) return okStatus;
+    const haystackLoose = normLoose(`${item.qr} ${item.name} ${item.zone} ${item.grade} ${item.action} ${item.label}`);
+    const haystackCompact = normText(`${item.qr}${item.name}${item.zone}${item.grade}`);
+    return okStatus && (haystackLoose.includes(qLoose) || haystackCompact.includes(qCompact));
   });
 
-  document.getElementById('invTableBody').innerHTML = rows.map(item => {
-    const cls = item.status === 'apto' ? 'badge-eco' : (item.status === 'taller' ? 'badge-amber' : 'badge-brand');
+  const tbody = document.getElementById('invTableBody');
+  if (rows.length === 0) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="8">
+          <div class="empty-state">
+            <strong>No hay piezas que coincidan con tu búsqueda</strong>
+            <p>Prueba con otro término (por ejemplo, silla, mesa, sofá o código RV-26) o restablece los filtros.</p>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="clearInventoryFilters()">Limpiar filtros</button>
+          </div>
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  tbody.innerHTML = rows.map(item => {
+    const cls = item.status === 'apto' ? 'badge-eco' : (item.status === 'taller' ? 'badge-amber' : 'badge-rose');
     return `
       <tr>
         <td><span class="qr-code">${item.qr}</span></td>
         <td><strong>${item.name}</strong></td>
-        <td style="color:var(--ink-2);">${item.zone}</td>
+        <td style="color:var(--md-sys-color-on-surface-variant);">${item.zone}</td>
         <td><span class="badge badge-stone">${item.grade}</span></td>
         <td><span class="badge ${cls}">${item.label}</span></td>
-        <td style="color:var(--ink-2);">${item.action}</td>
+        <td style="color:var(--md-sys-color-on-surface-variant);">${item.action}</td>
         <td>${item.warranty}</td>
         <td style="text-align:right;">
           <button type="button" class="btn btn-secondary btn-sm" onclick="openQrModal('${item.qr}')">Consultar ficha</button>
@@ -1840,6 +2474,7 @@ function exportInventoryCsv() {
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
+  showSnackbar('Inventario exportado en formato CSV');
 }
 
 function generateQrSvg(seed) {
@@ -1861,7 +2496,7 @@ function generateQrSvg(seed) {
       if (dark) cells += `<rect x="${c * 5}" y="${r * 5}" width="5" height="5" fill="#18181B"/>`;
     }
   }
-  return `<svg width="112" height="112" viewBox="0 0 ${size * 5} ${size * 5}" xmlns="http://www.w3.org/2000/svg" style="border:6px solid #fff; border-radius:6px; box-shadow:0 0 0 1px #E5E2DC;">${cells}</svg>`;
+  return `<svg width="112" height="112" viewBox="0 0 ${size * 5} ${size * 5}" xmlns="http://www.w3.org/2000/svg" style="border:6px solid #fff; border-radius:6px; box-shadow:0 0 0 1px #E2DDD4;">${cells}</svg>`;
 }
 
 function openQrModal(code) {
@@ -1892,8 +2527,8 @@ function openQrModal(code) {
 
 function openCatalogModal() {
   openModal('Catálogo circular de lotes reacondicionados', `
-    <p style="font-size:13.5px; color:var(--ink-2); margin-bottom:14px;">
-      Tercera línea del modelo de ingresos mixto: mobiliario sobrante cedido por clientes en mudanza, reacondicionado en nave y verificado mediante control de calidad independiente (importe medio de lote: 1.200 €).
+    <p style="font-size:13.5px; color:var(--md-sys-color-on-surface-variant); margin-bottom:14px;">
+      Mobiliario sobrante cedido por clientes en mudanza, reacondicionado en nave y verificado mediante control de calidad independiente (importe medio de lote: 1.200 €).
     </p>
     <table class="data-table">
       <thead>
@@ -1909,10 +2544,10 @@ function openCatalogModal() {
         ${circularCatalogLots.map(l => `
           <tr>
             <td><span class="qr-code">${l.code}</span></td>
-            <td><strong>${l.title}</strong><div style="font-size:11.5px; color:var(--ink-muted);">${l.origin}</div></td>
+            <td><strong>${l.title}</strong><div style="font-size:12.5px; color:var(--md-sys-color-on-surface-muted);">${l.origin}</div></td>
             <td><span class="badge badge-stone">${l.grade}</span></td>
             <td>${l.warranty}</td>
-            <td style="text-align:right; font-weight:700; color:var(--brand-ink);">${fmtEur(l.price)}</td>
+            <td style="text-align:right; font-weight:700; color:var(--md-sys-color-tertiary);">${fmtEur(l.price)}</td>
           </tr>
         `).join('')}
       </tbody>
@@ -1925,16 +2560,16 @@ function openOnePageQuoteModal() {
   const pct = ((savings / state.newPrice) * 100).toFixed(1).replace('.', ',');
   openModal('Presupuesto comparativo cerrado (PDF)', `
     <div class="cert-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid var(--ink); padding-bottom:10px; margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid var(--md-sys-color-on-surface); padding-bottom:10px; margin-bottom:14px;">
         <div>
-          <div style="font-size:20px; font-weight:700;"><span style="color:var(--brand);">Я</span>eVive Circular S.L.</div>
-          <div style="font-size:12px; color:var(--ink-muted);">Propuesta comercial cerrada · ${state.region}</div>
+          <div style="font-size:20px; font-weight:700;"><span style="color:var(--md-sys-color-primary);">Я</span>eVive Circular S.L.</div>
+          <div style="font-size:12.5px; color:var(--md-sys-color-on-surface-muted);">Propuesta comercial cerrada · ${state.region}</div>
         </div>
-        <div style="text-align:right; font-size:12px; color:var(--ink-2);">
+        <div style="text-align:right; font-size:12.5px; color:var(--md-sys-color-on-surface-variant);">
           <strong>Ref. PRE-2026-0142</strong><br>Validez: 30 días
         </div>
       </div>
-      <p style="font-size:13px; color:var(--ink-2); margin-bottom:14px;">
+      <p style="font-size:13.5px; color:var(--md-sys-color-on-surface-variant); margin-bottom:14px;">
         <strong>Cliente:</strong> Marta Gómez (${state.segment}) · <strong>Modalidad:</strong> ${getModeLabel()} · <strong>Alcance:</strong> ${state.puestos} puestos (${state.totalPieces} piezas estimadas).
       </p>
       <table class="clean-table" style="margin-bottom:14px;">
@@ -1942,52 +2577,69 @@ function openOnePageQuoteModal() {
           <tr><th>Concepto</th><th>Propuesta ЯeVive</th><th>Compra nueva</th></tr>
         </thead>
         <tbody>
-          <tr><td>Importe total (sin IVA)</td><td class="val-strong" style="color:var(--brand-ink);">${fmtEur(state.revivePrice)}</td><td class="val-muted">${fmtEur(state.newPrice)}</td></tr>
+          <tr><td>Importe total (sin IVA)</td><td class="val-eco">${fmtEur(state.revivePrice)}</td><td class="val-muted">${fmtEur(state.newPrice)}</td></tr>
           <tr><td>Ahorro directo</td><td class="val-eco">${fmtEur(savings)} (${pct} %)</td><td class="val-muted">0 €</td></tr>
           <tr><td>Parada laboral</td><td class="val-eco">${state.nightWork ? '0 días laborables' : '1 día laborable'}</td><td class="val-muted">3 a 5 días</td></tr>
           <tr><td>Garantía y respaldo</td><td class="val-strong">18 a 24 meses (calidad independiente)</td><td class="val-muted">4 a 6 semanas entrega</td></tr>
           <tr><td>Residuo evitado</td><td class="val-eco">${state.wasteKg.toLocaleString('es-ES')} kg (${state.co2Kg.toLocaleString('es-ES')} kg CO₂e)</td><td class="val-muted">Vertedero sin certificado</td></tr>
         </tbody>
       </table>
-      <div style="font-size:12px; color:var(--ink-muted); border-top:1px solid var(--border); padding-top:10px;">
-        Interlocutor único asignado: Laura Serrano · Incluye peritaje QR, margen logístico preventivo de 48 h en nave, factura consolidada y certificado ODS 12.
+      <div style="font-size:12.5px; color:var(--md-sys-color-on-surface-muted); border-top:1px solid var(--md-sys-color-outline-variant); padding-top:10px;">
+        Importes sin IVA (21 % aplicable en factura). Interlocutor único: Laura Serrano · Incluye peritaje QR, margen preventivo de 48 h en nave, factura consolidada y certificado ODS 12.
       </div>
     </div>
   `);
 }
 
 // ============================================================================
-// VISTA 3: EDITOR 2D + PERSPECTIVA 3D (SIN RESIZEOBSERVER, CERO BLOQUEOS)
+// VISTA 3: EDITOR 2D + PERSPECTIVA 3D (SELECTOR TECLADO + VALIDACION HONESTA)
 // ============================================================================
 const ROOM_W = 10.0;
 const ROOM_D = 7.0;
 
 const LAYOUTS = {
   before: [
-    { id: 'desk1', qr: 'RV-26-001', label: 'Puesto 1', type: 'desk', x: 1.5, y: 1.4, w: 1.6, d: 0.8, h: 0.74, rot: 0, extra: false },
-    { id: 'desk2', qr: 'RV-26-002', label: 'Puesto 2', type: 'desk', x: 1.5, y: 3.1, w: 1.6, d: 0.8, h: 0.74, rot: 0, extra: false },
-    { id: 'desk3', qr: 'RV-26-001', label: 'Puesto 3', type: 'desk', x: 4.1, y: 1.9, w: 1.6, d: 0.8, h: 0.74, rot: 0, extra: false },
-    { id: 'desk4', qr: 'RV-26-002', label: 'Dirección', type: 'desk', x: 4.3, y: 5.0, w: 1.8, d: 0.85, h: 0.74, rot: 0, extra: false },
-    { id: 'meet1', qr: 'RV-26-005', label: 'Reuniones', type: 'meeting', x: 7.7, y: 3.9, w: 2.4, d: 1.15, h: 0.75, rot: 90, extra: false },
-    { id: 'cab1',  qr: 'RV-26-006', label: 'Archivador 1', type: 'cabinet', x: 0.8, y: 6.3, w: 1.1, d: 0.48, h: 1.80, rot: 0, extra: false },
-    { id: 'cab2',  qr: 'RV-26-006', label: 'Archivador 2', type: 'cabinet', x: 2.05, y: 6.3, w: 1.1, d: 0.48, h: 1.80, rot: 0, extra: false },
-    { id: 'sofa1', qr: 'RV-26-010', label: 'Sofá Espera', type: 'sofa', x: 8.1, y: 1.0, w: 1.8, d: 0.82, h: 0.78, rot: 0, extra: false }
+    { id: 'desk1',  qr: 'RV-26-001', label: 'Puesto 1',      type: 'desk',    x: 1.50, y: 1.30, w: 1.60, d: 0.80, h: 0.74, rot: 0 },
+    { id: 'chair1', qr: 'RV-26-003', label: 'Silla 1',       type: 'chair',   x: 1.50, y: 2.05, w: 0.55, d: 0.55, h: 0.92, rot: 0 },
+    { id: 'desk2',  qr: 'RV-26-002', label: 'Puesto 2',      type: 'desk',    x: 1.50, y: 3.20, w: 1.60, d: 0.80, h: 0.74, rot: 0 },
+    { id: 'chair2', qr: 'RV-26-003', label: 'Silla 2',       type: 'chair',   x: 1.50, y: 3.95, w: 0.55, d: 0.55, h: 0.92, rot: 0 },
+    { id: 'desk3',  qr: 'RV-26-001', label: 'Puesto 3',      type: 'desk',    x: 4.10, y: 1.80, w: 1.60, d: 0.80, h: 0.74, rot: 0 },
+    { id: 'chair3', qr: 'RV-26-003', label: 'Silla 3',       type: 'chair',   x: 4.10, y: 2.55, w: 0.55, d: 0.55, h: 0.92, rot: 0 },
+    { id: 'desk4',  qr: 'RV-26-002', label: 'Dirección',     type: 'desk',    x: 4.30, y: 4.80, w: 1.80, d: 0.85, h: 0.74, rot: 0 },
+    { id: 'chair4', qr: 'RV-26-003', label: 'Silla Dir.',    type: 'chair',   x: 4.30, y: 5.60, w: 0.55, d: 0.55, h: 0.92, rot: 0 },
+    { id: 'meet1',  qr: 'RV-26-005', label: 'Reuniones',     type: 'meeting', x: 7.80, y: 3.90, w: 2.40, d: 1.15, h: 0.75, rot: 90 },
+    { id: 'mch1',   qr: 'RV-26-007', label: 'Silla Reun. 1', type: 'chair',   x: 6.85, y: 3.30, w: 0.55, d: 0.55, h: 0.92, rot: 90 },
+    { id: 'mch2',   qr: 'RV-26-007', label: 'Silla Reun. 2', type: 'chair',   x: 6.85, y: 4.50, w: 0.55, d: 0.55, h: 0.92, rot: 90 },
+    { id: 'mch3',   qr: 'RV-26-007', label: 'Silla Reun. 3', type: 'chair',   x: 8.75, y: 3.30, w: 0.55, d: 0.55, h: 0.92, rot: 270 },
+    { id: 'mch4',   qr: 'RV-26-007', label: 'Silla Reun. 4', type: 'chair',   x: 8.75, y: 4.50, w: 0.55, d: 0.55, h: 0.92, rot: 270 },
+    { id: 'cab1',   qr: 'RV-26-006', label: 'Archivador 1',  type: 'cabinet', x: 0.80, y: 6.40, w: 1.10, d: 0.48, h: 1.80, rot: 0 },
+    { id: 'cab2',   qr: 'RV-26-006', label: 'Archivador 2',  type: 'cabinet', x: 2.05, y: 6.40, w: 1.10, d: 0.48, h: 1.80, rot: 0 },
+    { id: 'sofa1',  qr: 'RV-26-010', label: 'Sofá Espera',   type: 'sofa',    x: 8.10, y: 1.00, w: 1.80, d: 0.82, h: 0.78, rot: 0 }
   ],
   after: [
-    { id: 'desk1', qr: 'RV-26-001', label: 'Isla 1', type: 'desk', x: 1.8, y: 1.5, w: 1.6, d: 0.8, h: 0.74, rot: 0, extra: false },
-    { id: 'desk2', qr: 'RV-26-002', label: 'Isla 2', type: 'desk', x: 1.8, y: 2.5, w: 1.6, d: 0.8, h: 0.74, rot: 180, extra: false },
-    { id: 'desk3', qr: 'RV-26-001', label: 'Isla 3', type: 'desk', x: 4.3, y: 1.5, w: 1.6, d: 0.8, h: 0.74, rot: 0, extra: false },
-    { id: 'desk4', qr: 'RV-26-002', label: 'Isla 4', type: 'desk', x: 4.3, y: 2.5, w: 1.6, d: 0.8, h: 0.74, rot: 180, extra: false },
-    { id: 'meet1', qr: 'RV-26-005', label: 'Reuniones', type: 'meeting', x: 7.9, y: 2.3, w: 2.4, d: 1.15, h: 0.75, rot: 90, extra: false },
-    { id: 'cab1',  qr: 'RV-26-006', label: 'Archivador 1', type: 'cabinet', x: 1.0, y: 6.5, w: 1.2, d: 0.48, h: 1.80, rot: 0, extra: false },
-    { id: 'cab2',  qr: 'RV-26-006', label: 'Archivador 2', type: 'cabinet', x: 2.35, y: 6.5, w: 1.2, d: 0.48, h: 1.80, rot: 0, extra: false },
-    { id: 'sofa1', qr: 'RV-26-010', label: 'Zona Espera', type: 'sofa', x: 7.7, y: 5.9, w: 1.9, d: 0.82, h: 0.78, rot: 0, extra: false }
+    { id: 'desk1',  qr: 'RV-26-001', label: 'Isla 1',        type: 'desk',    x: 1.75, y: 1.60, w: 1.60, d: 0.80, h: 0.74, rot: 180 },
+    { id: 'chair1', qr: 'RV-26-003', label: 'Silla 1',       type: 'chair',   x: 1.75, y: 0.85, w: 0.55, d: 0.55, h: 0.92, rot: 180 },
+    { id: 'desk2',  qr: 'RV-26-002', label: 'Isla 2',        type: 'desk',    x: 1.75, y: 2.55, w: 1.60, d: 0.80, h: 0.74, rot: 0 },
+    { id: 'chair2', qr: 'RV-26-003', label: 'Silla 2',       type: 'chair',   x: 1.75, y: 3.30, w: 0.55, d: 0.55, h: 0.92, rot: 0 },
+    { id: 'desk3',  qr: 'RV-26-001', label: 'Isla 3',        type: 'desk',    x: 4.15, y: 1.60, w: 1.60, d: 0.80, h: 0.74, rot: 180 },
+    { id: 'chair3', qr: 'RV-26-003', label: 'Silla 3',       type: 'chair',   x: 4.15, y: 0.85, w: 0.55, d: 0.55, h: 0.92, rot: 180 },
+    { id: 'desk4',  qr: 'RV-26-002', label: 'Isla 4',        type: 'desk',    x: 4.15, y: 2.55, w: 1.60, d: 0.80, h: 0.74, rot: 0 },
+    { id: 'chair4', qr: 'RV-26-003', label: 'Silla 4',       type: 'chair',   x: 4.15, y: 3.30, w: 0.55, d: 0.55, h: 0.92, rot: 0 },
+    { id: 'meet1',  qr: 'RV-26-005', label: 'Reuniones',     type: 'meeting', x: 7.90, y: 2.30, w: 2.40, d: 1.15, h: 0.75, rot: 90 },
+    { id: 'mch1',   qr: 'RV-26-007', label: 'Silla Reun. 1', type: 'chair',   x: 6.95, y: 1.70, w: 0.55, d: 0.55, h: 0.92, rot: 90 },
+    { id: 'mch2',   qr: 'RV-26-007', label: 'Silla Reun. 2', type: 'chair',   x: 6.95, y: 2.90, w: 0.55, d: 0.55, h: 0.92, rot: 90 },
+    { id: 'mch3',   qr: 'RV-26-007', label: 'Silla Reun. 3', type: 'chair',   x: 8.85, y: 1.70, w: 0.55, d: 0.55, h: 0.92, rot: 270 },
+    { id: 'mch4',   qr: 'RV-26-007', label: 'Silla Reun. 4', type: 'chair',   x: 8.85, y: 2.90, w: 0.55, d: 0.55, h: 0.92, rot: 270 },
+    { id: 'cab1',   qr: 'RV-26-006', label: 'Archivador 1',  type: 'cabinet', x: 1.00, y: 6.50, w: 1.20, d: 0.48, h: 1.80, rot: 0 },
+    { id: 'cab2',   qr: 'RV-26-006', label: 'Archivador 2',  type: 'cabinet', x: 2.35, y: 6.50, w: 1.20, d: 0.48, h: 1.80, rot: 0 },
+    { id: 'sofa1',  qr: 'RV-26-010', label: 'Zona Espera',   type: 'sofa',    x: 7.70, y: 5.90, w: 1.90, d: 0.82, h: 0.78, rot: 0 }
   ]
 };
 
 let furniture = JSON.parse(JSON.stringify(LAYOUTS.after));
 const historyStack = [];
 let collidingIds = new Set();
+let collisionPairLabels = null;
 
 const comments = [
   { author: 'Laura Serrano (ЯeVive)', time: '09:15', text: 'Agrupamos las cuatro islas junto a las ventanas para liberar el pasillo central.' },
@@ -1995,6 +2647,55 @@ const comments = [
 ];
 
 const getDims = item => (item.rot % 180 === 0) ? { w: item.w, d: item.d } : { w: item.d, d: item.w };
+
+function invalidateApprovalIfNeeded(reasonMsg = true) {
+  if (!state.layoutApproved) return;
+  state.layoutApproved = false;
+  state.approvedWithWarning = false;
+  syncApprovalUI();
+  if (reasonMsg) {
+    showSnackbar('Plano modificado. Vuelve a aprobar la distribución.');
+  }
+}
+
+function syncApprovalUI() {
+  const approveBox = document.getElementById('approveStatus');
+  const approveBtn = document.getElementById('approveBtn');
+  const planBadge = document.getElementById('planSyncBadge');
+  const expBadge = document.getElementById('expStatusBadge');
+  const trDoneBadge = document.getElementById('trDoneBadge');
+
+  if (state.layoutApproved) {
+    approveBox.style.display = 'block';
+    approveBox.textContent = state.approvedWithWarning
+      ? 'Distribución aprobada con aviso de revisión al gestor'
+      : 'Distribución aprobada por Marta Gómez';
+    approveBtn.textContent = 'Continuar a seguimiento';
+    approveBtn.onclick = () => switchView('view4');
+
+    planBadge.className = 'badge badge-eco';
+    planBadge.textContent = state.approvedWithWarning
+      ? 'Plano espacial: aprobado con aviso'
+      : 'Plano espacial: aprobado por Marta Gómez';
+    expBadge.className = 'badge badge-eco';
+    expBadge.textContent = 'Expediente RV-2026-0142 · Finalizado';
+    trDoneBadge.className = 'badge badge-eco';
+    trDoneBadge.textContent = 'Entregado';
+  } else {
+    approveBox.style.display = 'none';
+    approveBtn.textContent = 'Aprobar distribución';
+    approveBtn.onclick = requestApproveLayout;
+
+    planBadge.className = 'badge badge-amber';
+    planBadge.textContent = 'Plano espacial: pendiente de aprobar';
+    expBadge.className = 'badge badge-stone';
+    expBadge.textContent = 'Expediente RV-2026-0142 · En curso';
+    trDoneBadge.className = 'badge badge-stone';
+    trDoneBadge.textContent = 'Programado';
+  }
+
+  renderTimeline(state.activeMilestoneIdx, false);
+}
 
 function pushHistory() {
   historyStack.push(JSON.stringify(furniture));
@@ -2009,9 +2710,11 @@ function undoLayout() {
   if (!furniture.some(f => f.id === state.selectedId) && furniture.length > 0) {
     state.selectedId = furniture[0].id;
   }
+  invalidateApprovalIfNeeded(false);
   checkCollisions();
   updateInspector();
   scheduleRender();
+  showSnackbar('Último cambio deshecho');
 }
 
 function clampItem(item) {
@@ -2022,32 +2725,35 @@ function clampItem(item) {
 
 function checkCollisions() {
   collidingIds = new Set();
-  let firstPair = null;
+  collisionPairLabels = null;
+  let pairCount = 0;
   for (let i = 0; i < furniture.length; i++) {
     const a = furniture[i], da = getDims(a);
     for (let j = i + 1; j < furniture.length; j++) {
       const b = furniture[j], db = getDims(b);
-      const overlapX = Math.abs(a.x - b.x) < (da.w + db.w) * 0.5 - 0.04;
-      const overlapY = Math.abs(a.y - b.y) < (da.d + db.d) * 0.5 - 0.04;
+      const overlapX = Math.abs(a.x - b.x) < (da.w + db.w) * 0.5 - 0.005;
+      const overlapY = Math.abs(a.y - b.y) < (da.d + db.d) * 0.5 - 0.005;
       if (overlapX && overlapY) {
         collidingIds.add(a.id);
         collidingIds.add(b.id);
-        if (!firstPair) firstPair = [a.label, b.label];
+        pairCount++;
+        if (!collisionPairLabels) collisionPairLabels = [a.label, b.label];
       }
     }
   }
   document.getElementById('spaceCount').textContent = `${furniture.length} elementos`;
   const clr = document.getElementById('spaceClearance');
   const bar = document.getElementById('collisionAlert');
-  if (firstPair) {
-    clr.textContent = 'Revisar solapamiento';
-    clr.style.color = 'var(--brand-ink)';
+  if (collisionPairLabels) {
+    clr.textContent = 'Existen solapamientos';
+    clr.style.color = '#B91C28';
+    const suffix = pairCount > 1 ? ` (y ${pairCount - 1} más)` : '';
     document.getElementById('collisionText').textContent =
-      `Solapamiento detectado entre ${firstPair[0]} y ${firstPair[1]}. Desplaza una de las piezas para liberar el paso.`;
+      `Existen solapamientos: ${collisionPairLabels[0]} y ${collisionPairLabels[1]}${suffix}. Desplaza una de las piezas para liberar el paso.`;
     bar.classList.add('visible');
   } else {
     clr.textContent = 'Libre de solapamientos';
-    clr.style.color = 'var(--eco)';
+    clr.style.color = 'var(--md-sys-color-tertiary)';
     bar.classList.remove('visible');
   }
 }
@@ -2065,19 +2771,28 @@ function setStageMode(mode) {
   });
 }
 
-function loadLayout(scenario) {
+function loadLayout(scenario, notify = false) {
   pushHistory();
   state.layoutScenario = scenario;
   furniture = JSON.parse(JSON.stringify(LAYOUTS[scenario]));
   state.selectedId = furniture[0].id;
   document.getElementById('btnBefore').classList.toggle('active', scenario === 'before');
   document.getElementById('btnAfter').classList.toggle('active', scenario === 'after');
+  invalidateApprovalIfNeeded(false);
   checkCollisions();
   updateInspector();
   scheduleRender();
+  if (notify) showSnackbar('Distribución restablecida', 'Deshacer', undoLayout);
 }
 
-function resetCurrentLayout() { loadLayout(state.layoutScenario); }
+function resetCurrentLayout() { loadLayout(state.layoutScenario, true); }
+
+function selectElementById(id) {
+  if (!furniture.some(f => f.id === id)) return;
+  state.selectedId = id;
+  updateInspector();
+  scheduleRender();
+}
 
 function rotateSelected() {
   const item = furniture.find(f => f.id === state.selectedId);
@@ -2085,35 +2800,118 @@ function rotateSelected() {
   pushHistory();
   item.rot = (item.rot + 90) % 360;
   clampItem(item);
+  invalidateApprovalIfNeeded(false);
   checkCollisions();
   updateInspector();
   scheduleRender();
+  showSnackbar(`${item.label} girado a ${item.rot}°`, 'Deshacer', undoLayout);
 }
 
-function addExtraDesk() {
+const ELEMENT_CATALOG = {
+  desk:    { qr: 'RV-26-001', name: 'Mesa',      type: 'desk',    w: 1.60, d: 0.80, h: 0.74, rot: 0 },
+  chair:   { qr: 'RV-26-003', name: 'Silla',     type: 'chair',   w: 0.55, d: 0.55, h: 0.92, rot: 0 },
+  meeting: { qr: 'RV-26-005', name: 'Reuniones', type: 'meeting', w: 2.40, d: 1.15, h: 0.75, rot: 0 },
+  cabinet: { qr: 'RV-26-006', name: 'Archivador',type: 'cabinet', w: 1.20, d: 0.48, h: 1.80, rot: 0 },
+  sofa:    { qr: 'RV-26-010', name: 'Descanso',  type: 'sofa',    w: 1.90, d: 0.82, h: 0.78, rot: 0 },
+  screen:  { qr: 'RV-26-008', name: 'Mampara',   type: 'screen',  w: 1.60, d: 0.14, h: 1.45, rot: 0 }
+};
+
+function closeAddMenu() {
+  const menu = document.getElementById('addElementMenu');
+  const btn = document.getElementById('btnAddElement');
+  if (!menu) return;
+  menu.classList.remove('open');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
+function toggleAddMenu(evt) {
+  evt.stopPropagation();
+  const menu = document.getElementById('addElementMenu');
+  const btn = document.getElementById('btnAddElement');
+  const opening = !menu.classList.contains('open');
+  menu.classList.toggle('open', opening);
+  btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+  if (opening) {
+    const firstItem = menu.querySelector('.dropdown-item');
+    if (firstItem) firstItem.focus();
+  }
+}
+
+document.addEventListener('click', evt => {
+  const wrap = document.getElementById('addElementWrap');
+  if (wrap && !wrap.contains(evt.target)) closeAddMenu();
+});
+
+function addElement(kind) {
+  closeAddMenu();
   pushHistory();
   state.extraCount++;
-  const id = 'extra' + state.extraCount;
+  const n = state.extraCount;
+  const offset = ((n - 1) % 3) * 0.25;
+  const baseX = 4.75 + offset;
+  const baseY = 4.95;
+
+  if (kind === 'workstation') {
+    const deskId = 'item_desk_' + n;
+    const chairId = 'item_chair_' + n;
+    const desk = {
+      id: deskId, qr: 'RV-26-001', label: `Puesto ${n}`,
+      type: 'desk', x: baseX, y: baseY - 0.25, w: 1.60, d: 0.80, h: 0.74, rot: 0
+    };
+    const chair = {
+      id: chairId, qr: 'RV-26-003', label: `Silla P.${n}`,
+      type: 'chair', x: baseX, y: baseY + 0.50, w: 0.55, d: 0.55, h: 0.92, rot: 0
+    };
+    clampItem(desk);
+    clampItem(chair);
+    furniture.push(desk, chair);
+    state.selectedId = deskId;
+    invalidateApprovalIfNeeded(false);
+    checkCollisions();
+    updateInspector();
+    scheduleRender();
+    showSnackbar(`Puesto ${n} (mesa y silla) añadido`, 'Deshacer', undoLayout);
+    return;
+  }
+
+  const tpl = ELEMENT_CATALOG[kind];
+  if (!tpl) return;
+  const id = `item_${kind}_${n}`;
   const item = {
-    id, qr: 'RV-26-001', label: `Puesto extra ${state.extraCount}`,
-    type: 'desk', x: 5.0, y: 4.8, w: 1.6, d: 0.8, h: 0.74, rot: 0, extra: true
+    id,
+    qr: tpl.qr,
+    label: `${tpl.name} ${n}`,
+    type: tpl.type,
+    x: baseX,
+    y: baseY,
+    w: tpl.w,
+    d: tpl.d,
+    h: tpl.h,
+    rot: tpl.rot
   };
+  clampItem(item);
   furniture.push(item);
   state.selectedId = id;
+  invalidateApprovalIfNeeded(false);
   checkCollisions();
   updateInspector();
   scheduleRender();
+  showSnackbar(`${item.label} añadido al plano`, 'Deshacer', undoLayout);
 }
 
-function removeSelectedExtra() {
-  const idx = furniture.findIndex(f => f.id === state.selectedId && f.extra);
+function removeSelectedItem() {
+  if (furniture.length <= 1) return;
+  const idx = furniture.findIndex(f => f.id === state.selectedId);
   if (idx === -1) return;
+  const removedName = furniture[idx].label;
   pushHistory();
   furniture.splice(idx, 1);
-  state.selectedId = furniture[0].id;
+  state.selectedId = furniture[Math.min(idx, furniture.length - 1)].id;
+  invalidateApprovalIfNeeded(false);
   checkCollisions();
   updateInspector();
   scheduleRender();
+  showSnackbar(`${removedName} retirado del plano`, 'Deshacer', undoLayout);
 }
 
 function openSelectedQr() {
@@ -2121,16 +2919,18 @@ function openSelectedQr() {
   if (item) openQrModal(item.qr);
 }
 
-const elSelName = document.getElementById('selName');
+const elPicker = document.getElementById('selElementPicker');
 const elSelCoords = document.getElementById('selCoords');
-const elBtnRemove = document.getElementById('btnRemoveExtra');
+const elBtnRemove = document.getElementById('btnRemoveItem');
 function updateInspector() {
+  elPicker.innerHTML = furniture.map(f =>
+    `<option value="${f.id}" ${f.id === state.selectedId ? 'selected' : ''}>${f.label} · ${f.qr}</option>`
+  ).join('');
   const item = furniture.find(f => f.id === state.selectedId);
   if (!item) return;
   const { w, d } = getDims(item);
-  elSelName.textContent = `${item.label} · ${item.qr}`;
   elSelCoords.textContent = `${w.toFixed(2).replace('.', ',')} × ${d.toFixed(2).replace('.', ',')} m · Posición (${item.x.toFixed(1).replace('.', ',')}; ${item.y.toFixed(1).replace('.', ',')}) · ${item.rot}°`;
-  elBtnRemove.disabled = !item.extra;
+  elBtnRemove.disabled = furniture.length <= 1;
 }
 
 function renderComments() {
@@ -2144,26 +2944,55 @@ function renderComments() {
   list.scrollTop = list.scrollHeight;
 }
 
+function clearCommentError() {
+  document.getElementById('commentInput').classList.remove('input-error');
+  document.getElementById('commentError').classList.remove('visible');
+}
+
 function addComment() {
   const input = document.getElementById('commentInput');
   const txt = input.value.trim();
-  if (!txt) return;
+  if (!txt) {
+    input.classList.add('input-error');
+    document.getElementById('commentError').classList.add('visible');
+    input.focus();
+    return;
+  }
+  clearCommentError();
   const now = new Date();
   const t = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
   comments.push({ author: 'Marta Gómez', time: t, text: txt });
   input.value = '';
   renderComments();
+  showSnackbar('Nota registrada para el gestor');
 }
 
-function approveLayout() {
+/* Fricción útil (UX06 + Ética): evita aprobar sin querer un plano con colisión */
+function requestApproveLayout() {
+  if (collidingIds.size > 0 && collisionPairLabels) {
+    openCustomDialog(
+      'Solapamiento pendiente de revisar',
+      `<p style="font-size:14px; color:var(--md-sys-color-on-surface-variant); line-height:1.55;">
+        Hemos detectado un solapamiento entre <strong style="color:var(--md-sys-color-on-surface);">${collisionPairLabels[0]}</strong> y <strong style="color:var(--md-sys-color-on-surface);">${collisionPairLabels[1]}</strong>. Te recomendamos recolocar las piezas antes de confirmar la ejecución.
+      </p>`,
+      `
+        <button type="button" class="btn btn-text btn-sm" onclick="confirmApproveLayout(true)">Aprobar con aviso al gestor</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="closeModal()">Volver al plano</button>
+      `
+    );
+    return;
+  }
+  confirmApproveLayout(false);
+}
+
+function confirmApproveLayout(withWarning) {
+  closeModal();
   state.layoutApproved = true;
-  document.getElementById('approveStatus').style.display = 'block';
-  const badge = document.getElementById('planSyncBadge');
-  badge.className = 'badge badge-eco';
-  badge.textContent = 'Plano espacial: aprobado por Marta Gómez';
-  const btn = document.getElementById('approveBtn');
-  btn.textContent = 'Continuar a seguimiento';
-  btn.onclick = () => switchView('view4');
+  state.approvedWithWarning = !!withWarning;
+  syncApprovalUI();
+  showSnackbar(withWarning
+    ? 'Distribución aprobada con aviso de ajuste al gestor'
+    : 'Distribución aprobada correctamente');
 }
 
 // ============================================================================
@@ -2238,7 +3067,7 @@ function drawAllNow() {
 }
 
 // ============================================================================
-// RENDERIZADOR 2D ARQUITECTONICO (ARIAL)
+// RENDERIZADOR 2D ARQUITECTONICO
 // ============================================================================
 function render2D() {
   const { scale, ox, oy } = metrics2D;
@@ -2265,18 +3094,18 @@ function render2D() {
   }
   ctx2d.stroke();
 
-  ctx2d.fillStyle = '#C8C3B8';
-  ctx2d.font = 'bold 10px Arial, sans-serif';
+  ctx2d.fillStyle = '#A8A29E';
+  ctx2d.font = 'bold 12px Arial, sans-serif';
   ctx2d.textAlign = 'left';
-  ctx2d.fillText('OPERATIVA', ox + 10, oy + 18);
-  ctx2d.fillText('REUNIONES', ox + 6.7 * scale, oy + 18);
-  ctx2d.fillText('ARCHIVO', ox + 10, oy + rd - 12);
+  ctx2d.fillText('Zona operativa', ox + 10, oy + 18);
+  ctx2d.fillText('Reuniones', ox + 6.7 * scale, oy + 18);
+  ctx2d.fillText('Archivo', ox + 10, oy + rd - 10);
 
   ctx2d.strokeStyle = '#27272A';
   ctx2d.lineWidth = 4;
   ctx2d.strokeRect(ox, oy, rw, rd);
 
-  ctx2d.strokeStyle = '#60A5FA';
+  ctx2d.strokeStyle = '#93C5FD';
   ctx2d.lineWidth = 4;
   ctx2d.beginPath();
   ctx2d.moveTo(ox + 1.0 * scale, oy);
@@ -2312,59 +3141,70 @@ function render2D() {
     ctx2d.fillRect(px + 3, py + 3, pw, ph);
 
     if (item.type === 'desk') {
-      ctx2d.fillStyle = '#52525B';
-      const chR = 0.21 * scale;
-      let cx = ox + item.x * scale, cy = oy + item.y * scale;
-      if (item.rot === 0) cy = py + ph + chR * 0.45;
-      else if (item.rot === 180) cy = py - chR * 0.45;
-      else if (item.rot === 90) cx = px - chR * 0.45;
-      else cx = px + pw + chR * 0.45;
-      ctx2d.beginPath(); ctx2d.arc(cx, cy, chR, 0, Math.PI * 2); ctx2d.fill();
-
-      ctx2d.fillStyle = '#DEC8A6';
+      ctx2d.fillStyle = isCol ? '#F6C5C9' : '#DEC8A6';
       ctx2d.fillRect(px, py, pw, ph);
       ctx2d.fillStyle = '#18181B';
-      if (item.rot % 180 === 0) ctx2d.fillRect(px + pw * 0.3, py + (item.rot === 0 ? 5 : ph - 9), pw * 0.4, 4);
-      else ctx2d.fillRect(px + (item.rot === 90 ? pw - 9 : 5), py + ph * 0.3, 4, ph * 0.4);
+      if (item.rot % 180 === 0) ctx2d.fillRect(px + pw * 0.28, py + (item.rot === 0 ? 5 : ph - 9), pw * 0.44, 4);
+      else ctx2d.fillRect(px + (item.rot === 90 ? pw - 9 : 5), py + ph * 0.28, 4, ph * 0.44);
+    } else if (item.type === 'chair') {
+      // Asiento ergonómico redondeado + respaldo orientado según rot
+      const r = Math.min(pw, ph) * 0.22;
+      ctx2d.fillStyle = isCol ? '#D96B73' : '#4A5058';
+      ctx2d.beginPath();
+      ctx2d.roundRect(px + 2, py + 2, pw - 4, ph - 4, r);
+      ctx2d.fill();
+      ctx2d.fillStyle = isCol ? '#8A141E' : '#1F242B';
+      const bt = Math.max(4, Math.min(pw, ph) * 0.24);
+      if (item.rot === 0)        ctx2d.fillRect(px + 2, py + ph - bt - 1, pw - 4, bt);
+      else if (item.rot === 180) ctx2d.fillRect(px + 2, py + 1, pw - 4, bt);
+      else if (item.rot === 90)  ctx2d.fillRect(px + 1, py + 2, bt, ph - 4);
+      else                       ctx2d.fillRect(px + pw - bt - 1, py + 2, bt, ph - 4);
     } else if (item.type === 'meeting') {
-      ctx2d.fillStyle = '#52525B';
-      const chR = 0.19 * scale;
-      for (let k = 0; k < 3; k++) {
-        const t = (k + 0.5) / 3;
-        if (item.rot % 180 === 0) {
-          ctx2d.beginPath(); ctx2d.arc(px + t * pw, py - chR * 0.4, chR, 0, Math.PI * 2); ctx2d.fill();
-          ctx2d.beginPath(); ctx2d.arc(px + t * pw, py + ph + chR * 0.4, chR, 0, Math.PI * 2); ctx2d.fill();
-        } else {
-          ctx2d.beginPath(); ctx2d.arc(px - chR * 0.4, py + t * ph, chR, 0, Math.PI * 2); ctx2d.fill();
-          ctx2d.beginPath(); ctx2d.arc(px + pw + chR * 0.4, py + t * ph, chR, 0, Math.PI * 2); ctx2d.fill();
-        }
-      }
-      ctx2d.fillStyle = '#C9AE86';
+      ctx2d.fillStyle = isCol ? '#F6C5C9' : '#C9AE86';
       ctx2d.fillRect(px, py, pw, ph);
       ctx2d.fillStyle = '#52525B';
       ctx2d.fillRect(px + pw * 0.4, py + ph * 0.4, pw * 0.2, ph * 0.2);
     } else if (item.type === 'cabinet') {
-      ctx2d.fillStyle = '#52525B';
+      ctx2d.fillStyle = isCol ? '#B94A53' : '#52525B';
       ctx2d.fillRect(px, py, pw, ph);
       ctx2d.strokeStyle = 'rgba(255,255,255,0.35)';
       ctx2d.lineWidth = 1;
-      ctx2d.beginPath(); ctx2d.moveTo(px + pw / 2, py); ctx2d.lineTo(px + pw / 2, py + ph); ctx2d.stroke();
-    } else {
-      ctx2d.fillStyle = '#6B705C';
+      ctx2d.beginPath();
+      if (item.rot % 180 === 0) { ctx2d.moveTo(px + pw / 2, py); ctx2d.lineTo(px + pw / 2, py + ph); }
+      else { ctx2d.moveTo(px, py + ph / 2); ctx2d.lineTo(px + pw, py + ph / 2); }
+      ctx2d.stroke();
+    } else if (item.type === 'screen') {
+      ctx2d.fillStyle = isCol ? '#B91C28' : '#78827A';
       ctx2d.fillRect(px, py, pw, ph);
-      ctx2d.fillStyle = '#525746';
-      ctx2d.fillRect(px, py + ph * 0.68, pw, ph * 0.32);
+    } else {
+      // Sofá con respaldo correctamente rotado
+      ctx2d.fillStyle = isCol ? '#C96B72' : '#6B705C';
+      ctx2d.fillRect(px, py, pw, ph);
+      ctx2d.fillStyle = isCol ? '#9E333C' : '#525746';
+      if (item.rot === 0)        ctx2d.fillRect(px, py + ph * 0.68, pw, ph * 0.32);
+      else if (item.rot === 180) ctx2d.fillRect(px, py, pw, ph * 0.32);
+      else if (item.rot === 90)  ctx2d.fillRect(px, py, pw * 0.32, ph);
+      else                       ctx2d.fillRect(px + pw * 0.68, py, pw * 0.32, ph);
     }
 
-    ctx2d.strokeStyle = isCol ? '#B91C28' : (isSel ? '#B91C28' : (isHov ? '#18181B' : '#71717A'));
-    ctx2d.lineWidth = (isSel || isCol) ? 2.6 : (isHov ? 1.8 : 1);
+    ctx2d.strokeStyle = isCol ? '#B91C28' : (isSel ? '#18181B' : (isHov ? '#3F3F46' : '#71717A'));
+    ctx2d.lineWidth = isCol ? 2.8 : (isSel ? 2.6 : (isHov ? 1.8 : 1));
     ctx2d.strokeRect(px, py, pw, ph);
 
-    ctx2d.fillStyle = (item.type === 'cabinet' || item.type === 'sofa') ? '#FFFFFF' : '#18181B';
-    ctx2d.font = 'bold 10px Arial, sans-serif';
-    ctx2d.textAlign = 'center';
-    ctx2d.textBaseline = 'middle';
-    ctx2d.fillText(item.label, px + pw / 2, py + ph / 2);
+    if (item.type === 'chair') {
+      ctx2d.fillStyle = '#FFFFFF';
+      ctx2d.font = 'bold 9.5px Arial, sans-serif';
+      ctx2d.textAlign = 'center';
+      ctx2d.textBaseline = 'middle';
+      const shortCh = item.label.replace('Silla Reun. ', 'R').replace('Silla Dir.', 'SD').replace('Silla P.', 'SP').replace('Silla ', 'S');
+      ctx2d.fillText(shortCh, px + pw / 2, py + ph / 2);
+    } else if (item.type !== 'screen') {
+      ctx2d.fillStyle = (item.type === 'cabinet' || item.type === 'sofa') ? '#FFFFFF' : '#18181B';
+      ctx2d.font = 'bold 11px Arial, sans-serif';
+      ctx2d.textAlign = 'center';
+      ctx2d.textBaseline = 'middle';
+      ctx2d.fillText(item.label, px + pw / 2, py + ph / 2);
+    }
   }
 
   ctx2d.restore();
@@ -2390,6 +3230,15 @@ function hitTest2D(mx, my) {
   }
   return null;
 }
+
+c2d.addEventListener('touchstart', evt => {
+  if (evt.touches.length !== 1) return;
+  const t = evt.touches[0];
+  const rect = c2d.getBoundingClientRect();
+  const mx = (t.clientX - rect.left - metrics2D.ox) / metrics2D.scale;
+  const my = (t.clientY - rect.top - metrics2D.oy) / metrics2D.scale;
+  if (hitTest2D(mx, my)) evt.preventDefault();
+}, { passive: false });
 
 c2d.addEventListener('pointerdown', evt => {
   const { mx, my } = pointerToRoom(evt);
@@ -2435,9 +3284,13 @@ c2d.addEventListener('pointermove', evt => {
 });
 
 c2d.addEventListener('pointerup', () => {
-  if (draggingItem && !dragMoved) {
-    historyStack.pop();
-    document.getElementById('btnUndo').disabled = historyStack.length === 0;
+  if (draggingItem) {
+    if (!dragMoved) {
+      historyStack.pop();
+      document.getElementById('btnUndo').disabled = historyStack.length === 0;
+    } else {
+      invalidateApprovalIfNeeded(true);
+    }
   }
   draggingItem = null;
   c2d.classList.remove('dragging');
@@ -2455,6 +3308,7 @@ c2d.addEventListener('keydown', evt => {
     if (evt.key === 'ArrowLeft')  item.x -= step;
     if (evt.key === 'ArrowRight') item.x += step;
     clampItem(item);
+    invalidateApprovalIfNeeded(true);
     checkCollisions();
     updateInspector();
     scheduleRender();
@@ -2553,8 +3407,8 @@ function pushBox(faces, cx, cy, z0, w, d, h, hexColor, basis, fov, isSel) {
     { idx: [3, 0, 4, 7], nx: -1, ny: 0,  nz: 0,  fx: wx0, fy: wyc, fz: wzc }
   ];
 
-  const stroke = isSel ? '#B91C28' : 'rgba(24,24,27,0.18)';
-  const lw = isSel ? 1.5 : 0.8;
+  const stroke = isSel === 'col' ? '#9E1620' : (isSel ? '#18181B' : 'rgba(24,24,27,0.18)');
+  const lw = isSel ? 1.7 : 0.8;
 
   for (let i = 0; i < quads.length; i++) {
     const q = quads[i];
@@ -2668,7 +3522,9 @@ function render3D() {
     ctx3d.moveTo(sp[0].sx, sp[0].sy);
     sp.slice(1).forEach(pt => ctx3d.lineTo(pt.sx, pt.sy));
     ctx3d.closePath();
-    ctx3d.fillStyle = item.id === state.selectedId ? 'rgba(185, 28, 40, 0.18)' : 'rgba(24, 24, 27, 0.10)';
+    ctx3d.fillStyle = collidingIds.has(item.id)
+      ? 'rgba(185, 28, 40, 0.26)'
+      : (item.id === state.selectedId ? 'rgba(31, 87, 61, 0.22)' : 'rgba(24, 24, 27, 0.10)');
     ctx3d.fill();
   });
 
@@ -2681,10 +3537,13 @@ function render3D() {
   sortedItems.forEach(({ item }) => {
     const { w, d } = getDims(item);
     const isSel = item.id === state.selectedId;
+    const isCol = collidingIds.has(item.id);
     const faces = [];
 
+    const selFlag = isCol ? 'col' : isSel;
+
     if (item.type === 'desk') {
-      const topCol = isSel ? '#D96B73' : '#DEC8A6';
+      const topCol = isCol ? '#D46A72' : (isSel ? '#3E7358' : '#DEC8A6');
       if (item.rot % 180 === 0) {
         pushBox(faces, item.x - w * 0.44, item.y, 0, 0.08, d * 0.84, item.h - 0.06, '#3F3F46', basis, fov, false);
         pushBox(faces, item.x + w * 0.44, item.y, 0, 0.08, d * 0.84, item.h - 0.06, '#3F3F46', basis, fov, false);
@@ -2692,26 +3551,44 @@ function render3D() {
         pushBox(faces, item.x, item.y - d * 0.44, 0, w * 0.84, 0.08, item.h - 0.06, '#3F3F46', basis, fov, false);
         pushBox(faces, item.x, item.y + d * 0.44, 0, w * 0.84, 0.08, item.h - 0.06, '#3F3F46', basis, fov, false);
       }
-      pushBox(faces, item.x, item.y, item.h - 0.06, w, d, 0.06, topCol, basis, fov, isSel);
+      pushBox(faces, item.x, item.y, item.h - 0.06, w, d, 0.06, topCol, basis, fov, selFlag);
       const monW = item.rot % 180 === 0 ? 0.52 : 0.06;
       const monD = item.rot % 180 === 0 ? 0.06 : 0.52;
       const offY = item.rot === 0 ? -d * 0.24 : (item.rot === 180 ? d * 0.24 : 0);
       const offX = item.rot === 90 ? w * 0.24 : (item.rot === 270 ? -w * 0.24 : 0);
       pushBox(faces, item.x + offX, item.y + offY, item.h + 0.04, monW, monD, 0.34, '#27272A', basis, fov, false);
-      const chY = item.rot === 0 ? item.y + d * 0.62 : (item.rot === 180 ? item.y - d * 0.62 : item.y);
-      const chX = item.rot === 90 ? item.x - w * 0.62 : (item.rot === 270 ? item.x + w * 0.62 : item.x);
-      pushBox(faces, chX, chY, 0.0, 0.44, 0.44, 0.46, '#52525B', basis, fov, false);
+    } else if (item.type === 'chair') {
+      const seatCol = isCol ? '#C94A54' : (isSel ? '#3E7358' : '#4A5058');
+      const backCol = isCol ? '#9E1620' : (isSel ? '#2B533F' : '#2C3138');
+      // Base y pistón
+      pushBox(faces, item.x, item.y, 0.00, 0.36, 0.36, 0.06, '#27272A', basis, fov, false);
+      pushBox(faces, item.x, item.y, 0.06, 0.08, 0.08, 0.36, '#3F3F46', basis, fov, false);
+      // Asiento acolchado
+      pushBox(faces, item.x, item.y, 0.42, 0.46, 0.46, 0.07, seatCol, basis, fov, selFlag);
+      // Respaldo ergonómico orientado
+      if (item.rot === 0)        pushBox(faces, item.x, item.y + 0.20, 0.49, 0.44, 0.07, 0.43, backCol, basis, fov, selFlag);
+      else if (item.rot === 180) pushBox(faces, item.x, item.y - 0.20, 0.49, 0.44, 0.07, 0.43, backCol, basis, fov, selFlag);
+      else if (item.rot === 90)  pushBox(faces, item.x - 0.20, item.y, 0.49, 0.07, 0.44, 0.43, backCol, basis, fov, selFlag);
+      else                       pushBox(faces, item.x + 0.20, item.y, 0.49, 0.07, 0.44, 0.43, backCol, basis, fov, selFlag);
     } else if (item.type === 'meeting') {
-      const topCol = isSel ? '#D96B73' : '#C9AE86';
+      const topCol = isCol ? '#D46A72' : (isSel ? '#3E7358' : '#C9AE86');
       pushBox(faces, item.x, item.y, 0, w * 0.55, d * 0.55, item.h - 0.07, '#3F3F46', basis, fov, false);
-      pushBox(faces, item.x, item.y, item.h - 0.07, w, d, 0.07, topCol, basis, fov, isSel);
+      pushBox(faces, item.x, item.y, item.h - 0.07, w, d, 0.07, topCol, basis, fov, selFlag);
     } else if (item.type === 'sofa') {
-      const col = isSel ? '#C45A62' : '#6B705C';
-      pushBox(faces, item.x, item.y, 0, w, d, 0.42, col, basis, fov, isSel);
-      pushBox(faces, item.x, item.y + d * 0.34, 0.42, w, d * 0.30, 0.40, '#525746', basis, fov, isSel);
+      const col = isCol ? '#C94A54' : (isSel ? '#3E7358' : '#6B705C');
+      const bCol = isCol ? '#9E1620' : (isSel ? '#2B533F' : '#525746');
+      pushBox(faces, item.x, item.y, 0, w, d, 0.42, col, basis, fov, selFlag);
+      if (item.rot === 0)        pushBox(faces, item.x, item.y + d * 0.34, 0.42, w, d * 0.30, 0.40, bCol, basis, fov, selFlag);
+      else if (item.rot === 180) pushBox(faces, item.x, item.y - d * 0.34, 0.42, w, d * 0.30, 0.40, bCol, basis, fov, selFlag);
+      else if (item.rot === 90)  pushBox(faces, item.x - w * 0.34, item.y, 0.42, w * 0.30, d, 0.40, bCol, basis, fov, selFlag);
+      else                       pushBox(faces, item.x + w * 0.34, item.y, 0.42, w * 0.30, d, 0.40, bCol, basis, fov, selFlag);
+    } else if (item.type === 'screen') {
+      const col = isCol ? '#C94A54' : (isSel ? '#3E7358' : '#78827A');
+      pushBox(faces, item.x, item.y, 0.06, w, d, item.h - 0.06, col, basis, fov, selFlag);
+      pushBox(faces, item.x, item.y, 0.00, w * 0.85, Math.max(d, 0.24), 0.06, '#3F3F46', basis, fov, false);
     } else {
-      const col = isSel ? '#A63A42' : '#52525B';
-      pushBox(faces, item.x, item.y, 0, w, d, item.h, col, basis, fov, isSel);
+      const col = isCol ? '#B94A53' : (isSel ? '#2E3A36' : '#52525B');
+      pushBox(faces, item.x, item.y, 0, w, d, item.h, col, basis, fov, selFlag);
     }
 
     faces.sort((a, b) => b.depth - a.depth);
@@ -2731,8 +3608,8 @@ function render3D() {
     }
   });
 
-  ctx3d.fillStyle = '#63636D';
-  ctx3d.font = '11px Arial, sans-serif';
+  ctx3d.fillStyle = '#5C5C66';
+  ctx3d.font = '12.5px Arial, sans-serif';
   ctx3d.fillText('Arrastra para rotar 360 grados · Rueda para acercar o alejar', 12, c3dH - 12);
   ctx3d.restore();
 }
@@ -2763,44 +3640,54 @@ c3d.addEventListener('wheel', evt => {
 }, { passive: false });
 
 // ============================================================================
-// VISTA 4: HITOS OPERATIVOS Y DOCUMENTOS DE CIERRE
+// VISTA 4: HITOS OPERATIVOS Y DOCUMENTOS DE CIERRE (COHERENTES CON PLANO)
 // ============================================================================
-const timelineSteps = [
-  {
-    num: 1, cls: '', badge: 'badge-eco', badgeText: 'Completado · 03/12',
-    title: 'Peritaje en origen y etiquetado QR',
-    short: 'Auditoría individual del mobiliario y clasificación técnica por grados.',
-    detail: '<p><strong>Responsable:</strong> Perito técnico de ЯeVive.</p><p style="margin-top:6px;">Cada pieza recibe una etiqueta QR vinculada a la hoja de control MVS para asignarla a Grado A (reubicación directa), Grado B (reacondicionamiento en nave) o descarte a gestor autorizado.</p>'
-  },
-  {
-    num: 2, cls: '', badge: 'badge-eco', badgeText: 'Completado · 04/12 (20:30 h)',
-    title: 'Control logístico de flota inversa',
-    short: 'Recogida nocturna planificada, consolidación hacia nave y control QR en tránsito.',
-    detail: '<p><strong>Alcance operativo:</strong> Planificación de rutas de recogida, consolidación de cargas hacia nave, control de incidencias en tránsito mediante lectura QR y coordinación nocturna con flota externa subcontratada para evitar paradas laborales.</p>'
-  },
-  {
-    num: 3, cls: 'ms-w1', badge: 'badge-amber', badgeText: 'Fase independiente · W1 (48 h)',
-    title: 'Reacondicionamiento en nave',
-    short: 'Limpieza técnica, canteado, tapicería y ajustes estructurales.',
-    detail: '<p><strong>Cuello de botella W1:</strong> Comprende únicamente los trabajos físicos de restauración. Se ejecuta separada del control de calidad con un <strong>margen preventivo de 48 horas</strong> para absorber picos sin retrasar el montaje.</p>'
-  },
-  {
-    num: 4, cls: 'ms-qa', badge: 'badge-steel', badgeText: 'Fase independiente · Verificado',
-    title: 'Control de calidad y certificación',
-    short: 'Inspección técnica independiente tras taller y emisión de garantías QR.',
-    detail: '<p><strong>Validación separada:</strong> Un técnico distinto al taller (Carlos Ruiz) comprueba estabilidad, ergonomía y acabado de cada unidad. Solo las piezas aprobadas reciben cobertura de garantía de 18 a 24 meses.</p>'
-  },
-  {
-    num: 5, cls: '', badge: 'badge-eco', badgeText: 'Listo para descarga',
-    title: 'Retorno, montaje y cierre documental',
-    short: 'Instalación fuera de horario según el plano aprobado, factura única y certificado ODS 12.',
-    detail: '<p><strong>Cierre del expediente:</strong> Oficina montada antes del inicio de jornada con factura consolidada, certificado ambiental ODS 12 y garantía global disponibles.</p>'
-  }
-];
+function getTimelineSteps() {
+  const step5Badge = state.layoutApproved ? 'badge-eco' : 'badge-amber';
+  const step5Text  = state.layoutApproved ? 'Listo para descarga' : 'Pendiente de aprobar plano';
+  const step5Detail = state.layoutApproved
+    ? '<p><strong>Cierre del expediente:</strong> Oficina montada antes del inicio de jornada según el plano aprobado por Marta Gómez. Factura consolidada, certificado ODS 12 y garantía global disponibles.</p>'
+    : '<p><strong>Paso pendiente:</strong> El montaje final y el cierre definitivo requieren validar la distribución en la pestaña Plano 2D y 3D.</p><div style="margin-top:10px;"><button type="button" class="btn btn-secondary btn-sm" onclick="switchView(\'view3\')">Ir al plano para aprobar</button></div>';
 
-function renderTimeline(activeIdx = 2) {
-  document.getElementById('timelineList').innerHTML = timelineSteps.map((s, idx) => `
-    <button type="button" class="milestone ${s.cls} ${idx === activeIdx ? 'selected' : ''}" onclick="renderTimeline(${idx})">
+  return [
+    {
+      num: 1, cls: '', badge: 'badge-eco', badgeText: 'Completado · 03/12',
+      title: 'Peritaje en origen y etiquetado QR',
+      short: 'Auditoría individual del mobiliario y clasificación técnica por grados.',
+      detail: '<p><strong>Responsable:</strong> Perito técnico de ЯeVive.</p><p style="margin-top:6px;">Cada pieza recibe una etiqueta QR vinculada al registro del expediente para asignarla a Grado A (reubicación directa), Grado B (reacondicionamiento en nave) o descarte a gestor autorizado.</p>'
+    },
+    {
+      num: 2, cls: '', badge: 'badge-eco', badgeText: 'Completado · 04/12 (20:30 h)',
+      title: 'Control logístico de flota inversa',
+      short: 'Recogida nocturna planificada, consolidación hacia nave y control QR en tránsito.',
+      detail: '<p><strong>Alcance operativo:</strong> Planificación de rutas de recogida, consolidación de cargas hacia nave, control de incidencias en tránsito mediante lectura QR y coordinación nocturna con flota externa subcontratada para evitar paradas laborales.</p>'
+    },
+    {
+      num: 3, cls: 'ms-w1', badge: 'badge-amber', badgeText: 'Fase independiente · Margen 48 h',
+      title: 'Reacondicionamiento en nave',
+      short: 'Limpieza técnica, canteado, tapicería y ajustes estructurales.',
+      detail: '<p><strong>Cuello de botella W1:</strong> Comprende únicamente los trabajos físicos de restauración. Se ejecuta separada del control de calidad con un <strong>margen preventivo de 48 horas</strong> para absorber picos sin retrasar el montaje.</p>'
+    },
+    {
+      num: 4, cls: 'ms-qa', badge: 'badge-qa', badgeText: 'Fase independiente · Verificado',
+      title: 'Control de calidad y certificación',
+      short: 'Inspección técnica independiente tras taller y emisión de garantías QR.',
+      detail: '<p><strong>Validación separada:</strong> Un técnico distinto al taller (Carlos Ruiz) comprueba estabilidad, ergonomía y acabado de cada unidad. Solo las piezas aprobadas reciben cobertura de garantía de 18 a 24 meses.</p>'
+    },
+    {
+      num: 5, cls: '', badge: step5Badge, badgeText: step5Text,
+      title: 'Retorno, montaje y cierre documental',
+      short: 'Instalación fuera de horario según el plano aprobado, factura única y certificado ODS 12.',
+      detail: step5Detail
+    }
+  ];
+}
+
+function renderTimeline(activeIdx = 2, scrollMobile = false) {
+  state.activeMilestoneIdx = activeIdx;
+  const steps = getTimelineSteps();
+  document.getElementById('timelineList').innerHTML = steps.map((s, idx) => `
+    <button type="button" class="milestone ${s.cls} ${idx === activeIdx ? 'selected' : ''}" onclick="renderTimeline(${idx}, true)">
       <div class="ms-num">${s.num}</div>
       <div class="ms-content">
         <div class="ms-top">
@@ -2812,11 +3699,16 @@ function renderTimeline(activeIdx = 2) {
     </button>
   `).join('');
 
-  const cur = timelineSteps[activeIdx];
+  const cur = steps[activeIdx];
   document.getElementById('phaseDetailBox').innerHTML = `
-    <div style="font-size:14.5px; font-weight:700; color:var(--ink); margin-bottom:6px;">${cur.num}. ${cur.title}</div>
+    <div style="font-size:14.5px; font-weight:700; color:var(--md-sys-color-on-surface); margin-bottom:6px;">${cur.num}. ${cur.title}</div>
     ${cur.detail}
   `;
+
+  if (scrollMobile && window.innerWidth <= 1080) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('phaseDetailCard').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+  }
 }
 
 function openInvoiceModal() {
@@ -2824,17 +3716,17 @@ function openInvoiceModal() {
   const iva = Math.round(base * 0.21);
   const total = base + iva;
   openModal('Factura consolidada · FAC-2026-0142', `
-    <div style="border:1px solid var(--border); border-radius:8px; padding:18px;">
-      <div style="display:flex; justify-content:space-between; border-bottom:2px solid var(--ink); padding-bottom:10px; margin-bottom:14px;">
+    <div style="border:1px solid var(--md-sys-color-outline-variant); border-radius:8px; padding:18px;">
+      <div style="display:flex; justify-content:space-between; border-bottom:2px solid var(--md-sys-color-on-surface); padding-bottom:10px; margin-bottom:14px;">
         <div>
-          <div style="font-size:20px; font-weight:700;"><span style="color:var(--brand);">Я</span>eVive Circular S.L.</div>
-          <div style="font-size:12px; color:var(--ink-muted);">CIF: B-89451203 · Comunidad de Madrid</div>
+          <div style="font-size:20px; font-weight:700;"><span style="color:var(--md-sys-color-primary);">Я</span>eVive Circular S.L.</div>
+          <div style="font-size:12.5px; color:var(--md-sys-color-on-surface-muted);">CIF: B-89451203 · Comunidad de Madrid</div>
         </div>
-        <div style="text-align:right; font-size:12px; color:var(--ink-2);">
+        <div style="text-align:right; font-size:12.5px; color:var(--md-sys-color-on-surface-variant);">
           <strong>FAC-2026-0142</strong><br>07/12/2026 · Exp. RV-2026-0142
         </div>
       </div>
-      <div style="margin-bottom:14px; font-size:13px;">
+      <div style="margin-bottom:14px; font-size:13.5px;">
         <strong>Cliente:</strong> Marta Gómez (${state.segment} · ${state.region}) · <strong>Modalidad:</strong> ${getModeLabel()} (${state.puestos} puestos)
       </div>
       <table class="data-table">
@@ -2850,7 +3742,7 @@ function openInvoiceModal() {
       <div style="margin-top:14px; text-align:right; font-size:13.5px; line-height:1.7;">
         <div>Base imponible: <strong>${fmtEur(base)}</strong></div>
         <div>IVA (21 %): <strong>${fmtEur(iva)}</strong></div>
-        <div style="font-size:18px; color:var(--brand-ink); margin-top:4px;">Total: <strong>${fmtEur(total)}</strong></div>
+        <div style="font-size:18px; color:var(--md-sys-color-on-surface); margin-top:4px;">Total: <strong>${fmtEur(total)}</strong></div>
       </div>
     </div>
   `);
@@ -2861,15 +3753,15 @@ function openCertModal() {
   const recoveryPct = ((recovered / state.totalPieces) * 100).toFixed(1).replace('.', ',');
   openModal('Certificado ambiental ODS 12', `
     <div class="cert-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--md-sys-color-outline-variant); padding-bottom:12px; margin-bottom:14px;">
         <div>
-          <div style="font-size:20px; font-weight:700;"><span style="color:var(--brand);">Я</span>eVive</div>
-          <div style="font-size:12px; color:var(--ink-2);">Certificado de trazabilidad y reutilización de mobiliario corporativo</div>
+          <div style="font-size:20px; font-weight:700;"><span style="color:var(--md-sys-color-primary);">Я</span>eVive</div>
+          <div style="font-size:12.5px; color:var(--md-sys-color-on-surface-variant);">Certificado de trazabilidad y reutilización de mobiliario corporativo</div>
         </div>
         <div class="ods-seal">ODS 12</div>
       </div>
-      <p style="font-size:13.5px; color:var(--ink-2); margin-bottom:14px;">
-        Se acredita que el expediente <strong style="color:var(--ink);">RV-2026-0142</strong> de <strong style="color:var(--ink);">Marta Gómez</strong> (${state.puestos} puestos, ${state.region}) se ha completado bajo criterios de economía circular, control de calidad independiente y retirada certificada de ${state.recyclePieces} piezas no recuperables a través de gestor autorizado (código CAM-0412).
+      <p style="font-size:13.5px; color:var(--md-sys-color-on-surface-variant); margin-bottom:14px;">
+        Se acredita que el expediente <strong style="color:var(--md-sys-color-on-surface);">RV-2026-0142</strong> de <strong style="color:var(--md-sys-color-on-surface);">Marta Gómez</strong> (${state.puestos} puestos, ${state.region}) se ha completado bajo criterios de economía circular, control de calidad independiente y retirada certificada de ${state.recyclePieces} piezas no recuperables a través de gestor autorizado (código CAM-0412).
       </p>
       <div class="grid-3" style="margin-bottom:14px;">
         <div class="kpi-pill-card kpi-tone-eco">
@@ -2885,7 +3777,7 @@ function openCertModal() {
           <div class="kpi-num">${recoveryPct} %</div>
         </div>
       </div>
-      <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--ink-muted); border-top:1px solid var(--border); padding-top:10px; flex-wrap:wrap; gap:8px;">
+      <div style="display:flex; justify-content:space-between; font-size:12.5px; color:var(--md-sys-color-on-surface-muted); border-top:1px solid var(--md-sys-color-outline-variant); padding-top:10px; flex-wrap:wrap; gap:8px;">
         <span>Código de verificación: ODS12-MAD-2026-0142</span>
         <span>Alineado con Ley 1/2024 de Economía Circular (CAM)</span>
       </div>
@@ -2896,7 +3788,7 @@ function openCertModal() {
 function openGlobalWarrantyModal() {
   const covered = inventoryData.filter(x => x.status !== 'gestor');
   openModal('Garantía consolidada del expediente · RV-2026-0142', `
-    <p style="font-size:13.5px; color:var(--ink-2); margin-bottom:14px;">
+    <p style="font-size:13.5px; color:var(--md-sys-color-on-surface-variant); margin-bottom:14px;">
       Documento emitido tras la inspección independiente realizada el 06/12/2026 por Carlos Ruiz (Departamento de Calidad ЯeVive). Cubre defectos estructurales, herrajes, pistones y acabados restaurados en nave.
     </p>
     <table class="data-table">
@@ -2909,7 +3801,7 @@ function openGlobalWarrantyModal() {
             <td><span class="qr-code">${i.qr}</span></td>
             <td>${i.name}</td>
             <td><span class="badge badge-stone">${i.grade}</span></td>
-            <td style="font-weight:700; color:var(--eco);">${i.warranty}</td>
+            <td style="font-weight:700; color:var(--md-sys-color-tertiary);">${i.warranty}</td>
           </tr>
         `).join('')}
       </tbody>
@@ -2918,11 +3810,12 @@ function openGlobalWarrantyModal() {
 }
 
 // ============================================================================
-// PANEL DE EVALUACION UX: INTERACCION CONSTRUCTIVA Y FEEDBACK GRID (AP. 2.3)
+// REGISTRO DE PRUEBAS UX (UX07: OBSERVACION CONDUCTUAL + FEEDBACK GRID)
 // ============================================================================
 let activeFeedbackCase = 'caso1';
 
 function openFeedbackGridModal() {
+  lastTriggerEl = document.activeElement;
   renderFeedbackModalContent();
   const bd = document.getElementById('modalBackdrop');
   bd.classList.add('open');
@@ -2940,6 +3833,9 @@ function saveCurrentFeedbackInputs() {
   if (!f1) return;
   feedbackStore[activeFeedbackCase] = {
     perfil: document.getElementById('fgPerfil').value,
+    exito: document.getElementById('fgExito').value,
+    errores: parseInt(document.getElementById('fgErrores').value, 10) || 0,
+    tiempoSeg: parseInt(document.getElementById('fgTiempo').value, 10) || 0,
     funciona: f1.value,
     mejorar: document.getElementById('fgMejorar').value,
     dudas: document.getElementById('fgDudas').value,
@@ -2949,18 +3845,36 @@ function saveCurrentFeedbackInputs() {
 
 function renderFeedbackModalContent() {
   const cur = feedbackStore[activeFeedbackCase];
-  document.getElementById('modalTitle').textContent = 'Evaluación UX · Matriz Feedback Grid (Apartado 2.3)';
+  document.getElementById('modalTitle').textContent = 'Registro de pruebas UX · Observación y Feedback Grid';
   document.getElementById('modalBody').innerHTML = `
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap;">
       <div class="segmented">
         <button type="button" class="seg-opt ${activeFeedbackCase === 'caso1' ? 'active' : ''}" onclick="switchFeedbackCase('caso1')">Caso 1 (Oficina)</button>
         <button type="button" class="seg-opt ${activeFeedbackCase === 'caso2' ? 'active' : ''}" onclick="switchFeedbackCase('caso2')">Caso 2 (Hotel o espacio)</button>
       </div>
-      <span style="font-size:12px; color:var(--ink-muted);">Técnica: interacción constructiva en voz alta</span>
+      <span style="font-size:12.5px; color:var(--md-sys-color-on-surface-muted);">Técnica: interacción constructiva observada</span>
     </div>
-    <div style="margin-bottom:12px;">
-      <label for="fgPerfil" style="display:block; font-size:12px; font-weight:700; margin-bottom:4px;">Perfil evaluado</label>
+    <div style="margin-bottom:10px;">
+      <label for="fgPerfil" style="display:block; font-size:12.5px; font-weight:700; margin-bottom:4px;">Perfil evaluado</label>
       <input type="text" id="fgPerfil" class="select-field" value="${cur.perfil}" oninput="saveCurrentFeedbackInputs()">
+    </div>
+    <div class="obs-grid">
+      <div>
+        <label for="fgExito" style="display:block; font-size:12.5px; font-weight:700; margin-bottom:4px;">Tarea completada</label>
+        <select id="fgExito" class="select-field" onchange="saveCurrentFeedbackInputs()">
+          <option value="Sí" ${cur.exito === 'Sí' ? 'selected' : ''}>Sí, sin ayuda</option>
+          <option value="Con ayuda" ${cur.exito === 'Con ayuda' ? 'selected' : ''}>Sí, con ayuda</option>
+          <option value="No" ${cur.exito === 'No' ? 'selected' : ''}>No completada</option>
+        </select>
+      </div>
+      <div>
+        <label for="fgErrores" style="display:block; font-size:12.5px; font-weight:700; margin-bottom:4px;">Errores observados</label>
+        <input type="number" id="fgErrores" class="select-field" min="0" max="50" value="${cur.errores}" oninput="saveCurrentFeedbackInputs()">
+      </div>
+      <div>
+        <label for="fgTiempo" style="display:block; font-size:12.5px; font-weight:700; margin-bottom:4px;">Tiempo (segundos)</label>
+        <input type="number" id="fgTiempo" class="select-field" min="0" max="3600" value="${cur.tiempoSeg}" oninput="saveCurrentFeedbackInputs()">
+      </div>
     </div>
     <div class="grid-2">
       <div class="fg-quad">
@@ -2980,12 +3894,12 @@ function renderFeedbackModalContent() {
         <textarea id="fgIdeas" oninput="saveCurrentFeedbackInputs()">${cur.ideas}</textarea>
       </div>
     </div>
-    <div id="fgCopyStatus" style="margin-top:10px; font-size:12px; font-weight:700; color:var(--eco); display:none;">
-      Resumen de ambos casos copiado al portapapeles para pegar en la Tabla 2 de la memoria.
+    <div id="fgCopyStatus" style="margin-top:10px; font-size:12.5px; font-weight:700; color:var(--md-sys-color-tertiary); display:none;">
+      Resumen de ambos casos copiado al portapapeles para la Tabla 2 de la memoria.
     </div>
   `;
   document.getElementById('modalFooter').innerHTML = `
-    <button type="button" class="btn btn-secondary btn-sm" onclick="copyFeedbackSummary()">Copiar resumen para memoria</button>
+    <button type="button" class="btn btn-text btn-sm" onclick="copyFeedbackSummary()">Copiar resumen para memoria</button>
     <button type="button" class="btn btn-primary btn-sm" onclick="closeModal()">Cerrar</button>
   `;
 }
@@ -2994,11 +3908,12 @@ function copyFeedbackSummary() {
   saveCurrentFeedbackInputs();
   const lines = ['caso1', 'caso2'].map((k, idx) => {
     const c = feedbackStore[k];
-    return `Caso ${idx + 1}: ${c.perfil}\n- Qué funciona y gusta: ${c.funciona}\n- Qué necesita mejorar: ${c.mejorar}\n- Dudas que surgen: ${c.dudas}\n- Nuevas ideas: ${c.ideas}`;
+    return `Caso ${idx + 1}: ${c.perfil}\n- Comportamiento observado: Tarea completada: ${c.exito} | Errores: ${c.errores} | Tiempo: ${c.tiempoSeg} s\n- Qué funciona y gusta: ${c.funciona}\n- Qué necesita mejorar: ${c.mejorar}\n- Dudas que surgen: ${c.dudas}\n- Nuevas ideas: ${c.ideas}`;
   }).join('\n\n');
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(lines).then(() => {
       document.getElementById('fgCopyStatus').style.display = 'block';
+      showSnackbar('Resumen de pruebas copiado al portapapeles');
     });
   } else {
     document.getElementById('fgCopyStatus').textContent = 'Selecciona y copia el contenido de los campos.';
@@ -3007,17 +3922,24 @@ function copyFeedbackSummary() {
 }
 
 // ============================================================================
-// CONTROLADOR DE DIALOGOS ACCESIBLES (ESC + FOCO)
+// CONTROLADOR DE M3 DIALOGOS CON TRAMPA DE FOCO (TAB + SHIFT+TAB + ESC)
 // ============================================================================
 let lastTriggerEl = null;
+
 function openModal(title, html) {
+  openCustomDialog(
+    title,
+    html,
+    `<button type="button" class="btn btn-text btn-sm" onclick="window.print()">Imprimir o guardar PDF</button>
+     <button type="button" class="btn btn-primary btn-sm" onclick="closeModal()">Cerrar</button>`
+  );
+}
+
+function openCustomDialog(title, bodyHtml, footerHtml) {
   lastTriggerEl = document.activeElement;
   document.getElementById('modalTitle').textContent = title;
-  document.getElementById('modalBody').innerHTML = html;
-  document.getElementById('modalFooter').innerHTML = `
-    <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">Imprimir o guardar PDF</button>
-    <button type="button" class="btn btn-primary btn-sm" onclick="closeModal()">Cerrar</button>
-  `;
+  document.getElementById('modalBody').innerHTML = bodyHtml;
+  document.getElementById('modalFooter').innerHTML = footerHtml;
   const bd = document.getElementById('modalBackdrop');
   bd.classList.add('open');
   bd.querySelector('.modal-x').focus();
@@ -3025,13 +3947,50 @@ function openModal(title, html) {
 
 function closeModal(evt) {
   if (!evt || evt.target.id === 'modalBackdrop') {
-    document.getElementById('modalBackdrop').classList.remove('open');
+    const bd = document.getElementById('modalBackdrop');
+    if (!bd.classList.contains('open')) return;
+    bd.classList.remove('open');
     if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') lastTriggerEl.focus();
   }
 }
 
 document.addEventListener('keydown', evt => {
-  if (evt.key === 'Escape') closeModal();
+  if (evt.key === 'Escape') {
+    const addMenu = document.getElementById('addElementMenu');
+    if (addMenu && addMenu.classList.contains('open')) {
+      evt.preventDefault();
+      closeAddMenu();
+      document.getElementById('btnAddElement').focus();
+      return;
+    }
+  }
+  const bd = document.getElementById('modalBackdrop');
+  if (!bd.classList.contains('open')) return;
+
+  if (evt.key === 'Escape') {
+    evt.preventDefault();
+    closeModal();
+    return;
+  }
+
+  /* Focus trap real dentro del diálogo modal */
+  if (evt.key === 'Tab') {
+    const focusables = Array.from(
+      document.getElementById('modalBox').querySelectorAll(
+        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )
+    );
+    if (focusables.length === 0) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (evt.shiftKey && document.activeElement === first) {
+      evt.preventDefault();
+      last.focus();
+    } else if (!evt.shiftKey && document.activeElement === last) {
+      evt.preventDefault();
+      first.focus();
+    }
+  }
 });
 
 // ============================================================================
@@ -3042,7 +4001,7 @@ renderInventory();
 renderComments();
 checkCollisions();
 updateInspector();
-renderTimeline(2);
+syncApprovalUI();
 </script>
 </body>
 </html>
